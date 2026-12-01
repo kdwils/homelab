@@ -9,7 +9,7 @@ mediaz:
 
     image:
       repository: ghcr.io/kasuboski/mediaz
-      tag: sha-5b5b85436d1ce2a69739953aa152a09690b17b0a
+      tag: sha-7e00932b6234ae039e94be7093d0db360fd2279a
       pullPolicy: IfNotPresent
 
     resources:
