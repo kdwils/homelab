@@ -1,9 +1,9 @@
 dependencies:
 - name: tailscale-operator
   repository: https://pkgs.tailscale.com/helmcharts
-  version: 1.106.3
+  version: 1.106.4
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.2.1
-digest: sha256:7868cab4f5db0200f8d3b1e6444c5a2636c3a9a356652f0367e45da943587cca
-generated: "2026-12-03T11:04:00.77234118Z"
+digest: sha256:e27d81de828bef9559dd41384459b30825695c67b521c07a47913ef9c6f87853
+generated: "2026-12-05T19:09:43.044625627Z"
