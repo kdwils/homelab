@@ -5,10 +5,10 @@ kind: ServiceAccount
 metadata:
   name: homelab-envoy-proxy-bouncer
   labels:
-    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.4
+    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.5
     app.kubernetes.io/name: homelab-envoy-proxy-bouncer
     app.kubernetes.io/instance: envoy-proxy-bouncer
-    app.kubernetes.io/version: "v0.8.4"
+    app.kubernetes.io/version: "v0.8.5"
     app.kubernetes.io/managed-by: Helm
 ---
 # Source: envoy-proxy-bouncer/charts/homelab-envoy-proxy-bouncer/templates/configmap-config.yaml
@@ -17,10 +17,10 @@ kind: ConfigMap
 metadata:
   name: homelab-envoy-proxy-bouncer-config
   labels:
-    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.4
+    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.5
     app.kubernetes.io/name: homelab-envoy-proxy-bouncer
     app.kubernetes.io/instance: envoy-proxy-bouncer
-    app.kubernetes.io/version: "v0.8.4"
+    app.kubernetes.io/version: "v0.8.5"
     app.kubernetes.io/managed-by: Helm
 data:
   config.yaml: |
@@ -29,10 +29,12 @@ data:
         key: apiKey
         name: envoy-bouncer
       enabled: true
+      httpTimeout: 20s
       lapiURL: http://crowdsec-service:8080
       metrics: true
       metricsInterval: 10m
       name: envoy-proxy-crowdsec-bouncer
+      syncTimeout: 40s
       tickerInterval: 10s
       tls:
         caPath: /app/tls/ca.crt
@@ -123,10 +125,10 @@ kind: ConfigMap
 metadata:
   name: homelab-envoy-proxy-bouncer-dashboard
   labels:
-    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.4
+    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.5
     app.kubernetes.io/name: homelab-envoy-proxy-bouncer
     app.kubernetes.io/instance: envoy-proxy-bouncer
-    app.kubernetes.io/version: "v0.8.4"
+    app.kubernetes.io/version: "v0.8.5"
     app.kubernetes.io/managed-by: Helm
     grafana_dashboard: "1"
 data:
@@ -1494,10 +1496,10 @@ kind: Service
 metadata:
   name: homelab-envoy-proxy-bouncer
   labels:
-    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.4
+    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.5
     app.kubernetes.io/name: homelab-envoy-proxy-bouncer
     app.kubernetes.io/instance: envoy-proxy-bouncer
-    app.kubernetes.io/version: "v0.8.4"
+    app.kubernetes.io/version: "v0.8.5"
     app.kubernetes.io/managed-by: Helm
 spec:
   type: ClusterIP
@@ -1516,10 +1518,10 @@ kind: Deployment
 metadata:
   name: homelab-envoy-proxy-bouncer
   labels:
-    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.4
+    helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.5
     app.kubernetes.io/name: homelab-envoy-proxy-bouncer
     app.kubernetes.io/instance: envoy-proxy-bouncer
-    app.kubernetes.io/version: "v0.8.4"
+    app.kubernetes.io/version: "v0.8.5"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 2
@@ -1530,12 +1532,12 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 091ba7c0f7ddc316b132f3edc73f12b61b546def9cc97a038727090d76ade3a6
+        checksum/config: 5cd095696e56ce5ee37d82ad003599af8d163f23fbe6b02c9290d63b1f16f716
       labels:
-        helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.4
+        helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.5
         app.kubernetes.io/name: homelab-envoy-proxy-bouncer
         app.kubernetes.io/instance: envoy-proxy-bouncer
-        app.kubernetes.io/version: "v0.8.4"
+        app.kubernetes.io/version: "v0.8.5"
         app.kubernetes.io/managed-by: Helm
     spec:
       serviceAccountName: homelab-envoy-proxy-bouncer
@@ -1551,7 +1553,7 @@ spec:
             readOnlyRootFilesystem: true
             runAsNonRoot: true
             runAsUser: 65532
-          image: "ghcr.io/kdwils/envoy-proxy-bouncer:sha-426507ca76bd43321336685b5bab24a56750192b"
+          image: "ghcr.io/kdwils/envoy-proxy-bouncer:v0.8.5"
           imagePullPolicy: IfNotPresent
           args: ["serve", "--config", "/app/config/config.yaml"]
           ports:
