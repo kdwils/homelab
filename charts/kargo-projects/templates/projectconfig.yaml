@@ -1,0 +1,15 @@
+{{- range .Values.kargoProjects }}
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ProjectConfig
+metadata:
+  name: {{ .name }}
+  namespace: {{ .namespace }}
+  labels:
+    {{- include "kargo-projects.labels" $ | nindent 4 }}
+spec:
+  promotionPolicies:
+    - stageSelector:
+        name: {{ .stageName | default "main" }}
+      autoPromotionEnabled: {{ .autoPromotionEnabled | default true }}
+{{- end }}

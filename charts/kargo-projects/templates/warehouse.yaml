@@ -1,0 +1,41 @@
+{{- range .Values.kargoProjects }}
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: {{ .warehouseName }}
+  namespace: {{ .namespace }}
+  labels:
+    {{- include "kargo-projects.labels" $ | nindent 4 }}
+spec:
+  {{- if .interval }}
+  interval: "{{ .interval }}"
+  {{- end }}
+  subscriptions:
+    {{- if .image }}
+    - image:
+        {{- toYaml .image | nindent 8 }}
+    {{- end }}
+    {{- if .charts }}
+    {{- range .charts }}
+    - chart:
+        {{- toYaml (omit . "chartPath") | nindent 8 }}
+    {{- end }}
+    {{- end }}
+    - git:
+        repoURL: {{ $.Values.defaults.gitRepoURL | default "https://github.com/kdwils/homelab.git" }}
+        branch: {{ $.Values.defaults.gitBranch | default "main" }}
+        {{- if hasKey . "gitStrictSemvers" }}
+        strictSemvers: {{ .gitStrictSemvers }}
+        {{- end }}
+        includePaths:
+          {{- range .gitPaths }}
+          - {{ . }}
+          {{- end }}
+        {{- if .gitExcludePaths }}
+        excludePaths:
+          {{- range .gitExcludePaths }}
+          - {{ . }}
+          {{- end }}
+        {{- end }}
+{{- end }}

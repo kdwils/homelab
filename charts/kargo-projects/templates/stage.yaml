@@ -1,0 +1,80 @@
+{{- range .Values.kargoProjects }}
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: {{ .stageName | default "main" }}
+  namespace: {{ .namespace }}
+  labels:
+    {{- include "kargo-projects.labels" $ | nindent 4 }}
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: {{ .warehouseName }}
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      {{- if .image }}
+      vars:
+        - name: targetBranch
+          value: {{ $.Values.defaults.gitBranch | default "main" }}
+        - name: warehouse
+          value: {{ .warehouseName }}
+        - name: imageRepo
+          value: {{ .image.repoURL }}
+        - name: valuesFilePath
+          value: {{ .valuesFilePath }}
+        - name: imageTagYamlPath
+          value: {{ .imageTagYamlPath }}
+      steps:
+        - task:
+            name: update-source-main
+            kind: ClusterPromotionTask
+      {{- else if .charts }}
+      vars:
+        - name: gitRepo
+          value: {{ $.Values.defaults.gitRepoURL | default "https://github.com/kdwils/homelab.git" | trimSuffix ".git" }}
+        - name: targetBranch
+          value: {{ $.Values.defaults.gitBranch | default "main" }}
+        - name: warehouse
+          value: {{ .warehouseName }}
+      steps:
+        - task:
+            name: git-ops-clone
+            kind: ClusterPromotionTask
+        {{- range .charts }}
+        {{- $isOCI := hasPrefix "oci://" .repoURL }}
+        {{- $repoParts := splitList "/" .repoURL }}
+        {{- $chartName := ternary (last $repoParts) .name $isOCI }}
+        {{- $chartRepo := ternary (join "/" (initial $repoParts)) .repoURL $isOCI }}
+        - task:
+            name: {{ if $isOCI }}helm-update-single-oci-chart{{ else }}helm-update-single-chart{{ end }}
+            kind: ClusterPromotionTask
+          vars:
+            - name: chartPath
+              value: {{ .chartPath }}
+            - name: chartRepo
+              value: {{ $chartRepo }}
+            - name: chartName
+              value: {{ $chartName }}
+        {{- end }}
+        - task:
+            name: git-ops-commit-pr
+            kind: ClusterPromotionTask
+          vars:
+            - name: commitMessage
+              {{- $msg := .commitMessage | default (printf "Update %s chart dependencies" .name) }}
+              {{- if contains "\n" $msg }}
+              value: |
+                {{ $msg | indent 16 | trim }}
+              {{- else }}
+              value: {{ $msg | quote }}
+              {{- end }}
+            - name: prTitle
+              value: {{ .prTitle | default (printf "Update %s chart dependencies" .name) | quote }}
+            - name: prDescription
+              value: {{ .prDescription | default (printf "Update %s chart dependencies" .name) | quote }}
+      {{- end }}
+{{- end }}
