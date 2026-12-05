@@ -1,9 +1,9 @@
 dependencies:
 - name: envoy-proxy-bouncer
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.8.4
+  version: 0.8.5
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.2.1
-digest: sha256:6b72d6c6063bc957831bb200b0e41a8a91bf8de3a09a7042f9773d4ff2e65374
-generated: "2026-11-08T11:30:05.155626987Z"
+digest: sha256:36650f42552f54cfeee56b1033adbb09edd625d7a9284d2562aecb60fd195219
+generated: "2026-12-05T19:28:24.264956444Z"
