@@ -108,7 +108,7 @@ spec:
         {}
       containers:
         - name: mediaz
-          image: "ghcr.io/kasuboski/mediaz:sha-5b5b85436d1ce2a69739953aa152a09690b17b0a"
+          image: "ghcr.io/kasuboski/mediaz:sha-5325f9f7044c5c99a6cb2e2671af040a17063c67"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
