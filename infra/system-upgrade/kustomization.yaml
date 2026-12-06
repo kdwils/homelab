@@ -5,6 +5,7 @@ resources:
   - plans.yaml
   - crd.yaml
   - os-update.yaml
+  - nice.yaml
 
 patches:
   - path: toleration-patch.yaml
