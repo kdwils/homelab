@@ -27,6 +27,7 @@ spec:
     - chart:
         repoURL: https://charts.jetstack.io
         name: cert-manager
+        semverConstraint: ">=0.0.0"
     - git:
         repoURL: https://github.com/kdwils/homelab.git
         branch: main

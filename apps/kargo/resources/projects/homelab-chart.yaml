@@ -25,6 +25,7 @@ spec:
   subscriptions:
     - chart:
         repoURL: oci://ghcr.io/kdwils/charts/homelab-chart
+        semverConstraint: ">=0.0.0"
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
