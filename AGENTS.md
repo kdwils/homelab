@@ -119,7 +119,7 @@ source:
 
 On `main`, that path contains `homelab.yaml` (source values). On the `homelab` branch, Kargo writes `manifest.yaml` (rendered manifests) to the same path.
 
-Apps using this pattern include: blog, bluesky, baldsky, mealie, pocketid, rss, vaultwarden, events, and most media apps (radarr, sonarr, bazarr, prowlarr, byparr, flaresolverr, plex, transmission, mgnx, mediaz).
+Apps using this pattern include: blog, bluesky, baldsky, mealie, pocketid, rss, vaultwarden, events, and most media apps (radarr, sonarr, bazarr, prowlarr, byparr, flaresolverr, plex, transmission, mediaz).
 
 **Pattern A2: Third-party chart wrapper** (`charts/<component>/`)
 

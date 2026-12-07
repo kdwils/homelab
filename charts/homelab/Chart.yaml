@@ -74,10 +74,6 @@ dependencies:
   - name: homelab-chart
     version: ^0.3.0
     repository: oci://ghcr.io/kdwils/charts
-    alias: mgnx
-  - name: homelab-chart
-    version: ^0.3.0
-    repository: oci://ghcr.io/kdwils/charts
     alias: mediaz
   - name: homelab-chart
     version: ^0.3.0
