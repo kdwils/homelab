@@ -1,11 +1,35 @@
 ---
+# Source: homelab/charts/events/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: events
+  labels:
+    helm.sh/chart: events-0.3.0
+    app.kubernetes.io/name: events
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: events
+      app.kubernetes.io/instance: events
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: envoy-gateway-system
+---
 # Source: homelab/charts/events/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: events
   labels:
-    helm.sh/chart: events-0.2.1
+    helm.sh/chart: events-0.3.0
     app.kubernetes.io/name: events
     app.kubernetes.io/instance: events
     app.kubernetes.io/version: "1.16.0"
@@ -18,7 +42,7 @@ kind: ConfigMap
 metadata:
   name: config
   labels:
-    helm.sh/chart: events-0.2.1
+    helm.sh/chart: events-0.3.0
     app.kubernetes.io/name: events
     app.kubernetes.io/instance: events
     app.kubernetes.io/version: "1.16.0"
@@ -53,7 +77,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: events-data-pvc
   labels:
-    helm.sh/chart: events-0.2.1
+    helm.sh/chart: events-0.3.0
     app.kubernetes.io/name: events
     app.kubernetes.io/instance: events
     app.kubernetes.io/version: "1.16.0"
@@ -71,7 +95,7 @@ kind: Service
 metadata:
   name: events
   labels:
-    helm.sh/chart: events-0.2.1
+    helm.sh/chart: events-0.3.0
     app.kubernetes.io/name: events
     app.kubernetes.io/instance: events
     app.kubernetes.io/version: "1.16.0"
@@ -93,7 +117,7 @@ kind: Deployment
 metadata:
   name: events
   labels:
-    helm.sh/chart: events-0.2.1
+    helm.sh/chart: events-0.3.0
     app.kubernetes.io/name: events
     app.kubernetes.io/instance: events
     app.kubernetes.io/version: "1.16.0"
@@ -109,7 +133,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: events-0.2.1
+        helm.sh/chart: events-0.3.0
         app.kubernetes.io/name: events
         app.kubernetes.io/instance: events
         app.kubernetes.io/version: "1.16.0"
@@ -167,7 +191,7 @@ kind: HTTPRoute
 metadata:
   name: events
   labels:
-    helm.sh/chart: events-0.2.1
+    helm.sh/chart: events-0.3.0
     app.kubernetes.io/name: events
     app.kubernetes.io/instance: events
     app.kubernetes.io/version: "1.16.0"
@@ -199,7 +223,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: events
   labels:
-    helm.sh/chart: events-0.2.1
+    helm.sh/chart: events-0.3.0
     app.kubernetes.io/name: events
     app.kubernetes.io/instance: events
     app.kubernetes.io/version: "1.16.0"

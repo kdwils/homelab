@@ -1,11 +1,36 @@
 ---
+# Source: homelab/charts/flaresolverr/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: flaresolverr
+  labels:
+    helm.sh/chart: flaresolverr-0.3.0
+    app.kubernetes.io/name: flaresolverr
+    app.kubernetes.io/instance: flaresolverr
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: flaresolverr
+      app.kubernetes.io/instance: flaresolverr
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: envoy-gateway-system
+      - podSelector: {}
+---
 # Source: homelab/charts/flaresolverr/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: flaresolverr
   labels:
-    helm.sh/chart: flaresolverr-0.2.1
+    helm.sh/chart: flaresolverr-0.3.0
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/instance: flaresolverr
     app.kubernetes.io/version: "1.16.0"
@@ -18,7 +43,7 @@ kind: Service
 metadata:
   name: flaresolverr
   labels:
-    helm.sh/chart: flaresolverr-0.2.1
+    helm.sh/chart: flaresolverr-0.3.0
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/instance: flaresolverr
     app.kubernetes.io/version: "1.16.0"
@@ -40,7 +65,7 @@ kind: Deployment
 metadata:
   name: flaresolverr
   labels:
-    helm.sh/chart: flaresolverr-0.2.1
+    helm.sh/chart: flaresolverr-0.3.0
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/instance: flaresolverr
     app.kubernetes.io/version: "1.16.0"
@@ -56,7 +81,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: flaresolverr-0.2.1
+        helm.sh/chart: flaresolverr-0.3.0
         app.kubernetes.io/name: flaresolverr
         app.kubernetes.io/instance: flaresolverr
         app.kubernetes.io/version: "1.16.0"
@@ -102,7 +127,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: flaresolverr
   labels:
-    helm.sh/chart: flaresolverr-0.2.1
+    helm.sh/chart: flaresolverr-0.3.0
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/instance: flaresolverr
     app.kubernetes.io/version: "1.16.0"

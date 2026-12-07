@@ -1,11 +1,36 @@
 ---
+# Source: homelab/charts/radarr/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: radarr
+  labels:
+    helm.sh/chart: radarr-0.3.0
+    app.kubernetes.io/name: radarr
+    app.kubernetes.io/instance: radarr
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: radarr
+      app.kubernetes.io/instance: radarr
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: envoy-gateway-system
+      - podSelector: {}
+---
 # Source: homelab/charts/radarr/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: radarr
   labels:
-    helm.sh/chart: radarr-0.2.1
+    helm.sh/chart: radarr-0.3.0
     app.kubernetes.io/name: radarr
     app.kubernetes.io/instance: radarr
     app.kubernetes.io/version: "1.16.0"
@@ -18,7 +43,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: radarr-pvc
   labels:
-    helm.sh/chart: radarr-0.2.1
+    helm.sh/chart: radarr-0.3.0
     app.kubernetes.io/name: radarr
     app.kubernetes.io/instance: radarr
     app.kubernetes.io/version: "1.16.0"
@@ -37,7 +62,7 @@ kind: Service
 metadata:
   name: radarr
   labels:
-    helm.sh/chart: radarr-0.2.1
+    helm.sh/chart: radarr-0.3.0
     app.kubernetes.io/name: radarr
     app.kubernetes.io/instance: radarr
     app.kubernetes.io/version: "1.16.0"
@@ -59,7 +84,7 @@ kind: Deployment
 metadata:
   name: radarr
   labels:
-    helm.sh/chart: radarr-0.2.1
+    helm.sh/chart: radarr-0.3.0
     app.kubernetes.io/name: radarr
     app.kubernetes.io/instance: radarr
     app.kubernetes.io/version: "1.16.0"
@@ -75,7 +100,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: radarr-0.2.1
+        helm.sh/chart: radarr-0.3.0
         app.kubernetes.io/name: radarr
         app.kubernetes.io/instance: radarr
         app.kubernetes.io/version: "1.16.0"
@@ -128,7 +153,7 @@ kind: HTTPRoute
 metadata:
   name: radarr
   labels:
-    helm.sh/chart: radarr-0.2.1
+    helm.sh/chart: radarr-0.3.0
     app.kubernetes.io/name: radarr
     app.kubernetes.io/instance: radarr
     app.kubernetes.io/version: "1.16.0"
@@ -160,7 +185,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: radarr
   labels:
-    helm.sh/chart: radarr-0.2.1
+    helm.sh/chart: radarr-0.3.0
     app.kubernetes.io/name: radarr
     app.kubernetes.io/instance: radarr
     app.kubernetes.io/version: "1.16.0"
