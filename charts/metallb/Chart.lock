@@ -1,9 +1,9 @@
 dependencies:
 - name: metallb
   repository: https://metallb.github.io/metallb
-  version: 0.16.1
+  version: 0.16.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.2.1
-digest: sha256:9a2140011c4783da1849c6ad42b070fc6593c1da2ea117aaf331a3563359fef9
-generated: "2026-10-13T03:28:32.576995325Z"
+  version: 0.3.0
+digest: sha256:45daa744257745fafb3cf96c7a376451f35142fac629670f0deb60d4b804fbe7
+generated: "2026-12-07T05:08:34.781078848Z"
