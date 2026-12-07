@@ -1,3 +1,9 @@
+gateway-crds-helm:
+  crds:
+    gatewayAPI:
+      enabled: false # owned by k3s (gateway-api-crd)
+    envoyGateway:
+      enabled: true
 gateway-helm:
   crds:
     enabled: false
