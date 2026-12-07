@@ -26,6 +26,7 @@ spec:
   subscriptions:
     - chart:
         repoURL: oci://docker.io/envoyproxy/gateway-helm
+        semverConstraint: ^1.10.0
     - chart:
         repoURL: oci://ghcr.io/kdwils/charts/homelab-chart
     - git:
