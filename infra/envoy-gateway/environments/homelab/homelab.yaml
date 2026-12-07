@@ -1,6 +1,8 @@
 gateway-helm:
   crds:
     enabled: false
+  deployment:
+    replicas: 2
   config:
     envoyGateway:
       extensionApis:
