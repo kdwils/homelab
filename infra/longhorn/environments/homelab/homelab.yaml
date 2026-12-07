@@ -4,9 +4,6 @@ longhorn:
     defaultClassReplicaCount: 1
   defaultSettings:
     defaultReplicaCount: 1
-    # Let system-managed components (CSI plugin) run on tainted control-plane nodes so
-    # kubelets there can unmount volumes from pods that previously ran on them.
-    taintToleration: node-role.kubernetes.io/control-plane:NoSchedule
   longhornUI:
     replicas: 1
 
