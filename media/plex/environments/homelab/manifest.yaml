@@ -109,6 +109,8 @@ spec:
         {}
       containers:
         - name: plex
+          securityContext:
+            privileged: true
           image: "plexinc/pms-docker:1.43.6.11212-fa660d0cd"
           imagePullPolicy: IfNotPresent
           ports:
@@ -134,6 +136,8 @@ spec:
               subPath: configs/plex
             - mountPath: /transcode
               name: transcode
+            - mountPath: /dev/dri
+              name: intel-gpu
           env:
             - name: PLEX_TRANSCODER_TEMP
               value: "/transcode"
@@ -150,6 +154,12 @@ spec:
         - emptyDir:
             sizeLimit: 25Gi
           name: transcode
+        - hostPath:
+            path: /dev/dri
+            type: Directory
+          name: intel-gpu
+      nodeSelector:
+        kubernetes.io/hostname: w2
 ---
 # Source: homelab/charts/plex/templates/httproute.yaml
 apiVersion: gateway.networking.k8s.io/v1
