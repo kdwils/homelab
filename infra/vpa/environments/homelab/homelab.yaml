@@ -5,6 +5,15 @@ vertical-pod-autoscaler:
   admissionController:
     enabled: true
     replicas: 1
+    certGen:
+      enabled: false
+    certManager:
+      enabled: true
+      createSelfSignedIssuer:
+        enabled: true
+    tls:
+      create: false
+      secretName: vpa-tls-certs
     resources:
       requests:
         cpu: 50m
