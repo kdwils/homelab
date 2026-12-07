@@ -66924,7 +66924,7 @@ metadata:
     app.kubernetes.io/version: "v1.11.0-rc.0"
     app.kubernetes.io/managed-by: Helm
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       control-plane: envoy-gateway
@@ -67072,6 +67072,21 @@ spec:
   provider:
     type: "Kubernetes"
     kubernetes:
+      envoyDeployment:
+        replicas: 2
+        pod:
+          topologySpreadConstraints:
+            - maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: ScheduleAnyway
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: envoy
+                  app.kubernetes.io/managed-by: envoy-gateway
+                  gateway.envoyproxy.io/owning-gateway-name: homelab
+                  gateway.envoyproxy.io/owning-gateway-namespace: envoy-gateway-system
+      envoyPDB:
+        minAvailable: 1
       envoyService:
         annotations:
           tailscale.com/expose: "true"
