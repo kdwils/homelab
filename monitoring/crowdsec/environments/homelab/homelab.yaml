@@ -48,6 +48,20 @@ crowdsec:
               - 10.42.0.0/16
       db_config:
         use_wal: true
+        flush:
+          agents_autodelete:
+            cert: 60m
+            login_password: 60m
+
+    agent_config.yaml.local: |
+      api:
+        client:
+          unregister_on_exit: true
+
+    appsec_config.yaml.local: |
+      api:
+        client:
+          unregister_on_exit: true
 
     profiles.yaml: |
       name: appsec_ip_remediation
@@ -213,7 +227,7 @@ crowdsec:
 
     persistentVolume:
       config:
-        enabled: true
+        enabled: false
         size: 100Mi
         accessModes:
           - ReadWriteMany
@@ -321,8 +335,8 @@ homelab:
         containerPolicies:
           - containerName: "*"
             minAllowed:
-              cpu: 500m
-              memory: 500Mi
+              cpu: 100m
+              memory: 256Mi
             maxAllowed:
               cpu: 1
               memory: 768Mi
