@@ -27,8 +27,10 @@ spec:
     - chart:
         repoURL: https://kubernetes-sigs.github.io/headlamp/
         name: headlamp
+        semverConstraint: '>=0.0.0'
     - chart:
         repoURL: oci://ghcr.io/kdwils/charts/homelab-chart
+        semverConstraint: '>=0.0.0'
     - git:
         repoURL: https://github.com/kdwils/homelab.git
         branch: main

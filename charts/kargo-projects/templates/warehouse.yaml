@@ -18,8 +18,13 @@ spec:
     {{- end }}
     {{- if .charts }}
     {{- range .charts }}
+    {{- /* Always constrain chart subscriptions: a constraint without a pre-release tag excludes -rc/-alpha/-beta versions. */}}
+    {{- $chart := omit . "chartPath" }}
+    {{- if not (hasKey $chart "semverConstraint") }}
+    {{- $_ := set $chart "semverConstraint" ">=0.0.0" }}
+    {{- end }}
     - chart:
-        {{- toYaml (omit . "chartPath") | nindent 8 }}
+        {{- toYaml $chart | nindent 8 }}
     {{- end }}
     {{- end }}
     - git:

@@ -26,6 +26,7 @@ spec:
   subscriptions:
     - chart:
         repoURL: oci://ghcr.io/cloudnative-pg/charts/cloudnative-pg
+        semverConstraint: '>=0.0.0'
     - git:
         repoURL: https://github.com/kdwils/homelab.git
         branch: main
