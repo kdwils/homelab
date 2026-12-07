@@ -186,6 +186,14 @@ crowdsec:
         cpu: 250m
         memory: 256Mi
 
+    # Ubuntu 26.04 (kernel 7.0.0-41+) stacks the container AppArmor profile as
+    # cri-containerd.apparmor.d//&unconfined, which denies signals between a container's
+    # own processes and hangs rsync in the entrypoint (containerd/containerd#14485).
+    # Remove once the node-level runc profile or containerd is fixed.
+    securityContext:
+      appArmorProfile:
+        type: Unconfined
+
     # Hub setup at startup is slow, especially on control-plane nodes; be lenient.
     startupProbe:
       failureThreshold: 60
