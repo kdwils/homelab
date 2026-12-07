@@ -1,4 +1,7 @@
 rss:
+  networkPolicy:
+    enabled: true
+
   serviceAccount:
     create: true
     automount: true

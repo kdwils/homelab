@@ -383,15 +383,6 @@ spec:
         releaseName: coder
         outPath: ./target/apps/coder/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-mgnx
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/mgnx/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: mgnx
-        outPath: ./target/media/mgnx/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-mediaz
       config:
         path: ./source/charts/homelab

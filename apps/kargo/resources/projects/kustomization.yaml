@@ -29,7 +29,6 @@ resources:
   - mealie.yaml
   - metallb.yaml
   - mediaz.yaml
-  - mgnx.yaml
   - nats.yaml
   - overseerr.yaml
   - plex.yaml

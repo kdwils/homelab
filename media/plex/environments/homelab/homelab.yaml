@@ -1,4 +1,9 @@
 plex:
+  networkPolicy:
+    enabled: true
+    ingress:
+      allowSameNamespace: true
+
   serviceAccount:
     create: true
     automount: false
