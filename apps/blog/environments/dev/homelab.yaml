@@ -1,4 +1,7 @@
 blog:
+  networkPolicy:
+    enabled: true
+
   fullnameOverride: blog-dev
 
   serviceAccount:

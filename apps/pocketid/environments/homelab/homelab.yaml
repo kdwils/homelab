@@ -1,4 +1,7 @@
 pocketid:
+  networkPolicy:
+    enabled: true
+
   serviceAccount:
     create: true
     automount: false

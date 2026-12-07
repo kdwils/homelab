@@ -1,4 +1,7 @@
 events:
+  networkPolicy:
+    enabled: true
+
   configmap:
     create: true
     configmaps:
