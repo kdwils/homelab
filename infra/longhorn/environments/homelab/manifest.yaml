@@ -256,6 +256,7 @@ metadata:
 data:
   default-setting.yaml: |-
     default-replica-count: "1"
+    taint-toleration: "node-role.kubernetes.io/control-plane:NoSchedule"
     priority-class: "longhorn-critical"
     disable-revision-counter: "{\"v1\":\"true\"}"
 ---
