@@ -180,11 +180,11 @@ crowdsec:
 
     resources:
       limits:
-        cpu: 500m
-        memory: 250Mi
+        cpu: 250m
+        memory: 256Mi
       requests:
-        cpu: 500m
-        memory: 250Mi
+        cpu: 100m
+        memory: 256Mi
 
     additionalAcquisition:
       - source: file
