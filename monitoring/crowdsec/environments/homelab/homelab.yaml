@@ -160,15 +160,11 @@ crowdsec:
 
     # Keep agents off control-plane nodes. Longhorn CSI is not deployed there,
     # so agent pods cannot mount the shared config PVC on masters.
-    affinity:
-      nodeAffinity:
-        requiredDuringSchedulingIgnoredDuringExecution:
-          nodeSelectorTerms:
-            - matchExpressions:
-                - key: node-role.kubernetes.io/control-plane
-                  operator: DoesNotExist
-                - key: node-role.kubernetes.io/master
-                  operator: DoesNotExist
+    # Run on control-plane nodes too so their syslog/auth.log are collected.
+    tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
 
     env:
       - name: PARSERS
@@ -184,11 +180,11 @@ crowdsec:
 
     resources:
       limits:
-        cpu: 500m
-        memory: 250Mi
+        cpu: 250m
+        memory: 256Mi
       requests:
-        cpu: 500m
-        memory: 250Mi
+        cpu: 100m
+        memory: 256Mi
 
     additionalAcquisition:
       - source: file
