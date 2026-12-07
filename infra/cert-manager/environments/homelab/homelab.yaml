@@ -30,6 +30,11 @@ cert-manager:
     enableGatewayAPI: true
   startupapicheck:
     enabled: false
+  webhook:
+    replicaCount: 2
+    podDisruptionBudget:
+      enabled: true
+      minAvailable: 1
   extraObjects:
     - |
       apiVersion: autoscaling.k8s.io/v1

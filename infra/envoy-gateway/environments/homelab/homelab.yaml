@@ -1,4 +1,6 @@
 gateway-helm:
+  deployment:
+    replicas: 2
   config:
     envoyGateway:
       extensionApis:
