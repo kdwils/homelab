@@ -1,11 +1,35 @@
 ---
+# Source: homelab/charts/rss/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: rss
+  labels:
+    helm.sh/chart: rss-0.3.0
+    app.kubernetes.io/name: rss
+    app.kubernetes.io/instance: rss
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: rss
+      app.kubernetes.io/instance: rss
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: envoy-gateway-system
+---
 # Source: homelab/charts/rss/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: rss
   labels:
-    helm.sh/chart: rss-0.2.1
+    helm.sh/chart: rss-0.3.0
     app.kubernetes.io/name: rss
     app.kubernetes.io/instance: rss
     app.kubernetes.io/version: "1.16.0"
@@ -18,7 +42,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: rss-pvc
   labels:
-    helm.sh/chart: rss-0.2.1
+    helm.sh/chart: rss-0.3.0
     app.kubernetes.io/name: rss
     app.kubernetes.io/instance: rss
     app.kubernetes.io/version: "1.16.0"
@@ -37,7 +61,7 @@ kind: Service
 metadata:
   name: rss
   labels:
-    helm.sh/chart: rss-0.2.1
+    helm.sh/chart: rss-0.3.0
     app.kubernetes.io/name: rss
     app.kubernetes.io/instance: rss
     app.kubernetes.io/version: "1.16.0"
@@ -59,7 +83,7 @@ kind: Deployment
 metadata:
   name: rss
   labels:
-    helm.sh/chart: rss-0.2.1
+    helm.sh/chart: rss-0.3.0
     app.kubernetes.io/name: rss
     app.kubernetes.io/instance: rss
     app.kubernetes.io/version: "1.16.0"
@@ -75,7 +99,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: rss-0.2.1
+        helm.sh/chart: rss-0.3.0
         app.kubernetes.io/name: rss
         app.kubernetes.io/instance: rss
         app.kubernetes.io/version: "1.16.0"
@@ -144,7 +168,7 @@ kind: HTTPRoute
 metadata:
   name: rss
   labels:
-    helm.sh/chart: rss-0.2.1
+    helm.sh/chart: rss-0.3.0
     app.kubernetes.io/name: rss
     app.kubernetes.io/instance: rss
     app.kubernetes.io/version: "1.16.0"
@@ -192,7 +216,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: rss
   labels:
-    helm.sh/chart: rss-0.2.1
+    helm.sh/chart: rss-0.3.0
     app.kubernetes.io/name: rss
     app.kubernetes.io/instance: rss
     app.kubernetes.io/version: "1.16.0"

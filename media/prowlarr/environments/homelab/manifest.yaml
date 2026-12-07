@@ -1,11 +1,36 @@
 ---
+# Source: homelab/charts/prowlarr/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prowlarr
+  labels:
+    helm.sh/chart: prowlarr-0.3.0
+    app.kubernetes.io/name: prowlarr
+    app.kubernetes.io/instance: prowlarr
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: prowlarr
+      app.kubernetes.io/instance: prowlarr
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: envoy-gateway-system
+      - podSelector: {}
+---
 # Source: homelab/charts/prowlarr/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: prowlarr
   labels:
-    helm.sh/chart: prowlarr-0.2.1
+    helm.sh/chart: prowlarr-0.3.0
     app.kubernetes.io/name: prowlarr
     app.kubernetes.io/instance: prowlarr
     app.kubernetes.io/version: "1.16.0"
@@ -18,7 +43,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: prowlarr-pvc
   labels:
-    helm.sh/chart: prowlarr-0.2.1
+    helm.sh/chart: prowlarr-0.3.0
     app.kubernetes.io/name: prowlarr
     app.kubernetes.io/instance: prowlarr
     app.kubernetes.io/version: "1.16.0"
@@ -37,7 +62,7 @@ kind: Service
 metadata:
   name: prowlarr
   labels:
-    helm.sh/chart: prowlarr-0.2.1
+    helm.sh/chart: prowlarr-0.3.0
     app.kubernetes.io/name: prowlarr
     app.kubernetes.io/instance: prowlarr
     app.kubernetes.io/version: "1.16.0"
@@ -59,7 +84,7 @@ kind: Deployment
 metadata:
   name: prowlarr
   labels:
-    helm.sh/chart: prowlarr-0.2.1
+    helm.sh/chart: prowlarr-0.3.0
     app.kubernetes.io/name: prowlarr
     app.kubernetes.io/instance: prowlarr
     app.kubernetes.io/version: "1.16.0"
@@ -75,7 +100,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: prowlarr-0.2.1
+        helm.sh/chart: prowlarr-0.3.0
         app.kubernetes.io/name: prowlarr
         app.kubernetes.io/instance: prowlarr
         app.kubernetes.io/version: "1.16.0"
@@ -120,7 +145,7 @@ kind: HTTPRoute
 metadata:
   name: prowlarr
   labels:
-    helm.sh/chart: prowlarr-0.2.1
+    helm.sh/chart: prowlarr-0.3.0
     app.kubernetes.io/name: prowlarr
     app.kubernetes.io/instance: prowlarr
     app.kubernetes.io/version: "1.16.0"
@@ -152,7 +177,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: prowlarr
   labels:
-    helm.sh/chart: prowlarr-0.2.1
+    helm.sh/chart: prowlarr-0.3.0
     app.kubernetes.io/name: prowlarr
     app.kubernetes.io/instance: prowlarr
     app.kubernetes.io/version: "1.16.0"
