@@ -186,6 +186,20 @@ crowdsec:
         cpu: 250m
         memory: 256Mi
 
+    # Hub setup at startup is slow, especially on control-plane nodes; be lenient.
+    startupProbe:
+      failureThreshold: 60
+      periodSeconds: 10
+      timeoutSeconds: 10
+    livenessProbe:
+      failureThreshold: 6
+      periodSeconds: 15
+      timeoutSeconds: 10
+    readinessProbe:
+      failureThreshold: 6
+      periodSeconds: 10
+      timeoutSeconds: 10
+
     additionalAcquisition:
       - source: file
         filenames:
