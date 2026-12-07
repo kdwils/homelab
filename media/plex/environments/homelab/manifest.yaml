@@ -68,10 +68,6 @@ spec:
       targetPort: 32400
       protocol: TCP
       name: pms
-    - port: 80
-      targetPort: 32400
-      protocol: TCP
-      name: http
   selector:
     app.kubernetes.io/name: plex
     app.kubernetes.io/instance: plex
@@ -115,9 +111,6 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - name: pms
-              containerPort: 32400
-              protocol: TCP
-            - name: http
               containerPort: 32400
               protocol: TCP
           resources:

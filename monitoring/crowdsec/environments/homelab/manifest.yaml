@@ -61,6 +61,17 @@ data:
       - parsed: target_fqdn
         expression: evt.Unmarshaled.envoy[":authority"]
 ---
+# Source: crowdsec/charts/crowdsec/templates/agent-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: crowdsec-agent-config-local
+data:
+  config.yaml.local: |
+    api:
+      client:
+        unregister_on_exit: true
+---
 # Source: crowdsec/charts/crowdsec/templates/appsec-configmap.yaml
 apiVersion: v1
 kind: ConfigMap
@@ -89,6 +100,17 @@ data:
     listen_addr: 0.0.0.0:7422
     path: /
     source: appsec
+---
+# Source: crowdsec/charts/crowdsec/templates/appsec-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: crowdsec-appsec-config-local
+data:
+  config.yaml.local: |
+    api:
+      client:
+        unregister_on_exit: true
 ---
 # Source: crowdsec/charts/crowdsec/templates/docker-start-configmap.yaml
 apiVersion: v1
@@ -519,22 +541,10 @@ data:
             - 10.42.0.0/16
     db_config:
       use_wal: true
----
-# Source: crowdsec/charts/crowdsec/templates/agent-persistentVolume.yaml
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: crowdsec-agent-config-pvc
-  labels:
-    k8s-app: crowdsec
-    type: agent
-    version: v1
-spec:
-  accessModes:
-    - ReadWriteMany
-  resources:
-    requests:
-      storage: "100Mi"
+      flush:
+        agents_autodelete:
+          cert: 60m
+          login_password: 60m
 ---
 # Source: crowdsec/charts/crowdsec/templates/lapi-persistentVolume.yaml
 apiVersion: v1
@@ -676,7 +686,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/agent-configmap: 7d968b330d2e4ebffb85e474295a1aca74cb88581a968d2af663e7f43132266a
+        checksum/agent-configmap: 0f023f51f28969f347aa9af2d4cd5be354d26cca7ff4f71c1fce7826c691ccb4
         checksum/acquis-configmap: 8185100a34568e9b69ae4e88595862f34ad4c353b3e35c727ea80d83230a46d0
       labels:
         k8s-app: crowdsec
@@ -720,7 +730,7 @@ spec:
       - name: crowdsec-agent
         image: "crowdsecurity/crowdsec:v1.8.2"
         imagePullPolicy: IfNotPresent
-        command: ['sh', '-c', 'cp /tmp_config/local_api_credentials.yaml /staging/etc/crowdsec/local_api_credentials.yaml && mv -n /staging/etc/crowdsec/* /etc/crowdsec_data/ && rm -rf /staging/etc/crowdsec && ln -s /etc/crowdsec_data /etc/crowdsec && ./docker_start.sh']
+        command: ['sh', '-c', 'cp /tmp_config/local_api_credentials.yaml /staging/etc/crowdsec/local_api_credentials.yaml && ./docker_start.sh']
         env:
           - name: DISABLE_LOCAL_API
             value: "true"
@@ -801,16 +811,14 @@ spec:
         volumeMounts:
           - name: crowdsec-config
             mountPath: /tmp_config
-          - name: crowdsec-agent-config
-            mountPath: /etc/crowdsec_data
           
           - name: crowdsec-parsers-s01-parse-envoy-logs
-            mountPath: /etc/crowdsec_data/parsers/s01-parse/envoy-logs.yaml
+            mountPath: /etc/crowdsec/parsers/s01-parse/envoy-logs.yaml
             subPath: envoy-logs.yaml
           
           
           - name: acquis-config-volume
-            mountPath: /etc/crowdsec_data/acquis.yaml
+            mountPath: /etc/crowdsec/acquis.yaml
             subPath: acquis.yaml
           - name: varlog
             mountPath: /var/log
@@ -819,6 +827,9 @@ spec:
           - mountPath: /var/log/pods
             name: varlog-pods
             readOnly: true
+          - name: crowdsec-agent-config-local-volume
+            mountPath: /etc/crowdsec/config.yaml.local
+            subPath: config.yaml.local
 
       terminationGracePeriodSeconds: 30
       volumes:
@@ -830,9 +841,6 @@ spec:
       - name: varlog
         hostPath:
           path: /var/log
-      - name: crowdsec-agent-config
-        persistentVolumeClaim:
-          claimName: crowdsec-agent-config-pvc
       - name: crowdsec-parsers-s01-parse-envoy-logs
         configMap:
           name: crowdsec-parsers-s01-parse
@@ -843,6 +851,9 @@ spec:
       
       
       
+      - name: crowdsec-agent-config-local-volume
+        configMap:
+          name: crowdsec-agent-config-local
       
       - hostPath:
           path: /var/log/pods
@@ -878,7 +889,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/appsec-acquis-configmap: 1a5f251a8e060df769af66bce830f7767de9e38cc85ec16664ca7d3ace80cd10
+        checksum/appsec-acquis-configmap: a7e82bfd45e8642978a1db5e7a697287a7f8176a2ce6898669889876372075e2
       labels:
         k8s-app: crowdsec
         type: appsec
@@ -1013,6 +1024,9 @@ spec:
           - mountPath: /etc/crowdsec/appsec-configs/appsec-challenge.yaml
             name: appsec-challenge-secret
             subPath: appsec-challenge.yaml
+          - name: crowdsec-appsec-config-local-volume
+            mountPath: /etc/crowdsec/config.yaml.local
+            subPath: config.yaml.local
 
       terminationGracePeriodSeconds: 30
 
@@ -1023,6 +1037,9 @@ spec:
       - name: crowdsec-config
         emptyDir: {}
       
+      - name: crowdsec-appsec-config-local-volume
+        configMap:
+          name: crowdsec-appsec-config-local
       
       - name: appsec-challenge-secret
         secret:
@@ -1053,7 +1070,7 @@ spec:
     metadata:
       annotations:
         checksum/lapi-secret: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-        checksum/lapi-configmap: 4ad50c1d724f9850a9beb52a046e282d6d7b0c5075fa46a5cd2bfd0154ef1fac
+        checksum/lapi-configmap: 984434e65715f7ccfcf2cf52a78d6f74ca5735a9b12648cc0559a9a3ea042fb1
       labels:
         k8s-app: crowdsec
         type: lapi
@@ -1314,8 +1331,8 @@ spec:
         cpu: 1
         memory: 768Mi
       minAllowed:
-        cpu: 500m
-        memory: 500Mi
+        cpu: 100m
+        memory: 256Mi
 ---
 # Source: crowdsec/charts/homelab/templates/vpa.yaml
 apiVersion: autoscaling.k8s.io/v1
