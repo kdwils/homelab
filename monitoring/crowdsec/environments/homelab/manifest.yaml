@@ -810,6 +810,8 @@ spec:
 
         securityContext:
           allowPrivilegeEscalation: false
+          appArmorProfile:
+            type: Unconfined
           privileged: false
 
         volumeMounts:
