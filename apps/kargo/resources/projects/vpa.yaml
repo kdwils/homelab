@@ -27,7 +27,6 @@ spec:
     - chart:
         repoURL: https://kubernetes.github.io/autoscaler
         name: vertical-pod-autoscaler
-        semverConstraint: '>=0.0.0'
     - git:
         repoURL: https://github.com/kdwils/homelab.git
         branch: main

@@ -27,7 +27,6 @@ spec:
     - chart:
         repoURL: https://grafana.github.io/helm-charts
         name: tempo
-        semverConstraint: '>=0.0.0'
     - git:
         repoURL: https://github.com/kdwils/homelab.git
         branch: main

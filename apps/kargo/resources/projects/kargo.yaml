@@ -29,7 +29,6 @@ spec:
         semverConstraint: ^1.10.7
     - chart:
         repoURL: oci://ghcr.io/kdwils/charts/homelab-chart
-        semverConstraint: '>=0.0.0'
     - git:
         repoURL: https://github.com/kdwils/homelab.git
         branch: main

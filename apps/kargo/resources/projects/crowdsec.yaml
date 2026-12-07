@@ -27,10 +27,8 @@ spec:
     - chart:
         repoURL: https://crowdsecurity.github.io/helm-charts
         name: crowdsec
-        semverConstraint: '>=0.0.0'
     - chart:
         repoURL: oci://ghcr.io/kdwils/charts/homelab-chart
-        semverConstraint: '>=0.0.0'
     - git:
         repoURL: https://github.com/kdwils/homelab.git
         branch: main
