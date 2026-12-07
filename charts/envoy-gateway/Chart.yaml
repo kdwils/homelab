@@ -6,9 +6,6 @@ dependencies:
   - name: gateway-helm
     version: 1.10.0
     repository: oci://docker.io/envoyproxy
-  - name: gateway-crds-helm
-    version: 1.10.0
-    repository: oci://docker.io/envoyproxy
   - name: homelab-chart
     version: 0.2.1
     repository: oci://ghcr.io/kdwils/charts

@@ -28,9 +28,6 @@ spec:
         repoURL: oci://docker.io/envoyproxy/gateway-helm
         semverConstraint: ^1.10.0
     - chart:
-        repoURL: oci://docker.io/envoyproxy/gateway-crds-helm
-        semverConstraint: ^1.10.0
-    - chart:
         repoURL: oci://ghcr.io/kdwils/charts/homelab-chart
     - git:
         repoURL: https://github.com/kdwils/homelab.git
@@ -74,16 +71,6 @@ spec:
               value: oci://docker.io/envoyproxy
             - name: chartName
               value: gateway-helm
-        - task:
-            name: helm-update-single-oci-chart
-            kind: ClusterPromotionTask
-          vars:
-            - name: chartPath
-              value: charts/envoy-gateway
-            - name: chartRepo
-              value: oci://docker.io/envoyproxy
-            - name: chartName
-              value: gateway-crds-helm
         - task:
             name: helm-update-single-oci-chart
             kind: ClusterPromotionTask
