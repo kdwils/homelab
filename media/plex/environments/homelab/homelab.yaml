@@ -8,6 +8,12 @@ plex:
     replicas: 1
     deployStrategy: Recreate
 
+    nodeSelector:
+      kubernetes.io/hostname: w2
+
+    securityContext:
+      privileged: true
+
     image:
       repository: plexinc/pms-docker
       tag: 1.43.6.11212-fa660d0cd
@@ -35,6 +41,10 @@ plex:
       - name: transcode
         emptyDir:
           sizeLimit: 25Gi
+      - name: intel-gpu
+        hostPath:
+          path: /dev/dri
+          type: Directory
     volumeMounts:
       - mountPath: /movies
         name: media
@@ -47,6 +57,8 @@ plex:
         subPath: configs/plex
       - mountPath: /transcode
         name: transcode
+      - mountPath: /dev/dri
+        name: intel-gpu
 
   service:
     create: true
