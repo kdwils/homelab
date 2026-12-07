@@ -7,6 +7,6 @@ dependencies:
     version: 94.5.0
     repository: https://prometheus-community.github.io/helm-charts
   - name: homelab-chart
-    version: 0.2.1
+    version: 0.3.0
     repository: oci://ghcr.io/kdwils/charts
     alias: homelab
