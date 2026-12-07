@@ -64,6 +64,7 @@ blocky:
               customTTL: 1h
               mapping:
                 int.kyledev.co: 192.168.0.249
+                nas: 192.168.0.170
                 nas.int.kyledev.co: 192.168.0.170
                 k8s.int.kyledev.co: 192.168.0.20
                 ts.kyledev.co: 100.89.149.17
