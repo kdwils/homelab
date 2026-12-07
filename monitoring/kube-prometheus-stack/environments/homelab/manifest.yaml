@@ -80689,7 +80689,7 @@ kind: HTTPRoute
 metadata:
   name: grafana
   labels:
-    helm.sh/chart: homelab-0.2.1
+    helm.sh/chart: homelab-0.3.0
     app.kubernetes.io/name: homelab
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/version: "1.16.0"
@@ -80720,7 +80720,7 @@ kind: HTTPRoute
 metadata:
   name: prometheus
   labels:
-    helm.sh/chart: homelab-0.2.1
+    helm.sh/chart: homelab-0.3.0
     app.kubernetes.io/name: homelab
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/version: "1.16.0"
