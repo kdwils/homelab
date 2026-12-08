@@ -68,6 +68,7 @@ blocky:
                 nas.int.kyledev.co: 192.168.0.170
                 k8s.int.kyledev.co: 192.168.0.20
                 ts.kyledev.co: 100.89.149.17
+                plex.kyledev.co: 192.168.0.249
             blocking:
               denylists:
                 ads:
