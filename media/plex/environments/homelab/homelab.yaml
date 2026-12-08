@@ -1,3 +1,13 @@
+# Envoy Gateway defaults to a 15s request timeout, which truncates long-running
+# Plex direct-play (file.mkv) and transcode segment downloads on the public route.
+backendTrafficPolicies:
+  - name: plex-public
+    targetRoute: plex-public
+    timeout:
+      http:
+        requestTimeout: 0s
+        idleTimeout: 1h
+
 plex:
   networkPolicy:
     enabled: true
