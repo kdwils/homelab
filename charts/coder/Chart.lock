@@ -1,9 +1,9 @@
 dependencies:
 - name: coder
   repository: https://helm.coder.com/v2
-  version: 2.40.0
+  version: 2.40.1
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.3.0
-digest: sha256:a1552af6cd3b21260ea7b341c479748f9f33f886c561e9943254b5fa86b60037
-generated: "2026-12-07T05:04:25.199547064Z"
+digest: sha256:3a249b068c79121243a48d8a54fce6927070c7bc434dfd0a47ac47b5c6464f5e
+generated: "2026-12-08T21:11:49.057275925Z"
