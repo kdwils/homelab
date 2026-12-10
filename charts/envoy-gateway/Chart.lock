@@ -1,9 +1,9 @@
 dependencies:
 - name: gateway-helm
   repository: oci://docker.io/envoyproxy
-  version: 1.10.0
+  version: 1.10.1
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.3.0
-digest: sha256:02db6e9a5305b98041b941ee8ad47798517a1b6f0261b3c95ad3b0286cd11f27
-generated: "2026-12-07T04:37:58.324787961Z"
+digest: sha256:928e76460c0249223e6182244fe7bc89e998fe3e805889649ee3ca39dbb71184
+generated: "2026-12-10T05:11:53.733816498Z"
