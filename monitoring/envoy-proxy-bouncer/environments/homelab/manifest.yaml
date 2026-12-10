@@ -116,7 +116,10 @@ data:
         port: 7422
     webhook:
       bufferSize: 100
-      subscriptions: []
+      subscriptions:
+      - events:
+        - request_blocked
+        url: http://events.events.svc.cluster.local:8080/api/v1/events/envoy-bouncer/request_blocked
       timeout: 5s
 ---
 # Source: envoy-proxy-bouncer/charts/homelab-envoy-proxy-bouncer/templates/configmap-dashboard.yaml
@@ -1532,7 +1535,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 5cd095696e56ce5ee37d82ad003599af8d163f23fbe6b02c9290d63b1f16f716
+        checksum/config: a221f86c50a1bed886af1b05f4388b8d6ea98b2240c581314fb36a90a9dc05fa
       labels:
         helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.5
         app.kubernetes.io/name: homelab-envoy-proxy-bouncer
