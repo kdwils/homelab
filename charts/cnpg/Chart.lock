@@ -1,6 +1,6 @@
 dependencies:
 - name: cloudnative-pg
   repository: oci://ghcr.io/cloudnative-pg/charts
-  version: 0.29.2
-digest: sha256:c52050c47535003c38a4d5809562108d04b1c6ed077ed100d4d281a6c45f443a
-generated: "2026-11-17T13:02:15.070714105Z"
+  version: 0.30.0
+digest: sha256:a5446b13d14fe9be1d1819dd4c79b4ce988b4dff2934b9400369ae628fbf363b
+generated: "2026-12-10T13:12:20.241085489Z"
