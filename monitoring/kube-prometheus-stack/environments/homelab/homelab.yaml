@@ -1,22 +1,115 @@
-# Grafana-only deployment: Prometheus, operator, Alertmanager, exporters and default rules are all off.
-# Re-enable prometheus/prometheusOperator/crds when metrics are needed (Phase 4/5).
+# Minimal metrics stack for baselining: Prometheus + operator + node-exporter + kube-state-metrics +
+# kubelet/cAdvisor + apiserver. No Alertmanager, no default rules (no notifications; custom Grafana
+# dashboards use raw metrics). Logs/alerts live in Loki (monitoring/loki).
+# TODO: retention is 7d here and in Loki; revisit 30d once disk usage is known (see docs).
 kube-prometheus-stack:
   crds:
-    enabled: false
+    enabled: true
 
   defaultRules:
     create: false
 
-  prometheus:
+  alertmanager:
     enabled: false
+
+  prometheus:
+    enabled: true
+    ingress:
+      enabled: false
+    service:
+      type: ClusterIP
+      port: 9090
+    prometheusSpec:
+      retention: 7d
+      retentionSize: 17GB  # safety cap below the 20Gi volume
+      scrapeInterval: 60s
+      evaluationInterval: 60s
+      # pick up every ServiceMonitor/PodMonitor in the cluster (cert-manager, envoy bouncer, ...),
+      # not only ones labelled with this Helm release
+      serviceMonitorSelectorNilUsesHelmValues: false
+      podMonitorSelectorNilUsesHelmValues: false
+      ruleSelectorNilUsesHelmValues: false
+      probeSelectorNilUsesHelmValues: false
+      scrapeConfigSelectorNilUsesHelmValues: false
+      resources:
+        requests:
+          cpu: 100m
+          memory: 768Mi
+        limits:
+          memory: 2Gi
+      storageSpec:
+        volumeClaimTemplate:
+          spec:
+            storageClassName: longhorn
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 20Gi
 
   prometheusOperator:
-    enabled: false
+    enabled: true
+    admissionWebhooks:
+      enabled: false  # no cert/patch jobs needed for a single-tenant homelab
+    tls:
+      enabled: false
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+
+  kube-state-metrics:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+
+  prometheus-node-exporter:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
+
+  kubeStateMetrics:
+    enabled: true
+  nodeExporter:
+    enabled: true
+
+  # k3s runs apiserver/etcd/scheduler/controller-manager in one process: the kubelet
+  # endpoint re-exports apiserver/etcd metrics (~570k duplicate series). Drop them.
+  kubelet:
+    enabled: true
+    serviceMonitor:
+      interval: 60s
+      cAdvisorInterval: 60s
+      probes: false
+      metricRelabelings:
+        - action: drop
+          sourceLabels: [__name__, le]
+          regex: (csi_operations|storage_operation_duration)_seconds_bucket;(0.25|2.5|15|25|120|600)(\.0)?
+        - action: drop
+          sourceLabels: [__name__]
+          regex: (apiserver|etcd|aggregator|authentication|authorization|kube_apiserver|apiextensions|workqueue|rest_client|grpc_server|go_gc_duration|go_sched|kubernetes_feature)_.*
 
   kubeApiServer:
-    enabled: false
-  kubelet:
-    enabled: false
+    enabled: true
+    serviceMonitor:
+      interval: 60s
+      metricRelabelings:
+        - action: drop
+          regex: (etcd_request|apiserver_request_slo|apiserver_request_sli|apiserver_request)_duration_seconds_bucket;(0\.15|0\.2|0\.3|0\.35|0\.4|0\.45|0\.6|0\.7|0\.8|0\.9|1\.25|1\.5|1\.75|2|3|3\.5|4|4\.5|6|7|8|9|15|20|40|45|50)(\.0)?
+          sourceLabels: [__name__, le]
+        - action: drop
+          sourceLabels: [__name__]
+          regex: (apiserver_request_body_size_bytes|apiserver_response_sizes|apiserver_watch_events_sizes|apiserver_watch_list_duration_seconds|apiserver_watch_cache_read_wait_seconds|apiserver_request_sli_duration_seconds|etcd_request_duration_seconds)_bucket
+
+  # not reachable as separate targets on k3s
   coreDns:
     enabled: false
   kubeDns:
@@ -29,19 +122,12 @@ kube-prometheus-stack:
     enabled: false
   kubeProxy:
     enabled: false
-  kubeStateMetrics:
-    enabled: false
-  nodeExporter:
-    enabled: false
-
-  alertmanager:
-    enabled: false
 
   grafana:
     enabled: true
-    defaultDashboardsEnabled: false  # all of them need Prometheus
+    defaultDashboardsEnabled: false  # they depend on recording rules, which are off; custom dashboards instead
     serviceMonitor:
-      enabled: false  # no CRDs
+      enabled: true
 
     additionalDataSources:
       - name: Loki
@@ -104,7 +190,10 @@ kube-prometheus-stack:
           memory: 128Mi
       datasources:
         enabled: true
-        defaultDatasourceEnabled: false  # no Prometheus
+        defaultDatasourceEnabled: true   # Prometheus (uid: prometheus)
+        isDefaultDatasource: false       # Loki stays the default
+        alertmanager:
+          enabled: false
       dashboards:
         enabled: true
 
@@ -120,6 +209,18 @@ homelab:
         client_secret: AgC3gzI6P66kqM3k7Xm/DgvRoKdPfyQ6Lt+KV+5KKWyh+s+4cxTXcK1Dc9ug8k2/OTgFPszObH1mzPLFfO1oFEJ4A6In3KkSHQtv00mh78gTL5RDrxbULLPR1a0egZSEJYkbsw/laot2E1Ua6zyiZErZLe3K2DKOr4dJG4IhmNOaKt233K6+oPNtZOwvlTU93/eN/RBicMWnELuJ0vnDHhKtKpLTzfTO5pbjE46ijCkyKMHVz059B6uzo2PB+81ugT5b3iiV4SJuGC21s4yme4PNdxA4tkREADkNCAibiScci4dbYOm9muLtBGB8WEyfBGpDIrKXqQGyukScGB1e6AXZ01zUbmuufO6qI3erJpaNoy6kR6fR/Xk2JoxTCcylHpiYuU6EPXzZA4qAhphQ3/5QClxFwXqjg785jI7VBerRsHTnkcq11A1LV7VSVgrMOzm04gAKhUbicpGc3uCYe7Rv1cTk4rXIC9LxsQmL+5CsoaVxZz6uzdeOUFszEwbicCP4K+KI5rgYdt2EkyOC674e9qrPoZrqxuuh0h9zgom8r91nwOF6gH0+swG3rASMCPDO04Z+05m2MSqrRzBLsel5kJa+saMf1Fz6Vb/xZfcnHbndmvmnyzLxfIslcnuJUSbba62j98OlDvAgznnmNdbsTfJB37/1TK2qbUb5cT7l9H1VN/Oh7foSM5+vFAxGclRJgG8dhLHlY2pTXP0lPJWg85UlcmnmPJMgpquaG+81KQ==
 
   httproutes:
+    - name: prometheus
+      hostnames:
+        - prometheus.int.kyledev.co
+      parentRefs:
+        - name: homelab
+          namespace: envoy-gateway-system
+      rules:
+        - backendRefs:
+            - group: ""
+              kind: Service
+              name: kube-prometheus-stack-prometheus
+              port: 9090
     - name: grafana
       hostnames:
         - grafana.int.kyledev.co
