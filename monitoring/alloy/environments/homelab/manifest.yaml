@@ -31,28 +31,6 @@ metadata:
     app.kubernetes.io/component: config
 data:
   config.alloy: |-
-    // ---- OTLP traces (Envoy, apps) -> Tempo ----
-    otelcol.receiver.otlp "default" {
-      grpc { endpoint = "0.0.0.0:4317" }
-      http { endpoint = "0.0.0.0:4318" }
-      output {
-        traces = [otelcol.processor.batch.default.input]
-      }
-    }
-    
-    otelcol.processor.batch "default" {
-      output {
-        traces = [otelcol.exporter.otlp.tempo.input]
-      }
-    }
-    
-    otelcol.exporter.otlp "tempo" {
-      client {
-        endpoint = "tempo.monitoring.svc.cluster.local:4317"
-        tls { insecure = true }
-      }
-    }
-    
     // ---- Pod logs -> Loki ----
     discovery.kubernetes "pods" {
       role = "pod"
@@ -88,6 +66,22 @@ data:
     }
     
     loki.process "pods" {
+      // Blocky query log (logfmt-ish, unquoted values with spaces) -> action/client_ip/response_code labels.
+      // question_name stays in the line only (high cardinality).
+      stage.match {
+        selector = "{app=\"blocky\"} |= \"queryLog:\""
+        stage.regex {
+          expression = "client_ip=(?P<client_ip>\\S+).*response_code=(?P<response_code>\\S+) response_reason=.* response_type=(?P<action>\\S+)$"
+        }
+        stage.template {
+          source   = "action"
+          template = "{{ ToLower .Value }}"
+        }
+        stage.labels {
+          values = { action = "", client_ip = "", response_code = "" }
+        }
+      }
+    
       // Envoy JSON access logs: promote status/method as labels, keep trace id
       stage.match {
         selector = "{namespace=\"envoy-gateway-system\"}"
@@ -97,6 +91,52 @@ data:
         stage.labels {
           values = { status = "", method = "" }
         }
+      }
+      forward_to = [loki.write.default.receiver]
+    }
+    
+    // ---- journald (sshd, sudo, kernel) -> Loki ----
+    loki.relabel "journal" {
+      forward_to = []
+      rule {
+        source_labels = ["__journal__systemd_unit"]
+        target_label  = "unit"
+      }
+      rule {
+        source_labels = ["__journal__hostname"]
+        target_label  = "node"
+      }
+    }
+    
+    loki.source.journal "journal" {
+      path          = "/var/log/journal"
+      max_age       = "12h"
+      relabel_rules = loki.relabel.journal.rules
+      labels        = { job = "journal" }
+      forward_to    = [loki.write.default.receiver]
+    }
+    
+    // ---- k3s API audit log -> Loki (control-plane nodes) ----
+    local.file_match "k3s_audit" {
+      path_targets = [{ __path__ = "/var/lib/rancher/k3s/server/logs/audit.log", job = "k3s-audit", node = coalesce(sys.env("HOSTNAME"), "") }]
+    }
+    
+    loki.source.file "k3s_audit" {
+      targets    = local.file_match.k3s_audit.targets
+      forward_to = [loki.process.k3s_audit.receiver]
+    }
+    
+    loki.process "k3s_audit" {
+      // verb/resource as labels; user, namespace, response code stay in the line
+      stage.json {
+        expressions = { verb = "verb", objectRef = "objectRef" }
+      }
+      stage.json {
+        source      = "objectRef"
+        expressions = { resource = "resource" }
+      }
+      stage.labels {
+        values = { verb = "", resource = "" }
       }
       forward_to = [loki.write.default.receiver]
     }
@@ -281,14 +321,6 @@ spec:
       port: 12345
       targetPort: 12345
       protocol: "TCP"
-    - name: otlp-grpc
-      port: 4317
-      targetPort: 4317
-      protocol: TCP
-    - name: otlp-http
-      port: 4318
-      targetPort: 4318
-      protocol: TCP
 ---
 # Source: alloy/charts/alloy/templates/controllers/daemonset.yaml
 apiVersion: apps/v1
@@ -342,12 +374,6 @@ spec:
           ports:
             - containerPort: 12345
               name: http-metrics
-            - containerPort: 4317
-              name: otlp-grpc
-              protocol: TCP
-            - containerPort: 4318
-              name: otlp-http
-              protocol: TCP
           readinessProbe:
             httpGet:
               path: /-/ready
@@ -361,11 +387,22 @@ spec:
             requests:
               cpu: 25m
               memory: 96Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
           volumeMounts:
             - name: config
               mountPath: /etc/alloy
             - name: varlog
               mountPath: /var/log
+              readOnly: true
+            - mountPath: /run/log/journal
+              name: run-log-journal
+              readOnly: true
+            - mountPath: /var/lib/rancher/k3s/server/logs
+              name: k3s-audit
               readOnly: true
         - name: config-reloader
           image: quay.io/prometheus-operator/prometheus-config-reloader:v0.94.2@sha256:a1897c67478bc23434534e91ad3855280771196b1daf17144db9dbcb655bef71
@@ -399,6 +436,13 @@ spec:
         - name: varlog
           hostPath:
             path: /var/log
+        - hostPath:
+            path: /run/log/journal
+          name: run-log-journal
+        - hostPath:
+            path: /var/lib/rancher/k3s/server/logs
+            type: DirectoryOrCreate
+          name: k3s-audit
 ---
 # Source: alloy/templates/referencegrant.yaml
 apiVersion: gateway.networking.k8s.io/v1beta1
