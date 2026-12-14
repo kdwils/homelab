@@ -1,6 +1,11 @@
 alloy:
   controller:
     type: daemonset
+    # run on control-plane nodes too (journald + k3s audit log live there)
+    tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
     volumes:
       extra:
         - name: run-log-journal
@@ -76,7 +81,7 @@ alloy:
           stage.match {
             selector = "{app=\"blocky\"} |= \"queryLog:\""
             stage.regex {
-              expression = "client_ip=(?P<client_ip>\\S+).*response_code=(?P<response_code>\\S+) response_reason=.* response_type=(?P<action>\\S+)$"
+              expression = "client_ip=(?P<client_ip>\\S+).*response_code=(?P<response_code>\\S+) response_reason=.* response_type=(?P<action>\\S+)\\s*$"
             }
             stage.template {
               source   = "action"
