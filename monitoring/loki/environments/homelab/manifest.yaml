@@ -554,7 +554,7 @@ spec:
               mountPath: "/rules/fake"
           resources:
             limits:
-              memory: 512Mi
+              memory: 1Gi
             requests:
               cpu: 50m
               memory: 192Mi
