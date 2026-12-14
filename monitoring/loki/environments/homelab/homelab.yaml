@@ -56,7 +56,7 @@ loki:
         cpu: 50m
         memory: 192Mi
       limits:
-        memory: 512Mi
+        memory: 1Gi  # was 512Mi: OOMKilled once under ruler + heavy 7d dashboard queries
     persistence:
       enabled: true
       storageClass: longhorn
