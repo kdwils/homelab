@@ -117,7 +117,7 @@ spec:
             capabilities:
               drop:
               - ALL
-          image: "ghcr.io/pocket-id/pocket-id:v2.19.3-distroless"
+          image: "ghcr.io/pocket-id/pocket-id:v3.1.0"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -138,6 +138,8 @@ spec:
             - mountPath: /app/data
               name: pvc-pocketid
               readOnly: false
+            - mountPath: /app/cache
+              name: cache
           env:
             - name: APP_URL
               value: "https://pocketid.kyledev.co"
@@ -150,6 +152,8 @@ spec:
         - name: pvc-pocketid
           persistentVolumeClaim:
             claimName: pocketid
+        - emptyDir: {}
+          name: cache
 ---
 # Source: homelab/charts/pocketid/templates/httproute.yaml
 apiVersion: gateway.networking.k8s.io/v1
