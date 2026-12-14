@@ -1,0 +1,52 @@
+# Blocky DNS alerts. Labels: {app="blocky", action, client_ip, response_code}.
+# NOTE: client_ip is mostly the SNATed node address (10.42.x.0), so "per client" here means
+# per node/pod-network source until Blocky preserves real client IPs.
+groups:
+  - name: dns-security
+    interval: 1m
+    rules:
+      # Blocked queries in 10m > 5x the average 10m rate over 24h, with an absolute floor of 50.
+      - alert: DNSBlockedSpike
+        expr: |
+          (
+            sum by (client_ip) (count_over_time({app="blocky", action="blocked"}[10m])) > 50
+          )
+          and
+          (
+            sum by (client_ip) (count_over_time({app="blocky", action="blocked"}[10m]))
+            > 5 * (sum by (client_ip) (count_over_time({app="blocky", action="blocked"}[24h])) / 144)
+          )
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Blocked DNS queries spiking from {{ $labels.client_ip }}"
+
+      # Observed peak is ~150 per 10m from the busiest node (search-domain NXDOMAINs).
+      - alert: DNSHighNXDOMAINRate
+        expr: |
+          sum by (client_ip) (count_over_time({app="blocky", response_code="NXDOMAIN"}[10m])) > 300
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High NXDOMAIN rate from {{ $labels.client_ip }} (DGA/malware pattern?)"
+
+      - alert: DNSNewClientHighVolume
+        expr: |
+          sum by (client_ip) (count_over_time({app="blocky", client_ip!=""}[1h])) > 200
+          unless
+          sum by (client_ip) (count_over_time({app="blocky", client_ip!=""}[7d] offset 1h))
+        labels:
+          severity: info
+        annotations:
+          summary: "DNS client {{ $labels.client_ip }} unseen in the retention window is sending high volume"
+
+      # First label >= 50 chars. Excludes known benign: *.invalid. probes and Microsoft Teams trouter.
+      - alert: DNSQueryToTunnelingDomain
+        expr: |
+          sum(count_over_time({app="blocky"} |~ "question_name=[a-z0-9-]{50,}\\." !~ "question_name=\\S+\\.(invalid|office\\.net)\\. " [10m])) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "DNS query with very long label (possible tunneling)"

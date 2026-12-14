@@ -1,0 +1,95 @@
+# k3s API audit alerts. Source: {job="k3s-audit", node, verb, resource} (m1-m3 only).
+# Allowlists were built from 24h-7d of real audit data; extend them deliberately.
+groups:
+  - name: k8s-audit-security
+    interval: 1m
+    rules:
+      - alert: PodExecInto
+        expr: |
+          sum by (user, node) (
+            count_over_time(
+              {job="k3s-audit", resource="pods"} |= "/exec"
+              | json user="user.username", subresource="objectRef.subresource"
+              | subresource="exec"
+              | user!="system:admin"
+              [5m]
+            )
+          ) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "kubectl exec into a pod by {{ $labels.user }}"
+
+      # get/list of secrets by anything outside the known controllers.
+      - alert: SecretReadByUnexpectedSA
+        expr: |
+          sum by (user, node) (
+            count_over_time(
+              {job="k3s-audit", resource="secrets", verb=~"get|list"}
+              | json user="user.username"
+              | user!~"system:admin|system:k3s-supervisor|system:kube-.*|system:serviceaccount:(argocd|cert-manager|cnpg|envoy-gateway-system|kargo|kube-system|longhorn-system|metallb-system|monitoring|tailscale|system-upgrade):.*|system:serviceaccount:bluesky:baldsky"
+              [5m]
+            )
+          ) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Secret read by unexpected identity {{ $labels.user }}"
+
+      # RBAC writes by anyone other than the GitOps/controller identities seen in real data.
+      - alert: RBACChange
+        expr: |
+          sum by (user, resource, verb) (
+            count_over_time(
+              {job="k3s-audit", resource=~"clusterrolebindings|rolebindings|clusterroles|roles", verb=~"create|update|patch|delete"}
+              | json user="user.username"
+              | user!~"system:k3s-supervisor|system:serviceaccount:argocd:argocd-application-controller|system:serviceaccount:kube-system:generic-garbage-collector|system:serviceaccount:kargo:kargo-management-controller|system:serviceaccount:cnpg:cnpg-cloudnative-pg|system:serviceaccount:tailscale:operator"
+              [5m]
+            )
+          ) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.verb }} on {{ $labels.resource }} by {{ $labels.user }}"
+
+      - alert: AnonymousAccess
+        expr: |
+          sum by (node) (
+            count_over_time(
+              {job="k3s-audit"} |= "system:anonymous"
+              | json user="user.username", code="responseStatus.code"
+              | user="system:anonymous"
+              | code<400
+              [5m]
+            )
+          ) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Successful anonymous API request on {{ $labels.node }}"
+
+      - alert: RepeatedForbidden
+        expr: |
+          sum by (user) (
+            count_over_time(
+              {job="k3s-audit"} |= "\"code\":403"
+              | json user="user.username", code="responseStatus.code"
+              | code="403"
+              [5m]
+            )
+          ) > 20
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than 20 forbidden API responses in 5m for {{ $labels.user }}"
+
+      # The audit policy/config is applied manually per node; this catches drift or a dead collector.
+      - alert: AuditLogGoneSilent
+        expr: |
+          absent_over_time({job="k3s-audit", node="m1"}[30m])
+          or absent_over_time({job="k3s-audit", node="m2"}[30m])
+          or absent_over_time({job="k3s-audit", node="m3"}[30m])
+        labels:
+          severity: warning
+        annotations:
+          summary: "No k3s audit log lines from {{ $labels.node }} for 30m"

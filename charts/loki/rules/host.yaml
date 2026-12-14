@@ -1,0 +1,41 @@
+# Host-level security alerts from journald (Alloy: {job="journal", unit, node}).
+# Journal lines with no systemd unit (kernel messages) have no `unit` label, so match unit="".
+groups:
+  - name: host-security
+    interval: 1m
+    rules:
+      - alert: SSHFailedLoginBurst
+        expr: |
+          sum by (node) (count_over_time({job="journal", unit="ssh.service"} |~ "Failed password|Invalid user" [5m])) > 10
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than 10 failed SSH logins in 5m on {{ $labels.node }}"
+
+      # Accepted login from a source address not seen in the previous (up to 7d) retention window.
+      - alert: SSHLoginFromNewIP
+        expr: |
+          sum by (src) (count_over_time({job="journal", unit="ssh.service"} |= "Accepted" | regexp "from (?P<src>\\S+) port" [15m]))
+          unless
+          sum by (src) (count_over_time({job="journal", unit="ssh.service"} |= "Accepted" | regexp "from (?P<src>\\S+) port" [7d] offset 15m))
+        labels:
+          severity: warning
+        annotations:
+          summary: "SSH login accepted from previously unseen address {{ $labels.src }}"
+
+      # sudo does not log COMMAND= lines to the journal here, only PAM session open/close.
+      - alert: SudoSessionOpened
+        expr: |
+          sum by (node) (count_over_time({job="journal"} |= "pam_unix(sudo:session): session opened" [5m])) > 0
+        labels:
+          severity: info
+        annotations:
+          summary: "sudo session opened on {{ $labels.node }}"
+
+      - alert: KernelOOMOrSegfault
+        expr: |
+          sum by (node) (count_over_time({job="journal", unit=""} |~ "Out of memory|oom-kill|segfault" [5m])) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Kernel OOM kill or segfault on {{ $labels.node }}"
