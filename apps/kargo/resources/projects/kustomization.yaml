@@ -40,5 +40,6 @@ resources:
   - tailscale.yaml
   - tempo.yaml
   - transmission.yaml
+  - kyverno.yaml
   - vpa.yaml
   - vaultwarden.yaml
