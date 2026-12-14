@@ -16,6 +16,8 @@ loki:
     storage:
       type: filesystem
     limits_config:
+      # TODO: 7d for now. Check Loki PVC usage / Prometheus TSDB size after a few weeks and consider 30d
+      # (720h) so monthly patterns (Renovate/Kargo bursts) show up in the baseline dashboards.
       retention_period: 168h
     compactor:
       retention_enabled: true
