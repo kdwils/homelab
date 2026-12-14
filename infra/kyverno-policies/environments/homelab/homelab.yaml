@@ -1,0 +1,12 @@
+# Overrides for charts/kyverno-policies. Everything starts in Audit.
+policies:
+  disallowHostAccess:
+    actions: [Audit]
+    # Workloads that legitimately need host access (reviewed from live pods).
+    extraExcludedNamespaces:
+      - crowdsec
+      - metallb-system
+      - monitoring
+      - tailscale
+      - media
+      - system-upgrade
