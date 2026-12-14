@@ -434,3 +434,11 @@ Coder workspace templates and modules can be stored under `apps/coder/templates/
 - When adding or removing a Kargo-managed app, update both the per-app Kargo project and the global `render-homelab` ClusterPromotionTask
 - Review Kargo PRs carefully - they modify deployment manifests
 - Do not commit `secrets/`, `secret.yaml`, `values.yaml`, or `.terraform/` directories
+
+## Git Rules
+
+- NEVER push directly to `main`, and never bypass branch protection. All changes to `main` go through a pull request.
+- Before any `git push`, run `git branch --show-current` and confirm the branch and remote target. Do not assume the current branch is correct.
+- Only commit and push when explicitly asked. Never push to fix an earlier mistake; stop and ask instead.
+- Do not include unrelated commits in a push. If the current branch has unrelated work, ask before pushing.
+- Never delete remote branches, force push, or rewrite published history without explicit approval.

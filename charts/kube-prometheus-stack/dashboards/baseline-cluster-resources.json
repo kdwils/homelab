@@ -162,7 +162,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "node_load1 / count by (instance)(node_cpu_seconds_total{mode=\"idle\"})",
+          "expr": "sum by (instance)(node_load1) / on (instance) count by (instance)(node_cpu_seconds_total{mode=\"idle\"})",
           "legendFormat": "{{instance}}",
           "datasource": {
             "type": "prometheus",
