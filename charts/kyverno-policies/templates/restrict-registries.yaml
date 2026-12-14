@@ -1,0 +1,21 @@
+{{- with .Values.policies.restrictRegistries }}
+{{- if .enabled }}
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-registries
+spec:
+  {{- include "kp.common" (dict "root" $ "policy" .) | nindent 2 }}
+    - name: registries
+      expression: >-
+        {{ $.Values.allowedRegistries | toJson }}
+  validations:
+    - message: "Image registry is not in the allowed list."
+      expression: >-
+        variables.allContainers.all(c,
+          (size(c.image.split('/')) > 1 &&
+           (c.image.split('/')[0].contains('.') || c.image.split('/')[0].contains(':')))
+          ? variables.registries.exists(r, c.image.startsWith(r + '/'))
+          : variables.registries.exists(r, r == 'docker.io'))
+{{- end }}
+{{- end }}

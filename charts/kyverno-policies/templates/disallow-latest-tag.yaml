@@ -1,0 +1,19 @@
+{{- with .Values.policies.disallowLatestTag }}
+{{- if .enabled }}
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  {{- include "kp.common" (dict "root" $ "policy" .) | nindent 2 }}
+  validations:
+    - message: "Images must have an explicit tag or digest."
+      expression: >-
+        variables.allContainers.all(c,
+          c.image.contains('@') ||
+          c.image.split('/')[size(c.image.split('/')) - 1].contains(':'))
+    - message: "The ':latest' tag is not allowed."
+      expression: >-
+        variables.allContainers.all(c, c.image.contains('@') || !c.image.endsWith(':latest'))
+{{- end }}
+{{- end }}

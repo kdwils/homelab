@@ -15,6 +15,7 @@ resources:
   - sealed-secrets.yaml
   - tailscale.yaml
   - kyverno.yaml
+  - kyverno-policies.yaml
   - vpa.yaml
   - headlamp.yaml
   - nfs-provisioner.yaml

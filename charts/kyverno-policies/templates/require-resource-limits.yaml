@@ -1,0 +1,15 @@
+{{- with .Values.policies.requireResourceLimits }}
+{{- if .enabled }}
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-resource-limits
+spec:
+  {{- include "kp.common" (dict "root" $ "policy" .) | nindent 2 }}
+  validations:
+    - message: "Containers must set a memory limit."
+      expression: >-
+        object.spec.containers.all(c,
+          has(c.resources) && has(c.resources.limits) && 'memory' in c.resources.limits)
+{{- end }}
+{{- end }}

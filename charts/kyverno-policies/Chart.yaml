@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kyverno-policies
+description: Kyverno ValidatingPolicies for the homelab cluster (all start in Audit)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

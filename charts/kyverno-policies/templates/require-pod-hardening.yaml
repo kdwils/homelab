@@ -1,0 +1,22 @@
+{{- with .Values.policies.requirePodHardening }}
+{{- if .enabled }}
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-pod-hardening
+spec:
+  {{- include "kp.common" (dict "root" $ "policy" .) | nindent 2 }}
+  validations:
+    - message: "Containers must run as non-root (runAsNonRoot: true)."
+      expression: >-
+        variables.allContainers.all(c,
+          (has(c.securityContext) && has(c.securityContext.runAsNonRoot) && c.securityContext.runAsNonRoot) ||
+          (has(object.spec.securityContext) && has(object.spec.securityContext.runAsNonRoot) &&
+           object.spec.securityContext.runAsNonRoot))
+    - message: "Containers must use a read-only root filesystem."
+      expression: >-
+        variables.allContainers.all(c,
+          has(c.securityContext) && has(c.securityContext.readOnlyRootFilesystem) &&
+          c.securityContext.readOnlyRootFilesystem)
+{{- end }}
+{{- end }}
