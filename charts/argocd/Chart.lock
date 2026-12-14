@@ -1,9 +1,9 @@
 dependencies:
 - name: argo-cd
   repository: https://argoproj.github.io/argo-helm
-  version: 10.20.11
+  version: 10.20.12
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.3.0
-digest: sha256:c35a6b38086b040c9bbdf4d7005cfc2af278c88dffe856cbabc0fdef32545bc6
-generated: "2026-12-14T17:33:41.068330634Z"
+digest: sha256:fe5d2d79d9240e47c5b4e51c92c8bad82f06dd30ad0876a3efe4168cf5bfdd7a
+generated: "2026-12-14T17:34:22.117236034Z"
