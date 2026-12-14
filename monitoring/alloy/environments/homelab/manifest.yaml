@@ -71,7 +71,7 @@ data:
       stage.match {
         selector = "{app=\"blocky\"} |= \"queryLog:\""
         stage.regex {
-          expression = "client_ip=(?P<client_ip>\\S+).*response_code=(?P<response_code>\\S+) response_reason=.* response_type=(?P<action>\\S+)$"
+          expression = "client_ip=(?P<client_ip>\\S+).*response_code=(?P<response_code>\\S+) response_reason=.* response_type=(?P<action>\\S+)\\s*$"
         }
         stage.template {
           source   = "action"
@@ -429,6 +429,10 @@ spec:
             seccompProfile:
               type: RuntimeDefault
       dnsPolicy: ClusterFirst
+      tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Exists
       volumes:
         - name: config
           configMap:
