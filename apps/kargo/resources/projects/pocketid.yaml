@@ -26,9 +26,9 @@ spec:
   subscriptions:
     - image:
         repoURL: ghcr.io/pocket-id/pocket-id
-        constraint: ^2.0.0-0
+        constraint: ^3.0.0-0
         allowTagsRegexes:
-          - ^v\d+\.\d+\.\d+-distroless$
+          - ^v\d+\.\d+\.\d+$
         strictSemvers: false
     - git:
         repoURL: https://github.com/kdwils/homelab.git
