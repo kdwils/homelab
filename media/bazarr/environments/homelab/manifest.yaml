@@ -111,7 +111,7 @@ spec:
         {}
       containers:
         - name: bazarr
-          image: "linuxserver/bazarr:1.6.2"
+          image: "linuxserver/bazarr:1.6.3"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
