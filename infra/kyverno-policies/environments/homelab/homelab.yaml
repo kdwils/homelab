@@ -1,6 +1,32 @@
-# Overrides for charts/kyverno-policies. Everything starts in Audit.
+# Full values for charts/kyverno-policies. Kargo's helm-template step only
+# loads the listed valuesFiles (not the chart's values.yaml), so every value
+# the templates need must be set here. Everything starts in Audit.
+excludedNamespaces:
+  - kube-system
+  - kyverno
+  - argocd
+  - longhorn-system
+
+# Ignore = a Kyverno outage cannot block pod admission.
+failurePolicy: Ignore
+
+# Images without a registry host (e.g. "linuxserver/radarr") are docker.io.
+allowedRegistries:
+  - docker.io
+  - ghcr.io
+  - quay.io
+  - registry.k8s.io
+  - ecr-public.aws.com
+
 policies:
+  disallowLatestTag:
+    enabled: true
+    actions: [Audit]
+  restrictRegistries:
+    enabled: true
+    actions: [Audit]
   disallowHostAccess:
+    enabled: true
     actions: [Audit]
     # Workloads that legitimately need host access (reviewed from live pods).
     extraExcludedNamespaces:
@@ -10,3 +36,9 @@ policies:
       - tailscale
       - media
       - system-upgrade
+  requireResourceLimits:
+    enabled: true
+    actions: [Audit]
+  requirePodHardening:
+    enabled: true
+    actions: [Audit]
