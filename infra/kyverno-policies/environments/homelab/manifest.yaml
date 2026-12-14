@@ -1,0 +1,201 @@
+---
+# Source: kyverno-policies/templates/disallow-host-access.yaml
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-host-access
+spec:
+  failurePolicy: Ignore
+  validationActions:
+    - Audit
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+            - kyverno
+            - argocd
+            - longhorn-system
+            - crowdsec
+            - metallb-system
+            - monitoring
+            - tailscale
+            - media
+            - system-upgrade
+  variables:
+    - name: allContainers
+      expression: >-
+        object.spec.containers + (has(object.spec.initContainers) ? object.spec.initContainers : [])
+  validations:
+    - message: "Privileged containers are not allowed."
+      expression: >-
+        variables.allContainers.all(c,
+          !has(c.securityContext) || !has(c.securityContext.privileged) || !c.securityContext.privileged)
+    - message: "hostNetwork, hostPID and hostIPC are not allowed."
+      expression: >-
+        !(has(object.spec.hostNetwork) && object.spec.hostNetwork) &&
+        !(has(object.spec.hostPID) && object.spec.hostPID) &&
+        !(has(object.spec.hostIPC) && object.spec.hostIPC)
+    - message: "hostPath volumes are not allowed."
+      expression: >-
+        !has(object.spec.volumes) || object.spec.volumes.all(v, !has(v.hostPath))
+---
+# Source: kyverno-policies/templates/disallow-latest-tag.yaml
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  failurePolicy: Ignore
+  validationActions:
+    - Audit
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+            - kyverno
+            - argocd
+            - longhorn-system
+  variables:
+    - name: allContainers
+      expression: >-
+        object.spec.containers + (has(object.spec.initContainers) ? object.spec.initContainers : [])
+  validations:
+    - message: "Images must have an explicit tag or digest."
+      expression: >-
+        variables.allContainers.all(c,
+          c.image.contains('@') ||
+          c.image.split('/')[size(c.image.split('/')) - 1].contains(':'))
+    - message: "The ':latest' tag is not allowed."
+      expression: >-
+        variables.allContainers.all(c, c.image.contains('@') || !c.image.endsWith(':latest'))
+---
+# Source: kyverno-policies/templates/require-pod-hardening.yaml
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-pod-hardening
+spec:
+  failurePolicy: Ignore
+  validationActions:
+    - Audit
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+            - kyverno
+            - argocd
+            - longhorn-system
+  variables:
+    - name: allContainers
+      expression: >-
+        object.spec.containers + (has(object.spec.initContainers) ? object.spec.initContainers : [])
+  validations:
+    - message: "Containers must run as non-root (runAsNonRoot: true)."
+      expression: >-
+        variables.allContainers.all(c,
+          (has(c.securityContext) && has(c.securityContext.runAsNonRoot) && c.securityContext.runAsNonRoot) ||
+          (has(object.spec.securityContext) && has(object.spec.securityContext.runAsNonRoot) &&
+           object.spec.securityContext.runAsNonRoot))
+    - message: "Containers must use a read-only root filesystem."
+      expression: >-
+        variables.allContainers.all(c,
+          has(c.securityContext) && has(c.securityContext.readOnlyRootFilesystem) &&
+          c.securityContext.readOnlyRootFilesystem)
+---
+# Source: kyverno-policies/templates/require-resource-limits.yaml
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-resource-limits
+spec:
+  failurePolicy: Ignore
+  validationActions:
+    - Audit
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+            - kyverno
+            - argocd
+            - longhorn-system
+  variables:
+    - name: allContainers
+      expression: >-
+        object.spec.containers + (has(object.spec.initContainers) ? object.spec.initContainers : [])
+  validations:
+    - message: "Containers must set a memory limit."
+      expression: >-
+        object.spec.containers.all(c,
+          has(c.resources) && has(c.resources.limits) && 'memory' in c.resources.limits)
+---
+# Source: kyverno-policies/templates/restrict-registries.yaml
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-registries
+spec:
+  failurePolicy: Ignore
+  validationActions:
+    - Audit
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+            - kyverno
+            - argocd
+            - longhorn-system
+  variables:
+    - name: allContainers
+      expression: >-
+        object.spec.containers + (has(object.spec.initContainers) ? object.spec.initContainers : [])
+    - name: registries
+      expression: >-
+        ["docker.io","ghcr.io","quay.io","registry.k8s.io","ecr-public.aws.com"]
+  validations:
+    - message: "Image registry is not in the allowed list."
+      expression: >-
+        variables.allContainers.all(c,
+          (size(c.image.split('/')) > 1 &&
+           (c.image.split('/')[0].contains('.') || c.image.split('/')[0].contains(':')))
+          ? variables.registries.exists(r, c.image.startsWith(r + '/'))
+          : variables.registries.exists(r, r == 'docker.io'))
