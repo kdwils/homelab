@@ -5,3 +5,6 @@ resources:
   - envoy-bouncer.yaml
   - namespace.yaml
   - crowdsec.yaml
+  - loki.yaml
+  - alloy.yaml
+  - kube-prometheus-stack.yaml

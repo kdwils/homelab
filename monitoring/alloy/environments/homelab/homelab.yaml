@@ -1,6 +1,16 @@
 alloy:
   controller:
     type: daemonset
+    volumes:
+      extra:
+        - name: run-log-journal
+          hostPath:
+            path: /run/log/journal
+        # k3s API audit log (control-plane nodes only; created empty on workers). Root-owned 0600.
+        - name: k3s-audit
+          hostPath:
+            path: /var/lib/rancher/k3s/server/logs
+            type: DirectoryOrCreate
   alloy:
     resources:
       requests:
@@ -10,40 +20,22 @@ alloy:
         memory: 256Mi
     mounts:
       varlog: true
-    extraPorts:
-      - name: otlp-grpc
-        port: 4317
-        targetPort: 4317
-        protocol: TCP
-      - name: otlp-http
-        port: 4318
-        targetPort: 4318
-        protocol: TCP
+      extra:
+        - name: run-log-journal
+          mountPath: /run/log/journal
+          readOnly: true
+        - name: k3s-audit
+          mountPath: /var/lib/rancher/k3s/server/logs
+          readOnly: true
+    # Runs as root (image default) to read the root-only audit log and journal. Do NOT set
+    # runAsNonRoot/runAsUser here. Hardened otherwise.
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: [ALL]
     configMap:
       create: true
       content: |
-        // ---- OTLP traces (Envoy, apps) -> Tempo ----
-        otelcol.receiver.otlp "default" {
-          grpc { endpoint = "0.0.0.0:4317" }
-          http { endpoint = "0.0.0.0:4318" }
-          output {
-            traces = [otelcol.processor.batch.default.input]
-          }
-        }
-
-        otelcol.processor.batch "default" {
-          output {
-            traces = [otelcol.exporter.otlp.tempo.input]
-          }
-        }
-
-        otelcol.exporter.otlp "tempo" {
-          client {
-            endpoint = "tempo.monitoring.svc.cluster.local:4317"
-            tls { insecure = true }
-          }
-        }
-
         // ---- Pod logs -> Loki ----
         discovery.kubernetes "pods" {
           role = "pod"
@@ -79,6 +71,22 @@ alloy:
         }
 
         loki.process "pods" {
+          // Blocky query log (logfmt-ish, unquoted values with spaces) -> action/client_ip/response_code labels.
+          // question_name stays in the line only (high cardinality).
+          stage.match {
+            selector = "{app=\"blocky\"} |= \"queryLog:\""
+            stage.regex {
+              expression = "client_ip=(?P<client_ip>\\S+).*response_code=(?P<response_code>\\S+) response_reason=.* response_type=(?P<action>\\S+)$"
+            }
+            stage.template {
+              source   = "action"
+              template = "{{`{{ ToLower .Value }}`}}"
+            }
+            stage.labels {
+              values = { action = "", client_ip = "", response_code = "" }
+            }
+          }
+
           // Envoy JSON access logs: promote status/method as labels, keep trace id
           stage.match {
             selector = "{namespace=\"envoy-gateway-system\"}"
@@ -88,6 +96,52 @@ alloy:
             stage.labels {
               values = { status = "", method = "" }
             }
+          }
+          forward_to = [loki.write.default.receiver]
+        }
+
+        // ---- journald (sshd, sudo, kernel) -> Loki ----
+        loki.relabel "journal" {
+          forward_to = []
+          rule {
+            source_labels = ["__journal__systemd_unit"]
+            target_label  = "unit"
+          }
+          rule {
+            source_labels = ["__journal__hostname"]
+            target_label  = "node"
+          }
+        }
+
+        loki.source.journal "journal" {
+          path          = "/var/log/journal"
+          max_age       = "12h"
+          relabel_rules = loki.relabel.journal.rules
+          labels        = { job = "journal" }
+          forward_to    = [loki.write.default.receiver]
+        }
+
+        // ---- k3s API audit log -> Loki (control-plane nodes) ----
+        local.file_match "k3s_audit" {
+          path_targets = [{ __path__ = "/var/lib/rancher/k3s/server/logs/audit.log", job = "k3s-audit", node = coalesce(sys.env("HOSTNAME"), "") }]
+        }
+
+        loki.source.file "k3s_audit" {
+          targets    = local.file_match.k3s_audit.targets
+          forward_to = [loki.process.k3s_audit.receiver]
+        }
+
+        loki.process "k3s_audit" {
+          // verb/resource as labels; user, namespace, response code stay in the line
+          stage.json {
+            expressions = { verb = "verb", objectRef = "objectRef" }
+          }
+          stage.json {
+            source      = "objectRef"
+            expressions = { resource = "resource" }
+          }
+          stage.labels {
+            values = { verb = "", resource = "" }
           }
           forward_to = [loki.write.default.receiver]
         }

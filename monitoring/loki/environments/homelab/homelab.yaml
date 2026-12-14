@@ -20,9 +20,33 @@ loki:
     compactor:
       retention_enabled: true
       delete_request_store: filesystem
+    # Ruler: evaluates LogQL rules. No Alertmanager (no notifications yet); firing alerts are
+    # visible in Grafana > Alerting via the Loki datasource.
+    # Rules come from ConfigMaps labelled `loki_rule` (picked up by the sidecar into /rules/fake;
+    # `fake` is the tenant ID when auth_enabled is false).
+    rulerConfig:
+      wal:
+        dir: /var/loki/ruler-wal
+      storage:
+        type: local
+        local:
+          directory: /rules
+      rule_path: /var/loki/rules-tmp
+      enable_api: true
+      ring:
+        kvstore:
+          store: inmemory
   sidecar:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
     rules:
-      enabled: false
+      enabled: true
+      folder: /rules/fake
+      searchNamespace: monitoring
   singleBinary:
     replicas: 0
     resources:

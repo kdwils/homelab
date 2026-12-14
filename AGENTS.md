@@ -186,7 +186,16 @@ httproute:
       namespace: envoy-gateway-system
 ```
 
-See `docs/diagrams/` for the full picture of how these hostnames resolve and route into the gateway (Cloudflare Tunnel, the Plex VPS+Caddy exception, Pihole DNS, cert-manager, CrowdSec ext-authz) and how Kargo/ArgoCD fit around it.
+See `docs/diagrams/` for the full picture of how these hostnames resolve and route into the gateway (Cloudflare Tunnel, the Plex VPS+Caddy exception, Blocky DNS, cert-manager, CrowdSec ext-authz) and how Kargo/ArgoCD fit around it.
+
+#### Plex routing and DNS
+
+Plex is the exception to the Cloudflare Tunnel pattern. Public `plex.kyledev.co` resolves to Cloudflare, which forwards to a public VPS (Caddy). The VPS reaches the homelab gateway over Tailscale (`ts-homelab-gateway` pod), so Envoy sees the Tailscale proxy pod as the client and the real client IP only via `X-Forwarded-For` (a Cloudflare edge IP).
+
+- **LAN clients must not use that path.** Blocky (`infra/blocky/environments/homelab/homelab.yaml`, `customDNS.mapping`) maps `plex.kyledev.co` to the MetalLB gateway IP `192.168.0.249`. Without it, LAN clients (e.g. the TV) hairpin through Cloudflare -> VPS -> Tailscale, get classified as remote by Plex, and buffer. LAN traffic reaches Envoy SNATed as a node pod-network address (`10.42.x.x`).
+- Plex's `LanNetworksBandwidth` must include `192.168.0.0/24,10.42.0.0/16` so those sessions count as local. It is set in Plex's own Preferences, not in this repo.
+- Envoy Gateway has a default 15s route request timeout, which truncates long Plex downloads (`/library/parts/.../file.mkv`). `media/plex/environments/homelab/homelab.yaml` sets a `backendTrafficPolicies` entry (`requestTimeout: 0s`) for the `plex-public` route.
+- `charts/homelab/templates/backend-traffic-policies.yaml` renders the top-level `backendTrafficPolicies:` list (`name`, `targetRoute`, `timeout`) in any app's values file as an Envoy Gateway `BackendTrafficPolicy`, since the shared homelab-chart does not support it.
 
 ### Authentication
 
