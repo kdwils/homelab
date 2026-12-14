@@ -1,0 +1,15 @@
+# Loki ruler rules. The rules sidecar loads ConfigMaps labelled `loki_rule` from this namespace
+# into /rules/fake (tenant "fake" because auth_enabled is false).
+{{- range $name, $_ := .Files.Glob "rules/*.yaml" }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loki-rules-{{ base $name | trimSuffix ".yaml" }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    loki_rule: "1"
+data:
+  {{ base $name }}: |-
+{{ $.Files.Get $name | indent 4 }}
+{{- end }}
