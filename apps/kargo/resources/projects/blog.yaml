@@ -116,3 +116,38 @@ spec:
           config:
             repoURL: ${{ vars.gitRepo }}
             prNumber: ${{ outputs['open-pr-main'].pr.id }}
+---
+# Freight-driven stage (migration prototype). Manual promotion only.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: dev
+  namespace: blog
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: blog
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      steps:
+        - task:
+            name: render-app
+            kind: ClusterPromotionTask
+          vars:
+            - name: app
+              value: blog-dev
+            - name: valuesFile
+              value: apps/blog/environments/dev/homelab.yaml
+            - name: namespace
+              value: blog
+            - name: releaseName
+              value: blog
+            - name: argoApp
+              value: blog-dev
+            - name: imageRepo
+              value: ghcr.io/kdwils/blog
+            - name: imageTagKey
+              value: blog.deployment.image.tag
