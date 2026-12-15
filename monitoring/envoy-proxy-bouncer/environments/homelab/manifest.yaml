@@ -106,7 +106,6 @@ data:
       routes:
       - hosts:
         - bluesky.kyledev.co
-        - baldsky.kyledev.co
         - plex.kyledev.co
         path: /
         port: 7423
@@ -1535,7 +1534,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: a221f86c50a1bed886af1b05f4388b8d6ea98b2240c581314fb36a90a9dc05fa
+        checksum/config: 11599f8512ee5c5ef7d15b6b012dfe422fe60de48ae8740644749eb63e55a0b9
       labels:
         helm.sh/chart: homelab-envoy-proxy-bouncer-0.8.5
         app.kubernetes.io/name: homelab-envoy-proxy-bouncer
