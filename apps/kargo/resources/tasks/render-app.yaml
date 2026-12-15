@@ -94,10 +94,30 @@ spec:
         message: |
           Render ${{ vars.app }}
           Source commit: ${{ commitFrom(vars.gitRepo).ID }}
+    # Review gate: the rendered manifest change is pushed to a feature branch and
+    # opened as a PR against rendered/<app>. The promotion waits for the merge.
+    # If the render is unchanged (git-commit Skipped) there is nothing to review.
     - uses: git-push
       as: push
+      if: ${{ status('commit') == "Succeeded" }}
       config:
         path: ./out
+        generateTargetBranch: true
+    - uses: git-open-pr
+      as: open-pr
+      if: ${{ status('commit') == "Succeeded" }}
+      config:
+        repoURL: ${{ vars.gitRepo }}
+        sourceBranch: ${{ task.outputs.push.branch }}
+        targetBranch: rendered/${{ vars.app }}
+        title: Render ${{ vars.app }}
+        description: Rendered from ${{ commitFrom(vars.gitRepo).ID }}
+    - uses: git-wait-for-pr
+      as: wait-for-pr
+      if: ${{ status('commit') == "Succeeded" }}
+      config:
+        repoURL: ${{ vars.gitRepo }}
+        prNumber: ${{ task.outputs['open-pr'].pr.id }}
     - uses: argocd-update
       as: sync
       if: ${{ vars.argoApp != "" }}
@@ -107,7 +127,7 @@ spec:
             namespace: argocd
             sources:
               - repoURL: ${{ vars.gitRepo }}
-                desiredRevision: ${{ task.outputs.commit.commit }}
+                desiredRevision: '${{ status(''commit'') == "Succeeded" ? task.outputs[''wait-for-pr''].commit : task.outputs.commit.commit }}'
                 # The Application's targetRevision (the rendered/<app> branch)
                 # is owned by git via the parent app. Do not rewrite it, or
                 # selfHeal would revert it.
