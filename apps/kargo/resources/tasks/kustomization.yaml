@@ -6,3 +6,4 @@ resources:
   - git-ops-commit-pr.yaml
   - helm-update-single-chart.yaml
   - render-app.yaml
+  - render-app-wrapper.yaml

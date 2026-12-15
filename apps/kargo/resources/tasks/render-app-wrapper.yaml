@@ -1,0 +1,101 @@
+# Freight-driven render for wrapper charts (no single image; chart version
+# comes from Freight). Freight-driven render: renders one app from the exact git commit, image tag
+# and chart pinned in the promoted Freight, writes it to its own rendered
+# branch, then pins the Argo CD Application to that rendered commit.
+# Promoting older Freight therefore reproduces the older deployment.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ClusterPromotionTask
+metadata:
+  name: render-app-wrapper
+spec:
+  vars:
+    - name: gitRepo
+      value: https://github.com/kdwils/homelab
+    - name: chartPath
+      value: charts/homelab
+    - name: app
+    - name: valuesFile
+    - name: includeCRDs
+      value: "false"
+    - name: namespace
+    - name: releaseName
+    - name: argoApp
+    - name: chartRepo
+    - name: chartName
+  steps:
+    - uses: git-clone
+      as: clone
+      config:
+        repoURL: ${{ vars.gitRepo }}
+        checkout:
+          - commit: ${{ commitFrom(vars.gitRepo).ID }}
+            path: ./src
+          - branch: rendered/${{ vars.app }}
+            create: true
+            path: ./out
+    - uses: git-clear
+      as: clear
+      config:
+        path: ./out
+    - uses: helm-update-chart
+      as: update-chart
+      config:
+        path: ./src/${{ vars.chartPath }}
+        charts:
+          - repository: ${{ vars.chartRepo }}
+            name: ${{ vars.chartName }}
+            version: '${{ vars.chartRepo startsWith "oci://" ? chartFrom(vars.chartRepo + "/" + vars.chartName).Version : chartFrom(vars.chartRepo, vars.chartName).Version }}'
+    - uses: helm-template
+      as: render
+      config:
+        path: ./src/${{ vars.chartPath }}
+        valuesFiles:
+          - ./src/${{ vars.valuesFile }}
+        namespace: ${{ vars.namespace }}
+        releaseName: ${{ vars.releaseName }}
+        includeCRDs: ${{ vars.includeCRDs == "true" }}
+        outPath: ./out/manifest.yaml
+    - uses: git-commit
+      as: commit
+      config:
+        path: ./out
+        message: |
+          Render ${{ vars.app }}
+          Source commit: ${{ commitFrom(vars.gitRepo).ID }}
+    # Review gate: the rendered manifest change is pushed to a feature branch and
+    # opened as a PR against rendered/<app>. The promotion waits for the merge.
+    # If the render is unchanged (git-commit Skipped) there is nothing to review.
+    - uses: git-push
+      as: push
+      if: ${{ status('commit') == "Succeeded" }}
+      config:
+        path: ./out
+        generateTargetBranch: true
+    - uses: git-open-pr
+      as: open-pr
+      if: ${{ status('commit') == "Succeeded" }}
+      config:
+        repoURL: ${{ vars.gitRepo }}
+        sourceBranch: ${{ task.outputs.push.branch }}
+        targetBranch: rendered/${{ vars.app }}
+        title: Render ${{ vars.app }}
+        description: Rendered from ${{ commitFrom(vars.gitRepo).ID }}
+    - uses: git-wait-for-pr
+      as: wait-for-pr
+      if: ${{ status('commit') == "Succeeded" }}
+      config:
+        repoURL: ${{ vars.gitRepo }}
+        prNumber: ${{ task.outputs['open-pr'].pr.id }}
+    - uses: argocd-update
+      as: sync
+      config:
+        apps:
+          - name: ${{ vars.argoApp }}
+            namespace: argocd
+            sources:
+              - repoURL: ${{ vars.gitRepo }}
+                desiredRevision: '${{ status(''commit'') == "Succeeded" ? task.outputs[''wait-for-pr''].commit : task.outputs.commit.commit }}'
+                # The Application's targetRevision (the rendered/<app> branch)
+                # is owned by git via the parent app. Do not rewrite it, or
+                # selfHeal would revert it.
+                updateTargetRevision: false
