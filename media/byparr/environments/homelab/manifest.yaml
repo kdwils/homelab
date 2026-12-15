@@ -5,7 +5,7 @@ kind: NetworkPolicy
 metadata:
   name: byparr
   labels:
-    helm.sh/chart: byparr-0.3.1
+    helm.sh/chart: byparr-0.3.2
     app.kubernetes.io/name: byparr
     app.kubernetes.io/instance: byparr
     app.kubernetes.io/version: "1.16.0"
@@ -30,7 +30,7 @@ kind: ServiceAccount
 metadata:
   name: byparr
   labels:
-    helm.sh/chart: byparr-0.3.1
+    helm.sh/chart: byparr-0.3.2
     app.kubernetes.io/name: byparr
     app.kubernetes.io/instance: byparr
     app.kubernetes.io/version: "1.16.0"
@@ -43,7 +43,7 @@ kind: Service
 metadata:
   name: byparr
   labels:
-    helm.sh/chart: byparr-0.3.1
+    helm.sh/chart: byparr-0.3.2
     app.kubernetes.io/name: byparr
     app.kubernetes.io/instance: byparr
     app.kubernetes.io/version: "1.16.0"
@@ -65,7 +65,7 @@ kind: Deployment
 metadata:
   name: byparr
   labels:
-    helm.sh/chart: byparr-0.3.1
+    helm.sh/chart: byparr-0.3.2
     app.kubernetes.io/name: byparr
     app.kubernetes.io/instance: byparr
     app.kubernetes.io/version: "1.16.0"
@@ -81,7 +81,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: byparr-0.3.1
+        helm.sh/chart: byparr-0.3.2
         app.kubernetes.io/name: byparr
         app.kubernetes.io/instance: byparr
         app.kubernetes.io/version: "1.16.0"
@@ -115,7 +115,7 @@ kind: HTTPRoute
 metadata:
   name: byparr
   labels:
-    helm.sh/chart: byparr-0.3.1
+    helm.sh/chart: byparr-0.3.2
     app.kubernetes.io/name: byparr
     app.kubernetes.io/instance: byparr
     app.kubernetes.io/version: "1.16.0"
@@ -146,7 +146,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: byparr
   labels:
-    helm.sh/chart: byparr-0.3.1
+    helm.sh/chart: byparr-0.3.2
     app.kubernetes.io/name: byparr
     app.kubernetes.io/instance: byparr
     app.kubernetes.io/version: "1.16.0"
