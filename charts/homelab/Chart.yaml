@@ -79,7 +79,3 @@ dependencies:
     version: ^0.3.0
     repository: oci://ghcr.io/kdwils/charts
     alias: vaultwarden
-  - name: homelab-chart
-    version: ^0.3.0
-    repository: oci://ghcr.io/kdwils/charts
-    alias: baldsky
