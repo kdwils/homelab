@@ -125,6 +125,8 @@ spec:
               value: media
             - name: releaseName
               value: overseerr
+            - name: argoApp
+              value: overseerr
             - name: chartRepo
               value: oci://ghcr.io/seerr-team/seerr
             - name: chartName

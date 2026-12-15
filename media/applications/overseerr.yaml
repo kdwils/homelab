@@ -4,7 +4,7 @@ metadata:
   name: overseerr
   namespace: argocd
   annotations:
-    kargo.akuity.io/authorized-stage: overseerr:homelab
+    kargo.akuity.io/authorized-stage: overseerr:dev
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
@@ -12,9 +12,9 @@ spec:
     namespace: media
     server: "https://kubernetes.default.svc"
   source:
-    path: media/seerr/environments/homelab
+    path: .
     repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
+    targetRevision: rendered/seerr
   sources: []
   project: media
   syncPolicy:
