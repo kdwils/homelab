@@ -1,63 +1,63 @@
 dependencies:
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
+  version: 0.3.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.1
-digest: sha256:0d8a90a962715fa8f53088fcea1ba8770d43b99648565a81d8b17d357f69b981
-generated: "2026-12-14T22:04:31.993001-05:00"
+  version: 0.3.2
+digest: sha256:7b14e08720e73e26eeeeb7ea44a3b6d50fb577d17a343c461711dbc1ef0d03cc
+generated: "2026-12-15T03:13:58.104493838Z"
