@@ -12,9 +12,9 @@ spec:
     namespace: blog
     server: "https://kubernetes.default.svc"
   source:
-    path: .
+    path: apps/blog/environments/dev
     repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: rendered/blog-dev
+    targetRevision: homelab
   sources: []
   project: apps
   syncPolicy:

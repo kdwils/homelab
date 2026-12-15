@@ -5,4 +5,3 @@ resources:
   - git-ops-clone.yaml
   - git-ops-commit-pr.yaml
   - helm-update-single-chart.yaml
-  - render-app.yaml
