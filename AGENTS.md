@@ -119,7 +119,7 @@ source:
 
 On `main`, that path contains `homelab.yaml` (source values). On the `homelab` branch, Kargo writes `manifest.yaml` (rendered manifests) to the same path.
 
-Apps using this pattern include: blog, bluesky, baldsky, mealie, pocketid, rss, vaultwarden, events, and most media apps (radarr, sonarr, bazarr, prowlarr, byparr, flaresolverr, plex, transmission, mediaz).
+Apps using this pattern include: blog, bluesky, mealie, pocketid, rss, vaultwarden, events, and most media apps (radarr, sonarr, bazarr, prowlarr, byparr, flaresolverr, plex, transmission, mediaz).
 
 **Pattern A2: Third-party chart wrapper** (`charts/<component>/`)
 
@@ -434,3 +434,20 @@ Coder workspace templates and modules can be stored under `apps/coder/templates/
 - When adding or removing a Kargo-managed app, update both the per-app Kargo project and the global `render-homelab` ClusterPromotionTask
 - Review Kargo PRs carefully - they modify deployment manifests
 - Do not commit `secrets/`, `secret.yaml`, `values.yaml`, or `.terraform/` directories
+
+## Fix Quality Rules
+
+- Never apply a one-off or manual fix (scaling a ReplicaSet, deleting a pod, patching a live resource, `kubectl rollout restart`) as the solution to a problem. ArgoCD self-heal reverts live edits, and the problem returns on the next rollout or sync. Manual actions are only acceptable as a clearly labeled temporary unblock, and only alongside the permanent fix in git.
+- Find the root cause and fix it in the repo (values, chart, or Kargo task) so the problem cannot recur. If the root cause is in `homelab-chart` (kdwils/helm-charts), change the chart; do not work around it.
+- Never propose fragile glue: log-scraping plus manual joins, regex-parsing another component's output to recover data it does not own, or custom scripts bridging systems that lack the capability. If a component cannot provide the data, say so and point to the layer that owns it (e.g. pod-level DNS attribution belongs to the CNI, Cilium/Hubble), rather than reconstructing it downstream.
+- Do not offer "revert the change" or "loosen the constraint" as a peer option to a real fix when it only reintroduces the original risk. Recommend the real fix.
+- Before changing scheduling constraints (required anti-affinity, topology spread, taints, `externalTrafficPolicy`), check the full rollout path: schedulable node count (the control planes are tainted), Deployment `maxSurge`/`maxUnavailable`, and what happens during a rolling update with the new constraint.
+- Bumping `homelab-chart` re-renders every app (the `helm.sh/chart` label is in pod templates), so every pod on the shared chart restarts. State that cost before proposing a bump.
+
+## Git Rules
+
+- NEVER push directly to `main`, and never bypass branch protection. All changes to `main` go through a pull request.
+- Before any `git push`, run `git branch --show-current` and confirm the branch and remote target. Do not assume the current branch is correct.
+- Only commit and push when explicitly asked. Never push to fix an earlier mistake; stop and ask instead.
+- Do not include unrelated commits in a push. If the current branch has unrelated work, ask before pushing.
+- Never delete remote branches, force push, or rewrite published history without explicit approval.
