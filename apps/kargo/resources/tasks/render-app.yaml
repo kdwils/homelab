@@ -92,7 +92,7 @@ spec:
             namespace: argocd
             sources:
               - repoURL: ${{ vars.gitRepo }}
-                desiredRevision: ${{ outputs.commit.commit }}
+                desiredRevision: ${{ task.outputs.commit.commit }}
                 # The Application's targetRevision (the rendered/<app> branch)
                 # is owned by git via the parent app. Do not rewrite it, or
                 # selfHeal would revert it.
