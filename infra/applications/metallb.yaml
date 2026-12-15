@@ -4,7 +4,7 @@ metadata:
   name: metallb
   namespace: argocd
   annotations:
-    kargo.akuity.io/authorized-stage: metallb-system:main
+    kargo.akuity.io/authorized-stage: metallb-system:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:

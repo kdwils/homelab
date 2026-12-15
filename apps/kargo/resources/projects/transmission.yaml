@@ -64,3 +64,38 @@ spec:
         - task:
             name: update-source-main
             kind: ClusterPromotionTask
+---
+# Freight-driven stage (migration prototype). Manual promotion only.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: homelab
+  namespace: transmission
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: transmission
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      steps:
+        - task:
+            name: render-app
+            kind: ClusterPromotionTask
+          vars:
+            - name: app
+              value: transmission
+            - name: valuesFile
+              value: media/transmission/environments/homelab/homelab.yaml
+            - name: namespace
+              value: media
+            - name: releaseName
+              value: transmission
+            - name: argoApp
+              value: transmission
+            - name: imageRepo
+              value: haugene/transmission-openvpn
+            - name: imageTagKey
+              value: transmission.deployment.image.tag

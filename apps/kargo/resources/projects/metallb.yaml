@@ -94,3 +94,38 @@ spec:
               value: "Update metallb chart dependency"
             - name: prDescription
               value: Update metallb chart dependency
+---
+# Freight-driven stage (migration prototype). Manual promotion only.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: homelab
+  namespace: metallb-system
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: metallb-system
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      steps:
+        - task:
+            name: render-app
+            kind: ClusterPromotionTask
+          vars:
+            - name: app
+              value: metallb
+            - name: chartPath
+              value: charts/metallb
+            - name: valuesFile
+              value: infra/metallb/environments/homelab/homelab.yaml
+            - name: namespace
+              value: metallb-system
+            - name: releaseName
+              value: metallb
+            - name: argoApp
+              value: metallb
+            - name: includeCRDs
+              value: "true"

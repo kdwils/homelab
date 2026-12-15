@@ -94,3 +94,37 @@ spec:
               value: "Update ArgoCD chart dependencies"
             - name: prDescription
               value: Update ArgoCD chart dependencies (argo-cd + homelab-chart)
+---
+# Freight-driven stage (migration prototype). Manual promotion only.
+# Named "homelab" to match the Application's authorized-stage annotation.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: homelab
+  namespace: argocd
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: argocd
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      steps:
+        - task:
+            name: render-app
+            kind: ClusterPromotionTask
+          vars:
+            - name: app
+              value: argocd
+            - name: chartPath
+              value: charts/argocd
+            - name: valuesFile
+              value: infra/argocd/environments/homelab/homelab.yaml
+            - name: namespace
+              value: argocd
+            - name: releaseName
+              value: argocd
+            - name: includeCRDs
+              value: "true"

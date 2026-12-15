@@ -81,3 +81,39 @@ spec:
               value: "Update cert-manager chart dependencies"
             - name: prDescription
               value: Update cert-manager chart dependencies
+---
+# Freight-driven stage (migration prototype). Manual promotion only.
+# Named "homelab" to match the Application's authorized-stage annotation.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: homelab
+  namespace: cert-manager
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: cert-manager
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      steps:
+        - task:
+            name: render-app
+            kind: ClusterPromotionTask
+          vars:
+            - name: app
+              value: cert-manager
+            - name: chartPath
+              value: charts/cert-manager
+            - name: valuesFile
+              value: infra/cert-manager/environments/homelab/homelab.yaml
+            - name: namespace
+              value: cert-manager
+            - name: releaseName
+              value: cert-manager
+            - name: argoApp
+              value: cert-manager
+            - name: includeCRDs
+              value: "true"

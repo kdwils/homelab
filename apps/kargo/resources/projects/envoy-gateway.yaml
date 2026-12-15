@@ -93,3 +93,38 @@ spec:
               value: "Update envoy-gateway chart dependencies"
             - name: prDescription
               value: Update envoy-gateway chart dependencies
+---
+# Freight-driven stage (migration prototype). Manual promotion only.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: homelab
+  namespace: envoy-gateway-system
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: envoy-gateway-system
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      steps:
+        - task:
+            name: render-app
+            kind: ClusterPromotionTask
+          vars:
+            - name: app
+              value: envoy-gateway
+            - name: chartPath
+              value: charts/envoy-gateway
+            - name: valuesFile
+              value: infra/envoy-gateway/environments/homelab/homelab.yaml
+            - name: namespace
+              value: envoy-gateway-system
+            - name: releaseName
+              value: envoy-gateway
+            - name: argoApp
+              value: envoy-gateway
+            - name: includeCRDs
+              value: "true"
