@@ -190,13 +190,11 @@ spec:
           name: configmap-blocky-config
       affinity:
         podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - podAffinityTerm:
-              labelSelector:
-                matchLabels:
-                  app.kubernetes.io/name: blocky
-              topologyKey: kubernetes.io/hostname
-            weight: 100
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: blocky
+            topologyKey: kubernetes.io/hostname
 ---
 # Source: homelab/charts/blocky/templates/vpa.yaml
 apiVersion: autoscaling.k8s.io/v1
