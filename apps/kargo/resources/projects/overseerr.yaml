@@ -93,3 +93,39 @@ spec:
               value: "Update seerr chart dependencies"
             - name: prDescription
               value: Update seerr chart dependencies
+---
+# Freight-driven render test for a two-dependency wrapper chart. Manual only,
+# renders rendered/seerr and does not touch the Argo CD Application.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: dev
+  namespace: overseerr
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: overseerr
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      steps:
+        - task:
+            name: render-app
+            kind: ClusterPromotionTask
+          vars:
+            - name: app
+              value: seerr
+            - name: chartPath
+              value: charts/seerr
+            - name: valuesFile
+              value: media/seerr/environments/homelab/homelab.yaml
+            - name: namespace
+              value: media
+            - name: releaseName
+              value: overseerr
+            - name: chartRepo
+              value: oci://ghcr.io/seerr-team/seerr
+            - name: chartName
+              value: seerr-chart
