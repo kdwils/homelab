@@ -138,6 +138,11 @@ data:
       stage.labels {
         values = { verb = "", resource = "" }
       }
+      // leader-election heartbeats were ~48% of audit volume; keep failures (403s etc.)
+      stage.match {
+        selector = "{job=\"k3s-audit\", resource=\"leases\", verb=~\"update|patch|get\"} !~ \"\\\"code\\\":(401|403)\""
+        action   = "drop"
+      }
       forward_to = [loki.write.default.receiver]
     }
     
