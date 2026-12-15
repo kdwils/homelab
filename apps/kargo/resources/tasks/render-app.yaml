@@ -27,6 +27,12 @@ spec:
       value: ""
     - name: imageTagKey
       value: ""
+    # Wrapper charts: set chartName/chartRepo to take the upstream chart
+    # version from Freight. Empty = the version pinned in the commit is used.
+    - name: chartRepo
+      value: ""
+    - name: chartName
+      value: ""
   steps:
     - uses: git-clone
       as: clone
@@ -42,6 +48,15 @@ spec:
       as: clear
       config:
         path: ./out
+    - uses: helm-update-chart
+      as: update-chart
+      if: ${{ vars.chartName != "" }}
+      config:
+        path: ./src/${{ vars.chartPath }}
+        charts:
+          - repository: ${{ vars.chartRepo }}
+            name: ${{ vars.chartName }}
+            version: '${{ vars.chartRepo startsWith "oci://" ? chartFrom(vars.chartRepo + "/" + vars.chartName).Version : chartFrom(vars.chartRepo, vars.chartName).Version }}'
     # Apps with a single image the chart exposes as a value: override the tag
     # from Freight.
     - uses: helm-template
