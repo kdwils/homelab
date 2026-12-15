@@ -18,21 +18,23 @@ spec:
       value: "false"
     - name: namespace
     - name: releaseName
-    # Empty = do not call argocd-update. Used for Applications that manage
+    # "none" = do not call argocd-update. Used for Applications that manage
     # Argo CD / Kargo themselves: Kargo only pushes the rendered branch and the
-    # Application's own automated sync applies it.
+    # Application's own automated sync applies it. Optional vars default to
+    # "none", not "", because Kargo treats an empty default as no default and
+    # rejects the Promotion with "missing value for variable".
     - name: argoApp
-      value: ""
+      value: none
     - name: imageRepo
-      value: ""
+      value: none
     - name: imageTagKey
-      value: ""
+      value: none
     # Wrapper charts: set chartName/chartRepo to take the upstream chart
-    # version from Freight. Empty = the version pinned in the commit is used.
+    # version from Freight. "none" = the version pinned in the commit is used.
     - name: chartRepo
-      value: ""
+      value: none
     - name: chartName
-      value: ""
+      value: none
   steps:
     - uses: git-clone
       as: clone
@@ -50,7 +52,7 @@ spec:
         path: ./out
     - uses: helm-update-chart
       as: update-chart
-      if: ${{ vars.chartName != "" }}
+      if: ${{ vars.chartName != "none" }}
       config:
         path: ./src/${{ vars.chartPath }}
         charts:
@@ -61,7 +63,7 @@ spec:
     # from Freight.
     - uses: helm-template
       as: render-with-image
-      if: ${{ vars.imageRepo != "" }}
+      if: ${{ vars.imageRepo != "none" }}
       config:
         path: ./src/${{ vars.chartPath }}
         valuesFiles:
@@ -78,7 +80,7 @@ spec:
     # are already pinned by the commit in Freight.
     - uses: helm-template
       as: render
-      if: ${{ vars.imageRepo == "" }}
+      if: ${{ vars.imageRepo == "none" }}
       config:
         path: ./src/${{ vars.chartPath }}
         valuesFiles:
@@ -120,7 +122,7 @@ spec:
         prNumber: ${{ task.outputs['open-pr'].pr.id }}
     - uses: argocd-update
       as: sync
-      if: ${{ vars.argoApp != "" }}
+      if: ${{ vars.argoApp != "none" }}
       config:
         apps:
           - name: ${{ vars.argoApp }}
