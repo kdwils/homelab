@@ -92,7 +92,6 @@ homelab-envoy-proxy-bouncer:
       routes:
         - hosts:
             - bluesky.kyledev.co
-            - baldsky.kyledev.co
             - plex.kyledev.co
           path: "/"
           port: 7423

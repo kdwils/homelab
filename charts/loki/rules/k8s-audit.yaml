@@ -27,7 +27,7 @@ groups:
             count_over_time(
               {job="k3s-audit", resource="secrets", verb=~"get|list"}
               | json user="user.username"
-              | user!~"system:admin|system:k3s-supervisor|system:kube-.*|system:serviceaccount:(argocd|cert-manager|cnpg|envoy-gateway-system|kargo|kube-system|longhorn-system|metallb-system|monitoring|tailscale|system-upgrade):.*|system:serviceaccount:bluesky:baldsky"
+              | user!~"system:admin|system:k3s-supervisor|system:kube-.*|system:serviceaccount:(argocd|cert-manager|cnpg|envoy-gateway-system|kargo|kube-system|longhorn-system|metallb-system|monitoring|tailscale|system-upgrade):.*"
               [5m]
             )
           ) > 0

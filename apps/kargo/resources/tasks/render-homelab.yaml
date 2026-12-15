@@ -39,33 +39,6 @@ spec:
         releaseName: rss
         outPath: ./target/apps/rss/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-baldsky-publisher
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/baldsky/environments/homelab/publisher.yaml
-        namespace: bluesky
-        releaseName: baldsky-publisher
-        outPath: ./target/apps/baldsky/environments/homelab/publisher.yaml
-    - uses: helm-template
-      as: render-baldsky-server
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/baldsky/environments/homelab/server.yaml
-        namespace: bluesky
-        releaseName: baldsky
-        outPath: ./target/apps/baldsky/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-baldsky-worker
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/baldsky/environments/homelab/worker.yaml
-        namespace: bluesky
-        releaseName: baldsky-worker
-        outPath: ./target/apps/baldsky/environments/homelab/worker.yaml
-    - uses: helm-template
       as: render-bluesky
       config:
         path: ./source/charts/homelab
