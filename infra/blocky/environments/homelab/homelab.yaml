@@ -22,13 +22,13 @@ blocky:
         cpu: 100m
     affinity:
       podAntiAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            podAffinityTerm:
-              labelSelector:
-                matchLabels:
-                  app.kubernetes.io/name: blocky
-              topologyKey: kubernetes.io/hostname
+        # required: with externalTrafficPolicy Local the VIP is only announced from nodes running a pod,
+        # so replicas must never share a node
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: blocky
+            topologyKey: kubernetes.io/hostname
 
   verticalPodAutoscaler:
     enabled: true
