@@ -41,6 +41,5 @@ resources:
   - tempo.yaml
   - transmission.yaml
   - kyverno.yaml
-  - kyverno-policies.yaml
   - vpa.yaml
   - vaultwarden.yaml

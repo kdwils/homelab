@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: kyverno-policies
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: kyverno-policies:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
