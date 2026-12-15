@@ -1,9 +1,9 @@
 dependencies:
 - name: longhorn
   repository: https://charts.longhorn.io
-  version: 1.13.0
+  version: 1.13.1
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.3.0
-digest: sha256:12b621fc3eb6748cc3c5c6bc61db14fcc7003e3023d3b6c8d798b8f68396f6d0
-generated: "2026-12-07T05:05:24.077926403Z"
+digest: sha256:57ec61b9f32eabe597d0a37c4905eee2e54ce71f803fbf1ee120ef204cf9ab5e
+generated: "2026-12-15T01:12:37.729409286Z"
