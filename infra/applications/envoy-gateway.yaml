@@ -4,7 +4,7 @@ metadata:
   name: envoy-gateway
   namespace: argocd
   annotations:
-    kargo.akuity.io/authorized-stage: envoy-gateway-system:homelab
+    kargo.akuity.io/authorized-stage: envoy-gateway-system:main
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
