@@ -1,9 +1,9 @@
 dependencies:
 - name: kargo
   repository: oci://ghcr.io/akuity/kargo-charts
-  version: 1.12.8
+  version: 1.12.9
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.3.2
-digest: sha256:c9911b58268d4b05da699d2e7a277fab3e8b90a3704c29e8a229c34eead40165
-generated: "2026-12-15T03:16:16.436826333Z"
+digest: sha256:5a31977373913129a556bd12896f6a7e28d06bb7c6c647c900508322add58c2d
+generated: "2026-12-15T20:16:37.891578887Z"
