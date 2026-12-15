@@ -5,7 +5,7 @@ kind: NetworkPolicy
 metadata:
   name: blog-prod
   labels:
-    helm.sh/chart: blog-0.3.0
+    helm.sh/chart: blog-0.3.1
     app.kubernetes.io/name: blog
     app.kubernetes.io/instance: blog
     app.kubernetes.io/version: "1.16.0"
@@ -29,7 +29,7 @@ kind: ServiceAccount
 metadata:
   name: blog-prod
   labels:
-    helm.sh/chart: blog-0.3.0
+    helm.sh/chart: blog-0.3.1
     app.kubernetes.io/name: blog
     app.kubernetes.io/instance: blog
     app.kubernetes.io/version: "1.16.0"
@@ -42,7 +42,7 @@ kind: Service
 metadata:
   name: blog-prod
   labels:
-    helm.sh/chart: blog-0.3.0
+    helm.sh/chart: blog-0.3.1
     app.kubernetes.io/name: blog
     app.kubernetes.io/instance: blog
     app.kubernetes.io/version: "1.16.0"
@@ -64,7 +64,7 @@ kind: Deployment
 metadata:
   name: blog-prod
   labels:
-    helm.sh/chart: blog-0.3.0
+    helm.sh/chart: blog-0.3.1
     app.kubernetes.io/name: blog
     app.kubernetes.io/instance: blog
     app.kubernetes.io/version: "1.16.0"
@@ -80,7 +80,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: blog-0.3.0
+        helm.sh/chart: blog-0.3.1
         app.kubernetes.io/name: blog
         app.kubernetes.io/instance: blog
         app.kubernetes.io/version: "1.16.0"
@@ -141,7 +141,7 @@ kind: HTTPRoute
 metadata:
   name: blog-prod
   labels:
-    helm.sh/chart: blog-0.3.0
+    helm.sh/chart: blog-0.3.1
     app.kubernetes.io/name: blog
     app.kubernetes.io/instance: blog
     app.kubernetes.io/version: "1.16.0"
@@ -173,7 +173,7 @@ kind: SecurityPolicy
 metadata:
   name: blog-prod
   labels:
-    helm.sh/chart: blog-0.3.0
+    helm.sh/chart: blog-0.3.1
     app.kubernetes.io/name: blog
     app.kubernetes.io/instance: blog
     app.kubernetes.io/version: "1.16.0"
@@ -202,7 +202,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: blog-prod
   labels:
-    helm.sh/chart: blog-0.3.0
+    helm.sh/chart: blog-0.3.1
     app.kubernetes.io/name: blog
     app.kubernetes.io/instance: blog
     app.kubernetes.io/version: "1.16.0"

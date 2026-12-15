@@ -5,7 +5,7 @@ kind: NetworkPolicy
 metadata:
   name: sonarr
   labels:
-    helm.sh/chart: sonarr-0.3.0
+    helm.sh/chart: sonarr-0.3.1
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/instance: sonarr
     app.kubernetes.io/version: "1.16.0"
@@ -30,7 +30,7 @@ kind: ServiceAccount
 metadata:
   name: sonarr
   labels:
-    helm.sh/chart: sonarr-0.3.0
+    helm.sh/chart: sonarr-0.3.1
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/instance: sonarr
     app.kubernetes.io/version: "1.16.0"
@@ -43,7 +43,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: sonarr-pvc
   labels:
-    helm.sh/chart: sonarr-0.3.0
+    helm.sh/chart: sonarr-0.3.1
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/instance: sonarr
     app.kubernetes.io/version: "1.16.0"
@@ -62,7 +62,7 @@ kind: Service
 metadata:
   name: sonarr
   labels:
-    helm.sh/chart: sonarr-0.3.0
+    helm.sh/chart: sonarr-0.3.1
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/instance: sonarr
     app.kubernetes.io/version: "1.16.0"
@@ -84,7 +84,7 @@ kind: Deployment
 metadata:
   name: sonarr
   labels:
-    helm.sh/chart: sonarr-0.3.0
+    helm.sh/chart: sonarr-0.3.1
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/instance: sonarr
     app.kubernetes.io/version: "1.16.0"
@@ -100,7 +100,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: sonarr-0.3.0
+        helm.sh/chart: sonarr-0.3.1
         app.kubernetes.io/name: sonarr
         app.kubernetes.io/instance: sonarr
         app.kubernetes.io/version: "1.16.0"
@@ -153,7 +153,7 @@ kind: HTTPRoute
 metadata:
   name: sonarr
   labels:
-    helm.sh/chart: sonarr-0.3.0
+    helm.sh/chart: sonarr-0.3.1
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/instance: sonarr
     app.kubernetes.io/version: "1.16.0"
@@ -185,7 +185,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: sonarr
   labels:
-    helm.sh/chart: sonarr-0.3.0
+    helm.sh/chart: sonarr-0.3.1
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/instance: sonarr
     app.kubernetes.io/version: "1.16.0"
