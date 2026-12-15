@@ -91,6 +91,8 @@ blocky:
   service:
     create: true
     type: LoadBalancer
+    # Local preserves the real client IP (no SNAT); MetalLB announces from a node running a pod
+    externalTrafficPolicy: Local
     annotations:
       metallb.io/loadBalancerIPs: "192.168.0.21"
     ports:
