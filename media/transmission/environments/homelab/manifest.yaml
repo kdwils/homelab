@@ -5,7 +5,7 @@ kind: NetworkPolicy
 metadata:
   name: transmission
   labels:
-    helm.sh/chart: transmission-0.3.0
+    helm.sh/chart: transmission-0.3.1
     app.kubernetes.io/name: transmission
     app.kubernetes.io/instance: transmission
     app.kubernetes.io/version: "1.16.0"
@@ -30,7 +30,7 @@ kind: ServiceAccount
 metadata:
   name: transmission
   labels:
-    helm.sh/chart: transmission-0.3.0
+    helm.sh/chart: transmission-0.3.1
     app.kubernetes.io/name: transmission
     app.kubernetes.io/instance: transmission
     app.kubernetes.io/version: "1.16.0"
@@ -43,7 +43,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: transmission
   labels:
-    helm.sh/chart: transmission-0.3.0
+    helm.sh/chart: transmission-0.3.1
     app.kubernetes.io/name: transmission
     app.kubernetes.io/instance: transmission
     app.kubernetes.io/version: "1.16.0"
@@ -61,7 +61,7 @@ kind: Service
 metadata:
   name: transmission
   labels:
-    helm.sh/chart: transmission-0.3.0
+    helm.sh/chart: transmission-0.3.1
     app.kubernetes.io/name: transmission
     app.kubernetes.io/instance: transmission
     app.kubernetes.io/version: "1.16.0"
@@ -83,7 +83,7 @@ kind: Deployment
 metadata:
   name: transmission
   labels:
-    helm.sh/chart: transmission-0.3.0
+    helm.sh/chart: transmission-0.3.1
     app.kubernetes.io/name: transmission
     app.kubernetes.io/instance: transmission
     app.kubernetes.io/version: "1.16.0"
@@ -99,7 +99,7 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: transmission-0.3.0
+        helm.sh/chart: transmission-0.3.1
         app.kubernetes.io/name: transmission
         app.kubernetes.io/instance: transmission
         app.kubernetes.io/version: "1.16.0"
@@ -175,7 +175,7 @@ kind: HTTPRoute
 metadata:
   name: transmission
   labels:
-    helm.sh/chart: transmission-0.3.0
+    helm.sh/chart: transmission-0.3.1
     app.kubernetes.io/name: transmission
     app.kubernetes.io/instance: transmission
     app.kubernetes.io/version: "1.16.0"
@@ -223,7 +223,7 @@ kind: VerticalPodAutoscaler
 metadata:
   name: transmission
   labels:
-    helm.sh/chart: transmission-0.3.0
+    helm.sh/chart: transmission-0.3.1
     app.kubernetes.io/name: transmission
     app.kubernetes.io/instance: transmission
     app.kubernetes.io/version: "1.16.0"
