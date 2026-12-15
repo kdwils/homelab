@@ -4,7 +4,7 @@ description: Consolidated Helm chart for all homelab applications
 version: 0.3.0
 dependencies:
   - name: homelab-chart
-    version: ^0.3.0
+    version: ^0.3.1
     repository: oci://ghcr.io/kdwils/charts
     alias: blocky
   - name: homelab-chart
