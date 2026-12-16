@@ -27,6 +27,34 @@ spec:
   policyTypes:
   - Ingress
 ---
+# Source: argocd/charts/argocd/templates/argocd-commit-server/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: argocd-commit-server
+  namespace: argocd
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: argocd-commit-server
+      app.kubernetes.io/instance: argocd
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: argocd-application-controller
+              app.kubernetes.io/instance: argocd
+      ports:
+        - protocol: TCP
+          port: 8086
+    - from:
+        - namespaceSelector:
+            {}
+      ports:
+        - port: 8087
+---
 # Source: argocd/charts/argocd/templates/argocd-notifications/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -240,6 +268,22 @@ metadata:
     app.kubernetes.io/part-of: argocd
     app.kubernetes.io/version: "v3.6.6"
 ---
+# Source: argocd/charts/argocd/templates/argocd-commit-server/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+automountServiceAccountToken: true
+metadata:
+  name: argocd-commit-server
+  namespace: argocd
+  labels:
+    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/name: argocd-commit-server
+    app.kubernetes.io/instance: argocd
+    app.kubernetes.io/component: commit-server
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: argocd
+    app.kubernetes.io/version: "v3.6.6"
+---
 # Source: argocd/charts/argocd/templates/argocd-notifications/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
@@ -325,6 +369,8 @@ data:
   application.instanceLabelKey: argocd.argoproj.io/instance
   application.namespaces: '*'
   application.sync.impersonation.enabled: "false"
+  commit.author.email: argocd-hydrator@kyledev.co
+  commit.author.name: argocd-hydrator
   exec.enabled: "false"
   oidc.config: |
     name: PocketID
@@ -471,12 +517,14 @@ data:
   applicationsetcontroller.enable.leader.election: "false"
   applicationsetcontroller.log.format: text
   applicationsetcontroller.log.level: info
+  commit.server: argocd-commit-server:8086
   commitserver.log.format: text
   commitserver.log.level: info
   controller.log.format: text
   controller.log.level: info
   dexserver.log.format: text
   dexserver.log.level: info
+  hydrator.enabled: "true"
   notificationscontroller.log.format: text
   notificationscontroller.log.level: info
   redis.server: argocd-redis:6379
@@ -35135,6 +35183,30 @@ spec:
     app.kubernetes.io/name: argocd-applicationset-controller
     app.kubernetes.io/instance: argocd
 ---
+# Source: argocd/charts/argocd/templates/argocd-commit-server/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: argocd-commit-server
+  namespace: argocd
+  labels:
+    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/name: argocd-commit-server
+    app.kubernetes.io/instance: argocd
+    app.kubernetes.io/component: commit-server
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: argocd
+    app.kubernetes.io/version: "v3.6.6"
+spec:
+  ports:
+  - name: server
+    protocol: TCP
+    port: 8086
+    targetPort: server
+  selector:
+    app.kubernetes.io/name: argocd-commit-server
+    app.kubernetes.io/instance: argocd
+---
 # Source: argocd/charts/argocd/templates/argocd-repo-server/service.yaml
 apiVersion: v1
 kind: Service
@@ -35236,7 +35308,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 6c9cb851053d64535cbf9958b67194aecbad6753d94613a10c6762a67ada7c4c
+        checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
       labels:
         app.kubernetes.io/component: applicationset-controller
         app.kubernetes.io/instance: argocd
@@ -35551,6 +35623,185 @@ spec:
                 path: profiler.enabled
       dnsPolicy: ClusterFirst
 ---
+# Source: argocd/charts/argocd/templates/argocd-commit-server/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-commit-server
+  namespace: argocd
+  labels:
+    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/name: argocd-commit-server
+    app.kubernetes.io/instance: argocd
+    app.kubernetes.io/component: commit-server
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: argocd
+    app.kubernetes.io/version: "v3.6.6"
+spec:
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: argocd-commit-server
+      app.kubernetes.io/instance: argocd
+  template:
+    metadata:
+      annotations:
+      labels:
+        app.kubernetes.io/component: commit-server
+        app.kubernetes.io/instance: argocd
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: argocd-commit-server
+        app.kubernetes.io/part-of: argocd
+        app.kubernetes.io/version: v3.6.6
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      serviceAccountName: argocd-commit-server
+      automountServiceAccountToken: false
+      containers:
+      - name: commit-server
+        image: quay.io/argoproj/argocd:v3.6.6
+        imagePullPolicy: IfNotPresent
+        args:
+        - /usr/local/bin/argocd-commit-server
+        env:
+          - name: GRPC_ENABLE_TXT_SERVICE_CONFIG
+            valueFrom:
+              configMapKeyRef:
+                name: argocd-cmd-params-cm
+                key: commitserver.grpc.enable.txt.service.config
+                optional: true
+          - name: ARGOCD_COMMIT_SERVER_LISTEN_ADDRESS
+            valueFrom:
+              configMapKeyRef:
+                name: argocd-cmd-params-cm
+                key: commitserver.listen.address
+                optional: true
+          - name: ARGOCD_COMMIT_SERVER_METRICS_LISTEN_ADDRESS
+            valueFrom:
+              configMapKeyRef:
+                name: argocd-cmd-params-cm
+                key: commitserver.metrics.listen.address
+                optional: true
+          - name: ARGOCD_COMMIT_SERVER_LOGFORMAT
+            valueFrom:
+              configMapKeyRef:
+                name: argocd-cmd-params-cm
+                key: commitserver.log.format
+                optional: true
+          - name: ARGOCD_COMMIT_SERVER_LOGLEVEL
+            valueFrom:
+              configMapKeyRef:
+                name: argocd-cmd-params-cm
+                key: commitserver.log.level
+                optional: true
+          - name: ARGOCD_LOG_FORMAT_TIMESTAMP
+            valueFrom:
+              configMapKeyRef:
+                name: argocd-cmd-params-cm
+                key: log.format.timestamp
+                optional: true
+          - name: ARGOCD_COMMIT_SERVER_SIGNING_KEY_PATH
+            valueFrom:
+              configMapKeyRef:
+                name: argocd-cmd-params-cm
+                key: commitserver.signing.key.path
+                optional: true
+          - name: ARGOCD_COMMIT_SERVER_SIGNING_KEY_PASSPHRASE_FILE
+            valueFrom:
+              configMapKeyRef:
+                name: argocd-cmd-params-cm
+                key: commitserver.signing.key.passphrase.file
+                optional: true
+        ports:
+        - containerPort: 8086
+          name: server
+          protocol: TCP
+        - containerPort: 8087
+          name: metrics
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz?full=true
+            port: 8087
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          failureThreshold: 3
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8087
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 3
+          timeoutSeconds: 1
+        resources:
+          {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: ssh-known-hosts
+          mountPath: /app/config/ssh
+        - name: tls-certs
+          mountPath: /app/config/tls
+        - name: gpg-keyring
+          mountPath: /app/config/gpg/keys
+        - name: gpg-signing-key
+          mountPath: /app/config/gpg/signing
+          readOnly: true
+        # We need a writeable temp directory for the askpass socket file.
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+        - name: ssh-known-hosts
+          configMap:
+            name: argocd-ssh-known-hosts-cm
+        - name: tls-certs
+          configMap:
+            name: argocd-tls-certs-cm
+            optional: true
+        - name: gpg-keyring
+          emptyDir: {}
+        - name: gpg-signing-key
+          secret:
+            secretName: argocd-commit-server-gpg-signing-key
+            optional: true
+        - name: tmp
+          emptyDir: {}
+        - name: argocd-commit-server-tls
+          secret:
+            secretName: argocd-commit-server-tls
+            optional: true
+            items:
+            - key: tls.crt
+              path: tls.crt
+            - key: tls.key
+              path: tls.key
+            - key: ca.crt
+              path: ca.crt
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: argocd-commit-server
+              topologyKey: kubernetes.io/hostname
+      nodeSelector:
+        kubernetes.io/os: linux
+      dnsPolicy: ClusterFirst
+---
 # Source: argocd/charts/argocd/templates/argocd-notifications/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -35577,7 +35828,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 6c9cb851053d64535cbf9958b67194aecbad6753d94613a10c6762a67ada7c4c
+        checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
       labels:
         app.kubernetes.io/component: notifications-controller
         app.kubernetes.io/instance: argocd
@@ -35713,8 +35964,8 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 6c9cb851053d64535cbf9958b67194aecbad6753d94613a10c6762a67ada7c4c
-        checksum/cm: 6ccf980852fdf7b1483246c6d1fbbac72c76ab0fe036b54608fe692f92769bd4
+        checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
+        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
       labels:
         app.kubernetes.io/component: repo-server
         app.kubernetes.io/instance: argocd
@@ -36179,8 +36430,8 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 6c9cb851053d64535cbf9958b67194aecbad6753d94613a10c6762a67ada7c4c
-        checksum/cm: 6ccf980852fdf7b1483246c6d1fbbac72c76ab0fe036b54608fe692f92769bd4
+        checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
+        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
       labels:
         app.kubernetes.io/component: server
         app.kubernetes.io/instance: argocd
@@ -36775,8 +37026,8 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 6c9cb851053d64535cbf9958b67194aecbad6753d94613a10c6762a67ada7c4c
-        checksum/cm: 6ccf980852fdf7b1483246c6d1fbbac72c76ab0fe036b54608fe692f92769bd4
+        checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
+        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
       labels:
         app.kubernetes.io/component: application-controller
         app.kubernetes.io/instance: argocd
@@ -37313,6 +37564,24 @@ spec:
     metadata:
       name: argocd-initial-admin-secret
       namespace: argocd
+---
+# Source: argocd/templates/repository-write-sealedsecret.yaml
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: homelab-repo-write
+  namespace: argocd
+spec:
+  encryptedData:
+    password: AgBmx/5zf2VarfCjkZAmHY4Zl3prMz02+xIWWiSqYtsi/RhWipiV2vjDWqP3HiNXupA/gYiB53W60ljAjUwscZJjceQF4TWaAYWINPkLu9ELEg8uUAXK2Oc0jBOf5Ftp8KDy6I4wQsCboEWHkC2T9MdYlNKeS+oWxi5cAC5gy68LMz2QiKXfCVpW5z/JImC40XgeeVFrwZe0/Mr2EWIjY9aLsYzzxmFONvVhEIEv8BYU8z8G+i/YyEJp1oBDGzjHqCVtUceBaQBhl4/xZdosrs7EvO3kbcWTIG8rcJDEWyY3bNdUhdr9fX+K4sVH4ErSQFyzh/UNnGuMWRzUTbxlV1IoTcIsDnAA95lPynn+cj1GPs0KihikzdOXwPYRLgjTlXRKz7u776Q7R/xk9HhmTlb8daKSjs05ZGcWKArS4p2vyGBLpR/DKr098PpwYNzZAUE23H6Mh0NLc6x7+zvzrSrE6LXGNsEaqeAq/DoUU/uEqQpSt/VtpxeQLGson5aWcJQ1A0pbC5EbU0bb6WxSlU1GWKD1d7KpQOcVtId5xbOY94MuHHtbwy2+LMjEJURLG3038kfUZHMvrWA70MgONAs8OH9+p8RKP1M2i+BJqpq6WLDXT8qoPX59cqfIYxnbaLqkqPLF8eC4BXiys9dGYvVeE0tXbLIoEXb2z5MERQqOFHzcDINj/m2WJhjswH2VQjb7p42uViXDqNtShWtAbZuJfCOeN/m85sz/Hlj40WWoe/ymOa4r+aHFzzaea6SaOd3hCm0d1kYb2J0vJONndN25dneCz3HWeoh1VRYH16yDmMGGq8PH8YJgg/Rti7Q=
+    url: AgCZZpHBiE9Wxuhggw6Air4v9XvqrKQqxbdcUlAMB0EEgOzGnmHb70E4VLpzPLCpwDBEN1b7Vil7TUv6dMhqhQmykTHP37Jtyckx07Msrs53P316RnP2E3W7pRvQuIP1pku2ndorsADd1Yuhq4wmPwkciTp4IRuLCRWx0nIy/toTJIuutWh/gaQGGgY77O8ZxdESNMbfcO6AC+zsT8tYKNxKUdQ/CsVAKLfZVNSA/s3JXMwc6/agM3gzZ2T2cZDknzOEOxkKRNTdDCUO2c+cAhUa6NgKtB76yK8s0J/UZ9fujZOQPVBn8Hnf/Ys24slZutZL56DYmogFpgzWl+SgZv4XPpgDQDeeJIadyWZkVCg/DWj0MriyDUWtm3s9w3cLVjYoYDztmJdgosclI8IoKG8ynmJOuN4bERIj0csRisZVdmOond1OV5RKf7YoI6hGI2dxkwSpMi05FwmDiNWTv31f4bVuaXiYLGk8phfOVfLoIWBMuw/pahag6qcNfAs+PZUxdpib3DxS2DAfbP0Y12rGHIXXgtH8EHoEO2a+yIIeo1dJrufNoA+LBEoJyvrEmenaFskk7qV7uON275O530Hv05ruVlQdMfgAFRh/NFb7iHGfxFDNYczGkIrQnMyBEMQYXDBnDvSxmRsZF5IiLOLBrrQ/7hO6RLfFx/OR05x/O56BqiUVwMvpamwsqQRLRszu3/qa4XuYQ7a0WuIkpEYu32CoUxPa0sXFg3Y6Kvs61j8=
+    username: AgCw5+CCI3Mfhd5F7Pie5YyRffu18pMpHn3GLXbPwAxPKB8JLi5cvb1txIAA8PCnuUJh6a764S/SBTS2bzJNRw8PiVZEGlsMlb0GdzTaTKL44AlRjdaOUFf3tQx3GQlXWkMHGCPMvDor9VdfBgOg7O52WifhknG034//nPDMEHGyF+aYANTp31aQJ9koCGT5flEFSNDCwPWgENxjj8F3sAZ3WXVUtZRkw8Q/hO+gNIqfgqO9kTPQyyw7Hcq4EeFuMMzxQf93sx6cxb57H4ZnrpA/Mbz1Tz51CFn/5/54sXRjre/vmAHZ4POMJfXaKNR0UqhXJmzu4d4CpRvZduFj8E+cN6wChRmW7gKagbBcjTiBRTBcd39FCkRcL36sCMAU3zkpAkOWwaK4oAVernq5Q9LNCQZjKbsqVoA5LlLXWwvEweoZO59JbQbLzP+LTWNffXE4dw7qSD2D8Fh0baZoA7wSnO8BEemdlGzBdzGUeRPIkMhGI/Q4TGcBQ8HCsatXLqX728boT5MyqhsPO7oVDqr2iVdO6szKrElT04Nig/nsU0UY1KRDEVRl5E1951mEf3ODMzuJ5mmG8spmsFLrRnDdVmntY+EwK1ARxInHIIWbNE5i3eJ23Bcl+uU81Zpu4duBPfFanBDKDXvKEXNhLVMw9Rbe1A1YZ7OrGGCINJnCejrmMA/GaHq0zrkOWRZNAY1D2BlMY64=
+  template:
+    metadata:
+      name: homelab-repo-write
+      namespace: argocd
+      labels:
+        argocd.argoproj.io/secret-type: repository-write
 ---
 # Source: argocd/charts/homelab/templates/securitypolicy.yaml
 apiVersion: gateway.envoyproxy.io/v1alpha1
