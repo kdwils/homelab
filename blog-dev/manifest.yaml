@@ -36,6 +36,8 @@ metadata:
 apiVersion: v1
 kind: Service
 metadata:
+  annotations:
+    homelab.kyledev.co/hydrator-poc: "1"
   labels:
     app.kubernetes.io/instance: blog
     app.kubernetes.io/managed-by: Helm
