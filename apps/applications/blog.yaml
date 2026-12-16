@@ -11,11 +11,20 @@ spec:
   destination:
     namespace: blog
     server: "https://kubernetes.default.svc"
-  source:
-    path: apps/blog/environments/dev
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: blog
+        valueFiles:
+          - ../../apps/blog/environments/dev/homelab.yaml
+    syncSource:
+      targetBranch: environments/blog-dev
+      path: blog-dev
+    hydrateTo:
+      targetBranch: environments/blog-dev-next
   project: apps
   syncPolicy:
     automated:
