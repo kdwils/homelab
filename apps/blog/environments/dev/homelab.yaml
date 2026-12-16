@@ -67,6 +67,8 @@ blog:
 
   service:
     create: true
+    annotations:
+      homelab.kyledev.co/hydrator-poc: "1"
     type: ClusterIP
     port: 8080
 
