@@ -117,7 +117,7 @@ spec:
             capabilities:
               drop:
               - ALL
-          image: "ghcr.io/pocket-id/pocket-id:v3.1.0"
+          image: "ghcr.io/pocket-id/pocket-id:v3.2.0"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
