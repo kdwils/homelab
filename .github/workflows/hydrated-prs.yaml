@@ -1,0 +1,44 @@
+name: Hydrated PRs
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Classify only; do not create, edit or merge PRs
+        type: boolean
+        default: false
+      merge_interval:
+        description: Seconds to wait after each auto-merge
+        default: "30"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hydrated-prs
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Reconcile hydrated PRs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PASSES: ${{ github.event_name == 'workflow_dispatch' && '0s' || '30s,60s,90s' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          MERGE_INTERVAL: ${{ inputs.merge_interval || '30' }}
+        run: go run ./cmd/homelabctl reconcile --passes "$PASSES" --dry-run="$DRY_RUN" --merge-interval "${MERGE_INTERVAL}s"
