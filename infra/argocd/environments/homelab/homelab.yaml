@@ -12,6 +12,8 @@ argocd:
       application.namespaces: "*"
       timeout.reconciliation: 180s
       timeout.reconciliation.jitter: 90s
+      commit.author.name: argocd-hydrator
+      commit.author.email: argocd-hydrator@kyledev.co
       oidc.config: |
         name: PocketID
         issuer: https://pocketid.kyledev.co
@@ -48,9 +50,13 @@ argocd:
 
     params:
       server.insecure: "true"
+      hydrator.enabled: "true"
 
     secret:
       createSecret: false
+
+  commitServer:
+    enabled: true
 
   dex:
     enabled: false
@@ -73,6 +79,12 @@ argocd:
 
     httproute:
       enabled: false
+
+repositoryWrite:
+  encryptedData:
+    url: AgCZZpHBiE9Wxuhggw6Air4v9XvqrKQqxbdcUlAMB0EEgOzGnmHb70E4VLpzPLCpwDBEN1b7Vil7TUv6dMhqhQmykTHP37Jtyckx07Msrs53P316RnP2E3W7pRvQuIP1pku2ndorsADd1Yuhq4wmPwkciTp4IRuLCRWx0nIy/toTJIuutWh/gaQGGgY77O8ZxdESNMbfcO6AC+zsT8tYKNxKUdQ/CsVAKLfZVNSA/s3JXMwc6/agM3gzZ2T2cZDknzOEOxkKRNTdDCUO2c+cAhUa6NgKtB76yK8s0J/UZ9fujZOQPVBn8Hnf/Ys24slZutZL56DYmogFpgzWl+SgZv4XPpgDQDeeJIadyWZkVCg/DWj0MriyDUWtm3s9w3cLVjYoYDztmJdgosclI8IoKG8ynmJOuN4bERIj0csRisZVdmOond1OV5RKf7YoI6hGI2dxkwSpMi05FwmDiNWTv31f4bVuaXiYLGk8phfOVfLoIWBMuw/pahag6qcNfAs+PZUxdpib3DxS2DAfbP0Y12rGHIXXgtH8EHoEO2a+yIIeo1dJrufNoA+LBEoJyvrEmenaFskk7qV7uON275O530Hv05ruVlQdMfgAFRh/NFb7iHGfxFDNYczGkIrQnMyBEMQYXDBnDvSxmRsZF5IiLOLBrrQ/7hO6RLfFx/OR05x/O56BqiUVwMvpamwsqQRLRszu3/qa4XuYQ7a0WuIkpEYu32CoUxPa0sXFg3Y6Kvs61j8=
+    username: AgCw5+CCI3Mfhd5F7Pie5YyRffu18pMpHn3GLXbPwAxPKB8JLi5cvb1txIAA8PCnuUJh6a764S/SBTS2bzJNRw8PiVZEGlsMlb0GdzTaTKL44AlRjdaOUFf3tQx3GQlXWkMHGCPMvDor9VdfBgOg7O52WifhknG034//nPDMEHGyF+aYANTp31aQJ9koCGT5flEFSNDCwPWgENxjj8F3sAZ3WXVUtZRkw8Q/hO+gNIqfgqO9kTPQyyw7Hcq4EeFuMMzxQf93sx6cxb57H4ZnrpA/Mbz1Tz51CFn/5/54sXRjre/vmAHZ4POMJfXaKNR0UqhXJmzu4d4CpRvZduFj8E+cN6wChRmW7gKagbBcjTiBRTBcd39FCkRcL36sCMAU3zkpAkOWwaK4oAVernq5Q9LNCQZjKbsqVoA5LlLXWwvEweoZO59JbQbLzP+LTWNffXE4dw7qSD2D8Fh0baZoA7wSnO8BEemdlGzBdzGUeRPIkMhGI/Q4TGcBQ8HCsatXLqX728boT5MyqhsPO7oVDqr2iVdO6szKrElT04Nig/nsU0UY1KRDEVRl5E1951mEf3ODMzuJ5mmG8spmsFLrRnDdVmntY+EwK1ARxInHIIWbNE5i3eJ23Bcl+uU81Zpu4duBPfFanBDKDXvKEXNhLVMw9Rbe1A1YZ7OrGGCINJnCejrmMA/GaHq0zrkOWRZNAY1D2BlMY64=
+    password: AgBmx/5zf2VarfCjkZAmHY4Zl3prMz02+xIWWiSqYtsi/RhWipiV2vjDWqP3HiNXupA/gYiB53W60ljAjUwscZJjceQF4TWaAYWINPkLu9ELEg8uUAXK2Oc0jBOf5Ftp8KDy6I4wQsCboEWHkC2T9MdYlNKeS+oWxi5cAC5gy68LMz2QiKXfCVpW5z/JImC40XgeeVFrwZe0/Mr2EWIjY9aLsYzzxmFONvVhEIEv8BYU8z8G+i/YyEJp1oBDGzjHqCVtUceBaQBhl4/xZdosrs7EvO3kbcWTIG8rcJDEWyY3bNdUhdr9fX+K4sVH4ErSQFyzh/UNnGuMWRzUTbxlV1IoTcIsDnAA95lPynn+cj1GPs0KihikzdOXwPYRLgjTlXRKz7u776Q7R/xk9HhmTlb8daKSjs05ZGcWKArS4p2vyGBLpR/DKr098PpwYNzZAUE23H6Mh0NLc6x7+zvzrSrE6LXGNsEaqeAq/DoUU/uEqQpSt/VtpxeQLGson5aWcJQ1A0pbC5EbU0bb6WxSlU1GWKD1d7KpQOcVtId5xbOY94MuHHtbwy2+LMjEJURLG3038kfUZHMvrWA70MgONAs8OH9+p8RKP1M2i+BJqpq6WLDXT8qoPX59cqfIYxnbaLqkqPLF8eC4BXiys9dGYvVeE0tXbLIoEXb2z5MERQqOFHzcDINj/m2WJhjswH2VQjb7p42uViXDqNtShWtAbZuJfCOeN/m85sz/Hlj40WWoe/ymOa4r+aHFzzaea6SaOd3hCm0d1kYb2J0vJONndN25dneCz3HWeoh1VRYH16yDmMGGq8PH8YJgg/Rti7Q=
 
 homelab:
   httproutes:
