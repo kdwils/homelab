@@ -1,0 +1,8 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "1761c16d1a63cfbf20410e284cfeac15e4bcdafa",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-16T15:00:02Z",
+  "subject": "Merge pull request #2207 from kdwils/feat/blog-dev-hydrator",
+  "body": "feat(blog): hydrate blog-dev with Argo CD source hydrator\n"
+}
