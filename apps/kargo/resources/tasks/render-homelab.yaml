@@ -111,15 +111,6 @@ spec:
         releaseName: events
         outPath: ./target/apps/events/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-blog-dev
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/blog/environments/dev/homelab.yaml
-        namespace: blog
-        releaseName: blog
-        outPath: ./target/apps/blog/environments/dev/manifest.yaml
-    - uses: helm-template
       as: render-blog-prod
       config:
         path: ./source/charts/homelab
