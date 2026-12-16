@@ -8,63 +8,47 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/kdwils/homelab/internal/config"
 )
 
-func write(t *testing.T, root, rel, content string) {
+const realConfigPath = "../../homelabctl.yaml"
+
+func testConfig(t *testing.T) config.Config {
+	t.Helper()
+	cfg, err := config.New(config.GetViper(realConfigPath))
+	require.NoError(t, err)
+	return cfg
+}
+
+func newTestDiscoverer(t *testing.T) *Discoverer {
+	t.Helper()
+	cfg := testConfig(t)
+	return NewDiscoverer(cfg.Apps, cfg.Hydrator)
+}
+
+func fixture(t *testing.T, name string) []byte {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join("testdata", name))
+	require.NoError(t, err)
+	return data
+}
+
+func place(t *testing.T, root, rel, name string) {
 	t.Helper()
 	p := filepath.Join(root, rel)
 	require.NoError(t, os.MkdirAll(filepath.Dir(p), 0o755))
-	require.NoError(t, os.WriteFile(p, []byte(content), 0o644))
+	require.NoError(t, os.WriteFile(p, fixture(t, name), 0o644))
 }
-
-const chartYAML = `apiVersion: v2
-name: homelab
-dependencies:
-  - name: homelab-chart
-    version: ^0.3.0
-    alias: blog
-  - name: homelab-chart
-    version: ^0.3.0
-    alias: bluesky
-  - name: other
-    alias: notmine
-`
-
-const blogApp = `apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: blog-dev
-spec:
-  sourceHydrator:
-    drySource:
-      path: charts/homelab
-      helm:
-        valueFiles:
-          - ../../apps/blog/environments/dev/homelab.yaml
-    syncSource:
-      targetBranch: environments/blog-dev
-      path: blog-dev
-    hydrateTo:
-      targetBranch: environments/blog-dev-next
----
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: blog-prod
-spec:
-  source:
-    path: apps/blog/environments/prod
-    targetRevision: homelab
-`
 
 func TestDiscover(t *testing.T) {
 	t.Run("finds hydrator apps and derives the alias", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "charts/homelab/Chart.yaml", chartYAML)
-		write(t, root, "apps/applications/blog.yaml", blogApp)
-		write(t, root, "apps/blog/environments/dev/homelab.yaml", "blog:\n  fullnameOverride: blog-dev\nbackendTrafficPolicies: []\n")
+		place(t, root, "charts/homelab/Chart.yaml", "chart.yaml")
+		place(t, root, "apps/applications/blog.yaml", "application-blog.yaml")
+		place(t, root, "apps/blog/environments/dev/homelab.yaml", "values-blog-policies.yaml")
 
-		got, err := Discover(root)
+		got, err := newTestDiscoverer(t).Discover(root)
 
 		require.NoError(t, err)
 		want := []App{{
@@ -79,13 +63,53 @@ func TestDiscover(t *testing.T) {
 		assert.Equal(t, want, got)
 	})
 
+	t.Run("follows a custom consolidated chart, chart name, applications dir, suffix and skip dirs", func(t *testing.T) {
+		root := t.TempDir()
+		cfg := testConfig(t)
+		cfg.Apps = config.Apps{ConsolidatedChart: "charts/all", ChartName: "shared", ApplicationsDir: "argo", FileSuffix: ".yml", SkipDirs: []string{".git", "skipped"}}
+		place(t, root, "charts/all/Chart.yaml", "chart-shared.yaml")
+		place(t, root, "apps/argo/blog.yml", "application-blog-custom.yaml")
+		place(t, root, "apps/argo/ignored.yaml", "application-ignored-custom.yaml")
+		place(t, root, "apps/applications/ignored.yml", "application-ignored-dir-custom.yaml")
+		place(t, root, "skipped/argo/skipped.yml", "application-skipped-custom.yaml")
+		place(t, root, "apps/blog/environments/dev/homelab.yaml", "values-blog-empty.yaml")
+
+		got, err := NewDiscoverer(cfg.Apps, cfg.Hydrator).Discover(root)
+
+		require.NoError(t, err)
+		want := []App{{
+			Name:       "blog-dev",
+			SyncBranch: "environments/blog-dev",
+			NextBranch: "environments/blog-dev-next",
+			Path:       "blog-dev",
+			DryPath:    "charts/all",
+			PatternA:   true,
+			Alias:      "blog",
+		}}
+		assert.Equal(t, want, got)
+	})
+
+	t.Run("the default consolidated chart is not Pattern A under a custom one", func(t *testing.T) {
+		root := t.TempDir()
+		cfg := testConfig(t)
+		cfg.Apps.ConsolidatedChart = "charts/all"
+		place(t, root, "apps/applications/blog.yaml", "application-blog.yaml")
+
+		got, err := NewDiscoverer(cfg.Apps, cfg.Hydrator).Discover(root)
+
+		require.NoError(t, err)
+		require.Len(t, got, 1)
+		assert.False(t, got[0].PatternA)
+		assert.Equal(t, "", got[0].Alias)
+	})
+
 	t.Run("leaves the alias empty when the values file matches two aliases", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "charts/homelab/Chart.yaml", chartYAML)
-		write(t, root, "apps/applications/blog.yaml", blogApp)
-		write(t, root, "apps/blog/environments/dev/homelab.yaml", "blog: {}\nbluesky: {}\n")
+		place(t, root, "charts/homelab/Chart.yaml", "chart.yaml")
+		place(t, root, "apps/applications/blog.yaml", "application-blog.yaml")
+		place(t, root, "apps/blog/environments/dev/homelab.yaml", "values-two-aliases.yaml")
 
-		got, err := Discover(root)
+		got, err := newTestDiscoverer(t).Discover(root)
 
 		require.NoError(t, err)
 		require.Len(t, got, 1)
@@ -94,11 +118,11 @@ func TestDiscover(t *testing.T) {
 
 	t.Run("leaves the alias empty when the key is not a homelab-chart alias", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "charts/homelab/Chart.yaml", chartYAML)
-		write(t, root, "apps/applications/blog.yaml", blogApp)
-		write(t, root, "apps/blog/environments/dev/homelab.yaml", "notmine: {}\n")
+		place(t, root, "charts/homelab/Chart.yaml", "chart.yaml")
+		place(t, root, "apps/applications/blog.yaml", "application-blog.yaml")
+		place(t, root, "apps/blog/environments/dev/homelab.yaml", "values-notmine.yaml")
 
-		got, err := Discover(root)
+		got, err := newTestDiscoverer(t).Discover(root)
 
 		require.NoError(t, err)
 		require.Len(t, got, 1)
@@ -107,24 +131,10 @@ func TestDiscover(t *testing.T) {
 
 	t.Run("a wrapper chart is not Pattern A and has no alias", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "charts/homelab/Chart.yaml", chartYAML)
-		app := `apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: cert-manager
-spec:
-  sourceHydrator:
-    drySource:
-      path: charts/cert-manager
-    syncSource:
-      targetBranch: environments/cert-manager
-      path: cert-manager
-    hydrateTo:
-      targetBranch: environments/cert-manager-next
-`
-		write(t, root, "infra/applications/cert-manager.yaml", app)
+		place(t, root, "charts/homelab/Chart.yaml", "chart.yaml")
+		place(t, root, "infra/applications/cert-manager.yaml", "application-cert-manager.yaml")
 
-		got, err := Discover(root)
+		got, err := newTestDiscoverer(t).Discover(root)
 
 		require.NoError(t, err)
 		want := []App{{
@@ -139,10 +149,10 @@ spec:
 
 	t.Run("a hydrator app without branches is an error", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "charts/homelab/Chart.yaml", chartYAML)
-		write(t, root, "apps/applications/bad.yaml", "kind: Application\nmetadata:\n  name: bad\nspec:\n  sourceHydrator:\n    drySource:\n      path: charts/homelab\n")
+		place(t, root, "charts/homelab/Chart.yaml", "chart.yaml")
+		place(t, root, "apps/applications/bad.yaml", "application-no-branches.yaml")
 
-		got, err := Discover(root)
+		got, err := newTestDiscoverer(t).Discover(root)
 
 		assert.Error(t, err)
 		assert.Nil(t, got)
@@ -150,13 +160,23 @@ spec:
 
 	t.Run("malformed yaml is an error", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "charts/homelab/Chart.yaml", chartYAML)
-		write(t, root, "apps/applications/bad.yaml", "kind: [unterminated\n")
+		place(t, root, "charts/homelab/Chart.yaml", "chart.yaml")
+		place(t, root, "apps/applications/bad.yaml", "malformed.yaml")
 
-		got, err := Discover(root)
+		got, err := newTestDiscoverer(t).Discover(root)
 
 		assert.Error(t, err)
 		assert.Nil(t, got)
+	})
+}
+
+func TestNewDiscoverer(t *testing.T) {
+	t.Run("keeps the apps and hydrator config", func(t *testing.T) {
+		cfg := testConfig(t)
+
+		got := NewDiscoverer(cfg.Apps, cfg.Hydrator)
+
+		assert.Equal(t, &Discoverer{apps: cfg.Apps, hydrator: cfg.Hydrator}, got)
 	})
 }
 
@@ -182,13 +202,23 @@ func TestStale(t *testing.T) {
 	list := []App{{SyncBranch: "environments/a", NextBranch: "environments/a-next"}}
 
 	t.Run("returns environment branches no app owns", func(t *testing.T) {
-		got := Stale(list, []string{"environments/a", "environments/a-next", "environments/gone", "environments/gone-next", "main", ""})
+		got := newTestDiscoverer(t).Stale(list, []string{"environments/a", "environments/a-next", "environments/gone", "environments/gone-next", "main", ""})
 
 		assert.Equal(t, []string{"environments/gone", "environments/gone-next"}, got)
 	})
 
+	t.Run("uses the configured branch prefix", func(t *testing.T) {
+		cfg := testConfig(t)
+		cfg.Hydrator.BranchPrefix = "hydrated/"
+		discoverer := NewDiscoverer(cfg.Apps, cfg.Hydrator)
+
+		got := discoverer.Stale(list, []string{"environments/gone", "hydrated/gone"})
+
+		assert.Equal(t, []string{"hydrated/gone"}, got)
+	})
+
 	t.Run("returns nothing when every branch is owned", func(t *testing.T) {
-		got := Stale(list, []string{"environments/a", "environments/a-next"})
+		got := newTestDiscoverer(t).Stale(list, []string{"environments/a", "environments/a-next"})
 
 		assert.Nil(t, got)
 	})
@@ -197,11 +227,11 @@ func TestStale(t *testing.T) {
 func TestLookup(t *testing.T) {
 	t.Run("returns the named hydrator app", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "charts/homelab/Chart.yaml", chartYAML)
-		write(t, root, "apps/applications/blog.yaml", blogApp)
-		write(t, root, "apps/blog/environments/dev/homelab.yaml", "blog:\n  fullnameOverride: blog-dev\n")
+		place(t, root, "charts/homelab/Chart.yaml", "chart.yaml")
+		place(t, root, "apps/applications/blog.yaml", "application-blog.yaml")
+		place(t, root, "apps/blog/environments/dev/homelab.yaml", "values-blog.yaml")
 
-		got, err := Lookup(root, "blog-dev")
+		got, err := newTestDiscoverer(t).Lookup(root, "blog-dev")
 
 		require.NoError(t, err)
 		want := App{
@@ -218,10 +248,10 @@ func TestLookup(t *testing.T) {
 
 	t.Run("fails for an unknown app", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "charts/homelab/Chart.yaml", chartYAML)
-		write(t, root, "apps/applications/blog.yaml", blogApp)
+		place(t, root, "charts/homelab/Chart.yaml", "chart.yaml")
+		place(t, root, "apps/applications/blog.yaml", "application-blog.yaml")
 
-		got, err := Lookup(root, "nope")
+		got, err := newTestDiscoverer(t).Lookup(root, "nope")
 
 		assert.ErrorContains(t, err, `application "nope" is not a hydrator app`)
 		assert.Equal(t, App{}, got)
@@ -229,9 +259,9 @@ func TestLookup(t *testing.T) {
 
 	t.Run("fails when discovery fails", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, root, "apps/applications/bad.yaml", "kind: [")
+		place(t, root, "apps/applications/bad.yaml", "malformed-short.yaml")
 
-		got, err := Lookup(root, "blog-dev")
+		got, err := newTestDiscoverer(t).Lookup(root, "blog-dev")
 
 		assert.Error(t, err)
 		assert.Equal(t, App{}, got)
@@ -245,8 +275,7 @@ func TestWriteJSON(t *testing.T) {
 		err := WriteJSON(&buf, []App{{Name: "a", SyncBranch: "s", NextBranch: "n", Path: "p", DryPath: "d", PatternA: true, Alias: "x"}})
 
 		require.NoError(t, err)
-		want := `[{"name":"a","syncBranch":"s","nextBranch":"n","path":"p","dryPath":"d","patternA":true,"alias":"x"}]` + "\n"
-		assert.Equal(t, want, buf.String())
+		assert.Equal(t, string(fixture(t, "apps.json")), buf.String())
 	})
 
 	t.Run("encodes no apps as an empty array", func(t *testing.T) {
@@ -255,6 +284,6 @@ func TestWriteJSON(t *testing.T) {
 		err := WriteJSON(&buf, nil)
 
 		require.NoError(t, err)
-		assert.Equal(t, "[]\n", buf.String())
+		assert.Equal(t, string(fixture(t, "apps-empty.json")), buf.String())
 	})
 }

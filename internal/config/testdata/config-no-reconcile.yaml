@@ -1,0 +1,19 @@
+root: /repo
+apps:
+  consolidatedChart: charts/all
+  chartName: shared-chart
+  applicationsDir: argo
+  fileSuffix: .yml
+  skipDirs: [.git, vendor]
+hydrator:
+  branchPrefix: hydrated/
+  manifestFile: out.yaml
+  metadataFile: meta.json
+  readmeFile: README.txt
+  attributesFile: .attrs
+classify:
+  chartLabel: chart.example/name
+  labelPaths:
+    - [metadata, labels]
+    - [spec, selector, matchLabels]
+  versionPattern: 'v\d+'

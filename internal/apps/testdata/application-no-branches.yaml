@@ -1,0 +1,7 @@
+kind: Application
+metadata:
+  name: bad
+spec:
+  sourceHydrator:
+    drySource:
+      path: charts/homelab

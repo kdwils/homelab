@@ -1,0 +1,51 @@
+root: .
+apps:
+  consolidatedChart: charts/homelab
+  chartName: homelab-chart
+  applicationsDir: argo
+  fileSuffix: .yaml
+  skipDirs:
+    - .git
+    - node_modules
+    - charts
+    - docs
+hydrator:
+  branchPrefix: environments/
+  manifestFile: manifest.yaml
+  metadataFile: hydrator.metadata
+  readmeFile: README.md
+  attributesFile: .gitattributes
+classify:
+  chartLabel: helm.sh/chart
+  labelPaths:
+    - [metadata, labels]
+    - [spec, template, metadata, labels]
+  versionPattern: '\d+\.\d+\.\d+'
+reconcile:
+  dryRun: false
+  mergeInterval: 30s
+  passes: [30s, 60s, 90s]
+  mergeMethod: squash
+  pullRequest:
+    titleMaxLength: 100
+    shortShaLength: 7
+    unknown: unknown
+    titleTemplate: "hydrate {{.App}}: {{.ShortSHA}} {{.Subject}}"
+    markerTemplate: "<!-- homelabctl head={{.Head}} classification={{.Classification}} -->"
+    autoSentence: |-
+      Only the `{{.ChartLabel}}` label changed. This PR is merged automatically ({{.MergeMethod}}, pinned to the head above).
+      A chart bump changes the pod template label, so every pod of this app restarts.
+    reviewSentence: This PR needs review and is not merged automatically.
+    footer: "Maintained by `.github/workflows/hydrated-prs.yaml`; the classification is recomputed on every run."
+    bodyTemplate: |
+      Hydrated manifests for `{{.App}}`.
+
+      - Dry commit: [`{{.ShortSHA}}`](https://github.com/{{.Repository}}/commit/{{.DrySHA}}) {{.Subject}}
+      - Classification: `{{.Classification}}`
+      - Head: `{{.Head}}`
+      - Base: `{{.Base}}`
+
+      {{.Sentence}}
+
+      {{.Footer}}
+      {{.Marker}}

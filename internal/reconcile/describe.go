@@ -3,74 +3,151 @@ package reconcile
 import (
 	"fmt"
 	"strings"
+	"text/template"
 
-	"github.com/kdwils/homelab/internal/classify"
+	"github.com/kdwils/homelab/internal/config"
+	"github.com/kdwils/homelab/internal/pullrequest"
 )
 
-const (
-	maxSubjectLength = 100
-	shortSHALength   = 7
-	unknown          = "unknown"
-	footer           = "Maintained by `.github/workflows/hydrated-prs.yaml`; the classification is recomputed on every run."
-	autoSentence     = "Only the `helm.sh/chart` label changed. This PR is merged automatically (squash, pinned to the head above).\n" +
-		"A homelab-chart bump changes the pod template label, so every pod of this app restarts."
-	reviewSentence = "This PR needs review and is not merged automatically."
-)
-
-type Description struct {
-	App        string
-	Repository string
-	DrySHA     string
-	Subject    string
-	Head       string
-	Base       string
-	Result     classify.Result
+//go:generate mockgen -destination=mocks/mock_pull_request_describer.go -package=mocks github.com/kdwils/homelab/internal/reconcile PullRequestDescriber
+type PullRequestDescriber interface {
+	Describe(in pullrequest.Description) (pullrequest.Text, error)
+	UpToDate(existingBody string, in pullrequest.Description) (bool, error)
 }
 
-type PullRequestText struct {
-	Title string
-	Body  string
+type templateData struct {
+	App            string
+	Repository     string
+	DrySHA         string
+	ShortSHA       string
+	Subject        string
+	Head           string
+	Base           string
+	Classification string
+	Auto           bool
+	ChartLabel     string
+	MergeMethod    string
+	Sentence       string
+	Footer         string
+	Marker         string
 }
 
-func Describe(in Description) PullRequestText {
-	return PullRequestText{Title: title(in), Body: body(in)}
+type Describer struct {
+	settings config.PullRequest
+	title    *template.Template
+	body     *template.Template
+	auto     *template.Template
+	review   *template.Template
+	footer   *template.Template
+	marker   *template.Template
 }
 
-func title(in Description) string {
-	return fmt.Sprintf("hydrate %s: %s %s", in.App, shortSHA(in.DrySHA), truncate(in.Subject, maxSubjectLength))
-}
-
-func body(in Description) string {
-	sentence := reviewSentence
-	if in.Result.Auto {
-		sentence = autoSentence
+func NewDescriber(cfg config.PullRequest) (*Describer, error) {
+	sources := []struct {
+		name string
+		text string
+	}{
+		{"titleTemplate", cfg.TitleTemplate},
+		{"bodyTemplate", cfg.BodyTemplate},
+		{"autoSentence", cfg.AutoSentence},
+		{"reviewSentence", cfg.ReviewSentence},
+		{"footer", cfg.Footer},
+		{"markerTemplate", cfg.MarkerTemplate},
 	}
+	parsed := make([]*template.Template, 0, len(sources))
+	for _, s := range sources {
+		tmpl, err := config.ParseTemplate(s.name, s.text)
+		if err != nil {
+			return nil, fmt.Errorf("parse %s: %w", s.name, err)
+		}
+		parsed = append(parsed, tmpl)
+	}
+	return &Describer{
+		settings: cfg,
+		title:    parsed[0],
+		body:     parsed[1],
+		auto:     parsed[2],
+		review:   parsed[3],
+		footer:   parsed[4],
+		marker:   parsed[5],
+	}, nil
+}
+
+func (d *Describer) Describe(in pullrequest.Description) (pullrequest.Text, error) {
+	data := d.data(in)
+	sentence := d.review
+	if in.Result.Auto {
+		sentence = d.auto
+	}
+	var err error
+	if data.Sentence, err = render(sentence, data); err != nil {
+		return pullrequest.Text{}, err
+	}
+	if data.Footer, err = render(d.footer, data); err != nil {
+		return pullrequest.Text{}, err
+	}
+	if data.Marker, err = render(d.marker, data); err != nil {
+		return pullrequest.Text{}, err
+	}
+	body, err := render(d.body, data)
+	if err != nil {
+		return pullrequest.Text{}, err
+	}
+	titleData := data
+	titleData.Subject = truncate(data.Subject, d.settings.TitleMaxLength)
+	title, err := render(d.title, titleData)
+	if err != nil {
+		return pullrequest.Text{}, err
+	}
+	return pullrequest.Text{Title: title, Body: body}, nil
+}
+
+func (d *Describer) UpToDate(existingBody string, in pullrequest.Description) (bool, error) {
+	marker, err := render(d.marker, d.data(in))
+	if err != nil {
+		return false, err
+	}
+	return strings.Contains(existingBody, marker), nil
+}
+
+func (d *Describer) data(in pullrequest.Description) templateData {
+	drySHA := d.orUnknown(in.DrySHA)
+	return templateData{
+		App:            in.App,
+		Repository:     in.Repository,
+		DrySHA:         drySHA,
+		ShortSHA:       shortSHA(drySHA, d.settings.ShortSHALength),
+		Subject:        d.orUnknown(in.Subject),
+		Head:           in.Head,
+		Base:           in.Base,
+		Classification: in.Result.String(),
+		Auto:           in.Result.Auto,
+		ChartLabel:     in.ChartLabel,
+		MergeMethod:    in.MergeMethod,
+	}
+}
+
+func (d *Describer) orUnknown(s string) string {
+	if s == "" {
+		return d.settings.Unknown
+	}
+	return s
+}
+
+func render(tmpl *template.Template, data templateData) (string, error) {
 	var b strings.Builder
-	fmt.Fprintf(&b, "Hydrated manifests for `%s`.\n\n", in.App)
-	fmt.Fprintf(&b, "- Dry commit: [`%s`](https://github.com/%s/commit/%s) %s\n", shortSHA(in.DrySHA), in.Repository, in.DrySHA, in.Subject)
-	fmt.Fprintf(&b, "- %s\n", classificationLine(in.Result))
-	fmt.Fprintf(&b, "- %s\n", headLine(in.Head))
-	fmt.Fprintf(&b, "- Base: `%s`\n\n", in.Base)
-	fmt.Fprintf(&b, "%s\n\n", sentence)
-	b.WriteString(footer)
-	b.WriteString("\n")
-	return b.String()
+	if err := tmpl.Execute(&b, data); err != nil {
+		return "", fmt.Errorf("render %s: %w", tmpl.Name(), err)
+	}
+	return b.String(), nil
 }
 
-func classificationLine(result classify.Result) string {
-	return fmt.Sprintf("Classification: `%s`", result.String())
-}
-
-func headLine(head string) string {
-	return fmt.Sprintf("Head: `%s`", head)
-}
-
-func shortSHA(sha string) string {
+func shortSHA(sha string, length int) string {
 	runes := []rune(sha)
-	if len(runes) <= shortSHALength {
+	if len(runes) <= length {
 		return sha
 	}
-	return string(runes[:shortSHALength])
+	return string(runes[:length])
 }
 
 func truncate(s string, max int) string {
@@ -79,8 +156,4 @@ func truncate(s string, max int) string {
 		return s
 	}
 	return string(runes[:max])
-}
-
-func upToDate(existingBody, head string, result classify.Result) bool {
-	return strings.Contains(existingBody, headLine(head)) && strings.Contains(existingBody, classificationLine(result))
 }

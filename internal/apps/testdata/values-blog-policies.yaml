@@ -1,0 +1,3 @@
+blog:
+  fullnameOverride: blog-dev
+backendTrafficPolicies: []

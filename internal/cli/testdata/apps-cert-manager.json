@@ -1,0 +1,1 @@
+[{"name":"cert-manager","syncBranch":"environments/cert-manager","nextBranch":"environments/cert-manager-next","path":"cert-manager","dryPath":"charts/cert-manager","patternA":false,"alias":""}]

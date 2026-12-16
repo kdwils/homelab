@@ -12,10 +12,10 @@ import (
 
 	"github.com/kdwils/homelab/internal/apps"
 	"github.com/kdwils/homelab/internal/classify"
+	"github.com/kdwils/homelab/internal/config"
 	"github.com/kdwils/homelab/internal/github"
+	"github.com/kdwils/homelab/internal/pullrequest"
 )
-
-const environmentsPrefix = "environments/"
 
 var shaRE = regexp.MustCompile(`^[0-9a-f]{40}$`)
 
@@ -43,25 +43,24 @@ type Classifier interface {
 	Classify(ctx context.Context, app apps.App, base, head string) classify.Result
 }
 
+//go:generate mockgen -destination=mocks/mock_stale_finder.go -package=mocks github.com/kdwils/homelab/internal/reconcile StaleFinder
+type StaleFinder interface {
+	Stale(list []apps.App, branches []string) []string
+}
+
 //go:generate mockgen -destination=mocks/mock_sleeper.go -package=mocks github.com/kdwils/homelab/internal/reconcile Sleeper
 type Sleeper interface {
 	Sleep(ctx context.Context, d time.Duration) error
 }
 
-type Config struct {
-	Repository    string
-	DryRun        bool
-	MergeInterval time.Duration
-	Passes        []time.Duration
-	SummaryPath   string
-}
-
 type Reconciler struct {
-	config     Config
+	config     config.Config
 	logger     *slog.Logger
 	git        Git
 	forge      Forge
 	classifier Classifier
+	describer  PullRequestDescriber
+	stale      StaleFinder
 	sleeper    Sleeper
 }
 
@@ -70,20 +69,22 @@ type revisions struct {
 	base string
 }
 
-func NewReconciler(config Config, logger *slog.Logger, git Git, forge Forge, classifier Classifier, sleeper Sleeper) *Reconciler {
+func NewReconciler(cfg config.Config, logger *slog.Logger, git Git, forge Forge, classifier Classifier, describer PullRequestDescriber, stale StaleFinder, sleeper Sleeper) *Reconciler {
 	return &Reconciler{
-		config:     config,
+		config:     cfg,
 		logger:     logger,
 		git:        git,
 		forge:      forge,
 		classifier: classifier,
+		describer:  describer,
+		stale:      stale,
 		sleeper:    sleeper,
 	}
 }
 
 func (r *Reconciler) Run(ctx context.Context, list []apps.App) error {
 	var errs []error
-	for _, delay := range r.config.Passes {
+	for _, delay := range r.config.Reconcile.Passes {
 		if err := r.wait(ctx, delay); err != nil {
 			return errors.Join(append(errs, err)...)
 		}
@@ -103,7 +104,7 @@ func (r *Reconciler) wait(ctx context.Context, d time.Duration) error {
 }
 
 func (r *Reconciler) pass(ctx context.Context, list []apps.App) []error {
-	branches, err := r.git.ListRemoteBranches(ctx, environmentsPrefix)
+	branches, err := r.git.ListRemoteBranches(ctx, r.config.Hydrator.BranchPrefix)
 	if err != nil {
 		r.logger.Error("cannot list remote branches", "error", err)
 		return []error{fmt.Errorf("list remote branches: %w", err)}
@@ -140,7 +141,7 @@ func (r *Reconciler) reconcileApp(ctx context.Context, app apps.App, exists map[
 	}
 	result := r.classifier.Classify(ctx, app, revs.base, revs.head)
 	r.logger.Info("classified", "app", app.Name, "result", result.String())
-	if r.config.DryRun {
+	if r.config.Reconcile.DryRun {
 		r.logger.Info("dry run, no PR changes", "app", app.Name)
 		return nil
 	}
@@ -189,7 +190,11 @@ func (r *Reconciler) nothingToDo(ctx context.Context, app apps.App, revs revisio
 }
 
 func (r *Reconciler) ensurePR(ctx context.Context, app apps.App, revs revisions, result classify.Result) (github.PullRequest, error) {
-	text := r.describe(ctx, app, revs, result)
+	in := r.description(ctx, app, revs, result)
+	text, err := r.describer.Describe(in)
+	if err != nil {
+		return github.PullRequest{}, fmt.Errorf("describe PR: %w", err)
+	}
 	existing, err := r.forge.FindOpenPR(ctx, app.NextBranch, app.SyncBranch)
 	if err != nil {
 		return github.PullRequest{}, err
@@ -197,7 +202,11 @@ func (r *Reconciler) ensurePR(ctx context.Context, app apps.App, revs revisions,
 	if existing == nil {
 		return r.createPR(ctx, app, text)
 	}
-	if upToDate(existing.Body, revs.head, result) {
+	current, err := r.describer.UpToDate(existing.Body, in)
+	if err != nil {
+		return github.PullRequest{}, fmt.Errorf("check PR body: %w", err)
+	}
+	if current {
 		return *existing, nil
 	}
 	if err := r.forge.UpdatePR(ctx, existing.Number, text.Title, text.Body); err != nil {
@@ -207,7 +216,7 @@ func (r *Reconciler) ensurePR(ctx context.Context, app apps.App, revs revisions,
 	return *existing, nil
 }
 
-func (r *Reconciler) createPR(ctx context.Context, app apps.App, text PullRequestText) (github.PullRequest, error) {
+func (r *Reconciler) createPR(ctx context.Context, app apps.App, text pullrequest.Text) (github.PullRequest, error) {
 	pr, err := r.forge.CreatePR(ctx, github.NewPullRequest{
 		Title: text.Title,
 		Body:  text.Body,
@@ -221,17 +230,19 @@ func (r *Reconciler) createPR(ctx context.Context, app apps.App, text PullReques
 	return pr, nil
 }
 
-func (r *Reconciler) describe(ctx context.Context, app apps.App, revs revisions, result classify.Result) PullRequestText {
+func (r *Reconciler) description(ctx context.Context, app apps.App, revs revisions, result classify.Result) pullrequest.Description {
 	drySHA, subject := r.metadata(ctx, app, revs.head)
-	return Describe(Description{
-		App:        app.Name,
-		Repository: r.config.Repository,
-		DrySHA:     drySHA,
-		Subject:    subject,
-		Head:       revs.head,
-		Base:       revs.base,
-		Result:     result,
-	})
+	return pullrequest.Description{
+		App:         app.Name,
+		Repository:  r.config.GitHub.Repository,
+		ChartLabel:  r.config.Classify.ChartLabel,
+		MergeMethod: r.config.Reconcile.MergeMethod,
+		DrySHA:      drySHA,
+		Subject:     subject,
+		Head:        revs.head,
+		Base:        revs.base,
+		Result:      result,
+	}
 }
 
 func (r *Reconciler) autoMerge(ctx context.Context, app apps.App, pr github.PullRequest, revs revisions) error {
@@ -251,32 +262,32 @@ func (r *Reconciler) autoMerge(ctx context.Context, app apps.App, pr github.Pull
 		return err
 	}
 	r.logger.Info("merged PR", "app", app.Name, "number", pr.Number)
-	return r.wait(ctx, r.config.MergeInterval)
+	return r.wait(ctx, r.config.Reconcile.MergeInterval)
 }
 
 func (r *Reconciler) reportStale(ctx context.Context, list []apps.App) error {
-	branches, err := r.git.ListRemoteBranches(ctx, environmentsPrefix)
+	branches, err := r.git.ListRemoteBranches(ctx, r.config.Hydrator.BranchPrefix)
 	if err != nil {
 		return fmt.Errorf("list remote branches: %w", err)
 	}
-	stale := apps.Stale(list, branches)
+	stale := r.stale.Stale(list, branches)
 	if len(stale) == 0 {
 		return nil
 	}
-	r.logger.Info("environments/ branches no Application owns (delete manually if the app is gone)", "branches", stale)
+	r.logger.Info("branches no Application owns (delete manually if the app is gone)", "prefix", r.config.Hydrator.BranchPrefix, "branches", stale)
 	return r.writeSummary(stale)
 }
 
 func (r *Reconciler) writeSummary(stale []string) error {
-	if r.config.SummaryPath == "" {
+	if r.config.GitHub.StepSummary == "" {
 		return nil
 	}
 	var b strings.Builder
-	b.WriteString("### Stale environments/ branches\n\n")
+	fmt.Fprintf(&b, "### Stale %s branches\n\n", r.config.Hydrator.BranchPrefix)
 	for _, s := range stale {
 		fmt.Fprintf(&b, "- `%s`\n", s)
 	}
-	f, err := os.OpenFile(r.config.SummaryPath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	f, err := os.OpenFile(r.config.GitHub.StepSummary, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
 	if err != nil {
 		return fmt.Errorf("open summary: %w", err)
 	}

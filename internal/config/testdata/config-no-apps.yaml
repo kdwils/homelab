@@ -1,0 +1,28 @@
+root: /repo
+hydrator:
+  branchPrefix: hydrated/
+  manifestFile: out.yaml
+  metadataFile: meta.json
+  readmeFile: README.txt
+  attributesFile: .attrs
+classify:
+  chartLabel: chart.example/name
+  labelPaths:
+    - [metadata, labels]
+    - [spec, selector, matchLabels]
+  versionPattern: 'v\d+'
+reconcile:
+  dryRun: true
+  mergeInterval: 5s
+  passes: [1s, 2m]
+  mergeMethod: rebase
+  pullRequest:
+    titleMaxLength: 50
+    shortShaLength: 9
+    unknown: n/a
+    titleTemplate: 't {{.App}}'
+    bodyTemplate: 'b {{.Marker}}'
+    autoSentence: auto
+    reviewSentence: review
+    footer: foot
+    markerTemplate: 'm {{.Head}}'

@@ -10,15 +10,14 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
 	"gopkg.in/yaml.v3"
+
+	"github.com/kdwils/homelab/internal/config"
 )
-
-const PatternADryPath = "charts/homelab"
-
-const homelabChartName = "homelab-chart"
 
 type App struct {
 	Name       string `json:"name"`
@@ -30,29 +29,37 @@ type App struct {
 	Alias      string `json:"alias"`
 }
 
-func Discover(root string) ([]App, error) {
-	aliases, aliasErr := homelabAliases(filepath.Join(root, PatternADryPath, "Chart.yaml"))
+type Discoverer struct {
+	apps     config.Apps
+	hydrator config.Hydrator
+}
+
+func NewDiscoverer(apps config.Apps, hydrator config.Hydrator) *Discoverer {
+	return &Discoverer{apps: apps, hydrator: hydrator}
+}
+
+func (d *Discoverer) Discover(root string) ([]App, error) {
+	aliases, aliasErr := d.homelabAliases(filepath.Join(root, d.apps.ConsolidatedChart, "Chart.yaml"))
 
 	var out []App
-	err := filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
+	err := filepath.WalkDir(root, func(p string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		if d.IsDir() {
-			switch d.Name() {
-			case ".git", "node_modules", "charts", "docs":
+		if entry.IsDir() {
+			if slices.Contains(d.apps.SkipDirs, entry.Name()) {
 				return filepath.SkipDir
 			}
 			return nil
 		}
-		if filepath.Base(filepath.Dir(p)) != "applications" || !strings.HasSuffix(p, ".yaml") {
+		if filepath.Base(filepath.Dir(p)) != d.apps.ApplicationsDir || !strings.HasSuffix(p, d.apps.FileSuffix) {
 			return nil
 		}
 		data, err := os.ReadFile(p)
 		if err != nil {
 			return err
 		}
-		found, err := parseApplications(data, root, aliases, aliasErr)
+		found, err := d.parseApplications(data, root, aliases, aliasErr)
 		if err != nil {
 			return fmt.Errorf("%s: %w", p, err)
 		}
@@ -66,7 +73,7 @@ func Discover(root string) ([]App, error) {
 	return out, nil
 }
 
-func parseApplications(data []byte, root string, aliases map[string]bool, aliasErr error) ([]App, error) {
+func (d *Discoverer) parseApplications(data []byte, root string, aliases map[string]bool, aliasErr error) ([]App, error) {
 	var out []App
 	dec := yaml.NewDecoder(bytes.NewReader(data))
 	for {
@@ -88,19 +95,19 @@ func parseApplications(data []byte, root string, aliases map[string]bool, aliasE
 			NextBranch: h.HydrateTo.TargetBranch,
 			Path:       h.SyncSource.Path,
 			DryPath:    path.Clean(h.DrySource.Path),
-			PatternA:   path.Clean(h.DrySource.Path) == PatternADryPath,
+			PatternA:   path.Clean(h.DrySource.Path) == d.apps.ConsolidatedChart,
 		}
 		if app.Name == "" || app.SyncBranch == "" || app.NextBranch == "" || app.Path == "" {
 			return nil, fmt.Errorf("application %q: sourceHydrator needs syncSource.targetBranch, syncSource.path and hydrateTo.targetBranch", app.Name)
 		}
 		if app.PatternA && aliasErr == nil {
-			app.Alias = valuesAlias(root, h.DrySource.Path, h.DrySource.Helm.ValueFiles, aliases)
+			app.Alias = d.valuesAlias(root, h.DrySource.Path, h.DrySource.Helm.ValueFiles, aliases)
 		}
 		out = append(out, app)
 	}
 }
 
-func valuesAlias(root, dryPath string, valueFiles []string, aliases map[string]bool) string {
+func (d *Discoverer) valuesAlias(root, dryPath string, valueFiles []string, aliases map[string]bool) string {
 	found := map[string]bool{}
 	for _, vf := range valueFiles {
 		data, err := os.ReadFile(filepath.Join(root, dryPath, vf))
@@ -126,7 +133,7 @@ func valuesAlias(root, dryPath string, valueFiles []string, aliases map[string]b
 	return ""
 }
 
-func homelabAliases(chartYAML string) (map[string]bool, error) {
+func (d *Discoverer) homelabAliases(chartYAML string) (map[string]bool, error) {
 	data, err := os.ReadFile(chartYAML)
 	if err != nil {
 		return nil, err
@@ -136,9 +143,9 @@ func homelabAliases(chartYAML string) (map[string]bool, error) {
 		return nil, err
 	}
 	out := map[string]bool{}
-	for _, d := range c.Dependencies {
-		if d.Name == homelabChartName && d.Alias != "" {
-			out[d.Alias] = true
+	for _, dep := range c.Dependencies {
+		if dep.Name == d.apps.ChartName && dep.Alias != "" {
+			out[dep.Alias] = true
 		}
 	}
 	return out, nil
@@ -153,7 +160,7 @@ func Find(list []App, name string) (App, bool) {
 	return App{}, false
 }
 
-func Stale(list []App, branches []string) []string {
+func (d *Discoverer) Stale(list []App, branches []string) []string {
 	owned := map[string]bool{}
 	for _, a := range list {
 		owned[a.SyncBranch] = true
@@ -162,7 +169,7 @@ func Stale(list []App, branches []string) []string {
 	var out []string
 	for _, b := range branches {
 		b = strings.TrimSpace(b)
-		if b == "" || owned[b] || !strings.HasPrefix(b, "environments/") {
+		if b == "" || owned[b] || !strings.HasPrefix(b, d.hydrator.BranchPrefix) {
 			continue
 		}
 		out = append(out, b)
@@ -171,8 +178,8 @@ func Stale(list []App, branches []string) []string {
 	return out
 }
 
-func Lookup(root, name string) (App, error) {
-	list, err := Discover(root)
+func (d *Discoverer) Lookup(root, name string) (App, error) {
+	list, err := d.Discover(root)
 	if err != nil {
 		return App{}, fmt.Errorf("discover applications: %w", err)
 	}

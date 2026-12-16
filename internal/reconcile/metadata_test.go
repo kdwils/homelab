@@ -15,8 +15,8 @@ func TestReconciler_metadata(t *testing.T) {
 		ctrl := gomock.NewController(t)
 		git := mocks.NewMockGit(ctrl)
 		app := appNamed("blog-dev")
-		expectMetadata(git, app)
-		r := NewReconciler(Config{}, discardLogger(), git, mocks.NewMockForge(ctrl), mocks.NewMockClassifier(ctrl), mocks.NewMockSleeper(ctrl))
+		expectMetadata(t, git, app)
+		r := NewReconciler(testConfig(t, nil), discardLogger(), git, mocks.NewMockForge(ctrl), mocks.NewMockClassifier(ctrl), mocks.NewMockPullRequestDescriber(ctrl), newTestStale(t), mocks.NewMockSleeper(ctrl))
 
 		drySHA, subject := r.metadata(t.Context(), app, testHead)
 
@@ -24,17 +24,17 @@ func TestReconciler_metadata(t *testing.T) {
 		assert.Equal(t, "bump blog", subject)
 	})
 
-	t.Run("falls back to unknown when metadata is missing or invalid", func(t *testing.T) {
+	t.Run("returns empty values when metadata is missing or invalid", func(t *testing.T) {
 		ctrl := gomock.NewController(t)
 		git := mocks.NewMockGit(ctrl)
 		app := appNamed("blog-dev")
 		git.EXPECT().Show(gomock.Any(), testHead, app.Path+"/hydrator.metadata").Return(nil, errors.New("missing"))
-		git.EXPECT().Show(gomock.Any(), testHead, "hydrator.metadata").Return([]byte("{"), nil)
-		r := NewReconciler(Config{}, discardLogger(), git, mocks.NewMockForge(ctrl), mocks.NewMockClassifier(ctrl), mocks.NewMockSleeper(ctrl))
+		git.EXPECT().Show(gomock.Any(), testHead, "hydrator.metadata").Return(fixture(t, "hydrator-metadata-malformed.json"), nil)
+		r := NewReconciler(testConfig(t, nil), discardLogger(), git, mocks.NewMockForge(ctrl), mocks.NewMockClassifier(ctrl), mocks.NewMockPullRequestDescriber(ctrl), newTestStale(t), mocks.NewMockSleeper(ctrl))
 
 		drySHA, subject := r.metadata(t.Context(), app, testHead)
 
-		assert.Equal(t, "unknown", drySHA)
-		assert.Equal(t, "unknown", subject)
+		assert.Equal(t, "", drySHA)
+		assert.Equal(t, "", subject)
 	})
 }

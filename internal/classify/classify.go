@@ -5,20 +5,16 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"path"
 	"reflect"
 	"regexp"
 	"sort"
 	"strings"
 
 	"gopkg.in/yaml.v3"
+
+	"github.com/kdwils/homelab/internal/config"
 )
-
-const chartLabel = "helm.sh/chart"
-
-var maskedPaths = [][]string{
-	{"metadata", "labels"},
-	{"spec", "template", "metadata", "labels"},
-}
 
 type Result struct {
 	Auto bool
@@ -49,16 +45,28 @@ type Input struct {
 	Base, Head []byte
 }
 
-var aliasRE = regexp.MustCompile(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?$`)
+type Evaluator struct {
+	classify  config.Classify
+	hydrator  config.Hydrator
+	versionRE *regexp.Regexp
+}
 
-func Evaluate(in Input) Result {
-	if !in.PatternA {
-		return review("not a Pattern A (charts/homelab) app")
+func NewEvaluator(classify config.Classify, hydrator config.Hydrator) (*Evaluator, error) {
+	versionRE, err := regexp.Compile(`^(.+)-(?:` + classify.VersionPattern + `)$`)
+	if err != nil {
+		return nil, fmt.Errorf("compile version pattern: %w", err)
 	}
-	if !aliasRE.MatchString(in.Alias) {
+	return &Evaluator{classify: classify, hydrator: hydrator, versionRE: versionRE}, nil
+}
+
+func (e *Evaluator) Evaluate(in Input) Result {
+	if !in.PatternA {
+		return review("not a consolidated chart app")
+	}
+	if in.Alias == "" {
 		return review("chart alias unknown or invalid (%q)", in.Alias)
 	}
-	if r, ok := checkFiles(in); !ok {
+	if r, ok := e.checkFiles(in); !ok {
 		return r
 	}
 	if len(bytes.TrimSpace(in.Base)) == 0 {
@@ -79,44 +87,44 @@ func Evaluate(in Input) Result {
 		return r
 	}
 
-	versionRE := regexp.MustCompile(`^` + regexp.QuoteMeta(in.Alias) + `-(\d+\.\d+\.\d+)$`)
 	changed := 0
 	for _, id := range sortedKeys(base) {
 		b, h := base[id], head[id]
-		n, err := maskLabels(b, h, versionRE)
+		n, err := e.maskLabels(b, h, in.Alias)
 		if err != nil {
 			return review("%s: %v", id, err)
 		}
 		changed += n
 		if !reflect.DeepEqual(b, h) {
-			return review("%s differs beyond the %s label", id, chartLabel)
+			return review("%s differs beyond the %s label", id, e.classify.ChartLabel)
 		}
 	}
 	if changed == 0 {
-		return review("no %s label change (nothing to auto-merge)", chartLabel)
+		return review("no %s label change (nothing to auto-merge)", e.classify.ChartLabel)
 	}
-	return Result{Auto: true, Reason: fmt.Sprintf("only %s label values changed (%d)", chartLabel, changed)}
+	return Result{Auto: true, Reason: fmt.Sprintf("only %s label values changed (%d)", e.classify.ChartLabel, changed)}
 }
 
-func checkFiles(in Input) (Result, bool) {
+func (e *Evaluator) checkFiles(in Input) (Result, bool) {
+	manifestPath := path.Join(in.Path, e.hydrator.ManifestFile)
 	allowed := map[string]bool{
-		".gitattributes":               true,
-		"hydrator.metadata":            true,
-		in.Path + "/README.md":         true,
-		in.Path + "/hydrator.metadata": true,
-		in.Path + "/manifest.yaml":     true,
+		e.hydrator.AttributesFile:                   true,
+		e.hydrator.MetadataFile:                     true,
+		path.Join(in.Path, e.hydrator.ReadmeFile):   true,
+		path.Join(in.Path, e.hydrator.MetadataFile): true,
+		manifestPath: true,
 	}
 	manifest := false
 	for _, f := range in.ChangedFiles {
 		if !allowed[f] {
 			return review("unexpected changed file %q", f), false
 		}
-		if f == in.Path+"/manifest.yaml" {
+		if f == manifestPath {
 			manifest = true
 		}
 	}
 	if !manifest {
-		return review("manifest.yaml is not part of the diff"), false
+		return review("%s is not part of the diff", e.hydrator.ManifestFile), false
 	}
 	return Result{}, true
 }
@@ -141,9 +149,9 @@ func checkObjectSets(base, head map[string]map[string]any) (Result, bool) {
 	return review("object set changed (added %v, removed %v)", added, removed), false
 }
 
-func maskLabels(base, head map[string]any, versionRE *regexp.Regexp) (int, error) {
+func (e *Evaluator) maskLabels(base, head map[string]any, alias string) (int, error) {
 	changed := 0
-	for _, p := range maskedPaths {
+	for _, p := range e.classify.LabelPaths {
 		bl, bok, err := labelsAt(base, p)
 		if err != nil {
 			return 0, err
@@ -158,26 +166,31 @@ func maskLabels(base, head map[string]any, versionRE *regexp.Regexp) (int, error
 		if !bok {
 			continue
 		}
-		bv, bhas := bl[chartLabel]
-		hv, hhas := hl[chartLabel]
+		bv, bhas := bl[e.classify.ChartLabel]
+		hv, hhas := hl[e.classify.ChartLabel]
 		if bhas != hhas {
-			return 0, fmt.Errorf("%s label at %s exists on one side only", chartLabel, strings.Join(p, "."))
+			return 0, fmt.Errorf("%s label at %s exists on one side only", e.classify.ChartLabel, strings.Join(p, "."))
 		}
 		if !bhas {
 			continue
 		}
 		bs, bstr := bv.(string)
 		hs, hstr := hv.(string)
-		if !bstr || !hstr || !versionRE.MatchString(bs) || !versionRE.MatchString(hs) {
-			return 0, fmt.Errorf("%s label %v -> %v is not <alias>-<semver>", chartLabel, bv, hv)
+		if !bstr || !hstr || !e.matchesVersion(bs, alias) || !e.matchesVersion(hs, alias) {
+			return 0, fmt.Errorf("%s label %v -> %v is not <alias>-<semver>", e.classify.ChartLabel, bv, hv)
 		}
 		if bs != hs {
 			changed++
 		}
-		delete(bl, chartLabel)
-		delete(hl, chartLabel)
+		delete(bl, e.classify.ChartLabel)
+		delete(hl, e.classify.ChartLabel)
 	}
 	return changed, nil
+}
+
+func (e *Evaluator) matchesVersion(label, alias string) bool {
+	match := e.versionRE.FindStringSubmatch(label)
+	return match != nil && match[1] == alias
 }
 
 func labelsAt(obj map[string]any, p []string) (map[string]any, bool, error) {

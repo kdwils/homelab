@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: skipped
+spec:
+  sourceHydrator:
+    drySource:
+      path: charts/all
+      helm:
+        valueFiles:
+          - ../../apps/blog/environments/dev/homelab.yaml
+    syncSource:
+      targetBranch: environments/skipped
+      path: skipped
+    hydrateTo:
+      targetBranch: environments/skipped-next
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: blog-prod
+spec:
+  source:
+    path: apps/blog/environments/prod
+    targetRevision: homelab

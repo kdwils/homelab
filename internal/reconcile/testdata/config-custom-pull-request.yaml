@@ -1,0 +1,35 @@
+root: .
+apps:
+  consolidatedChart: charts/homelab
+  chartName: homelab-chart
+  applicationsDir: applications
+  fileSuffix: .yaml
+  skipDirs:
+    - .git
+    - node_modules
+    - charts
+    - docs
+hydrator:
+  branchPrefix: environments/
+  manifestFile: manifest.yaml
+  metadataFile: hydrator.metadata
+  readmeFile: README.md
+  attributesFile: .gitattributes
+classify:
+  chartLabel: helm.sh/chart
+  labelPaths:
+    - [metadata, labels]
+    - [spec, template, metadata, labels]
+  versionPattern: '\d+\.\d+\.\d+'
+reconcile:
+  mergeMethod: merge
+  pullRequest:
+    titleMaxLength: 4
+    shortShaLength: 3
+    unknown: '?'
+    titleTemplate: '[{{.App}}] {{.ShortSHA}} {{.Subject}}'
+    bodyTemplate: '{{.Sentence}}|{{.Footer}}|{{.Classification}}|{{.Auto}}|{{.Marker}}'
+    autoSentence: 'auto {{.ChartLabel}} {{.MergeMethod}}'
+    reviewSentence: manual
+    footer: bye
+    markerTemplate: 'id={{.Head}}'

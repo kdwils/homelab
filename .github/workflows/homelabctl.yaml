@@ -5,6 +5,7 @@ on:
     paths:
       - "go.mod"
       - "go.sum"
+      - "homelabctl.yaml"
       - "cmd/**"
       - "internal/**"
       - ".github/workflows/homelabctl.yaml"

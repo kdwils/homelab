@@ -14,11 +14,16 @@ import (
 
 func newTestClient(t *testing.T, handler http.HandlerFunc) *Client {
 	t.Helper()
+	return newTestClientWithMethod(t, "squash", handler)
+}
+
+func newTestClientWithMethod(t *testing.T, method string, handler http.HandlerFunc) *Client {
+	t.Helper()
 	srv := httptest.NewServer(handler)
 	t.Cleanup(srv.Close)
 	gh, err := gogithub.NewClient(nil).WithEnterpriseURLs(srv.URL, srv.URL)
 	require.NoError(t, err)
-	client, err := NewClient(gh, "kdwils/homelab")
+	client, err := NewClient(gh, "kdwils/homelab", method)
 	require.NoError(t, err)
 	return client
 }
@@ -27,21 +32,21 @@ func TestNewClient(t *testing.T) {
 	t.Run("splits the repository into owner and name", func(t *testing.T) {
 		gh := gogithub.NewClient(nil)
 
-		got, err := NewClient(gh, "kdwils/homelab")
+		got, err := NewClient(gh, "kdwils/homelab", "rebase")
 
 		require.NoError(t, err)
-		assert.Equal(t, &Client{client: gh, owner: "kdwils", repo: "homelab"}, got)
+		assert.Equal(t, &Client{client: gh, owner: "kdwils", repo: "homelab", mergeMethod: "rebase"}, got)
 	})
 
 	t.Run("rejects a repository without a slash", func(t *testing.T) {
-		got, err := NewClient(gogithub.NewClient(nil), "homelab")
+		got, err := NewClient(gogithub.NewClient(nil), "homelab", "squash")
 
 		assert.Error(t, err)
 		assert.Nil(t, got)
 	})
 
 	t.Run("rejects an empty owner", func(t *testing.T) {
-		got, err := NewClient(gogithub.NewClient(nil), "/homelab")
+		got, err := NewClient(gogithub.NewClient(nil), "/homelab", "squash")
 
 		assert.Error(t, err)
 		assert.Nil(t, got)
@@ -183,6 +188,19 @@ func TestClient_MergePR(t *testing.T) {
 
 		require.NoError(t, err)
 		assert.Equal(t, map[string]any{"sha": "abc", "merge_method": "squash"}, gotBody)
+	})
+
+	t.Run("uses the configured merge method", func(t *testing.T) {
+		var gotBody map[string]any
+		client := newTestClientWithMethod(t, "rebase", func(w http.ResponseWriter, r *http.Request) {
+			require.NoError(t, json.NewDecoder(r.Body).Decode(&gotBody))
+			io.WriteString(w, `{"merged":true,"message":"ok"}`)
+		})
+
+		err := client.MergePR(t.Context(), 9, "abc")
+
+		require.NoError(t, err)
+		assert.Equal(t, map[string]any{"sha": "abc", "merge_method": "rebase"}, gotBody)
 	})
 
 	t.Run("errors when the api refuses the merge", func(t *testing.T) {

@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: blog-dev
+spec:
+  sourceHydrator:
+    drySource:
+      path: charts/homelab
+      helm:
+        valueFiles:
+          - ../../apps/blog/environments/dev/homelab.yaml
+    syncSource:
+      targetBranch: environments/blog-dev
+      path: blog-dev
+    hydrateTo:
+      targetBranch: environments/blog-dev-next
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: blog-prod
+spec:
+  source:
+    path: apps/blog/environments/prod
+    targetRevision: homelab

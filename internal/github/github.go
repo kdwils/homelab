@@ -8,8 +8,6 @@ import (
 	gogithub "github.com/google/go-github/v85/github"
 )
 
-const mergeMethodSquash = "squash"
-
 type PullRequest struct {
 	Number  int
 	Title   string
@@ -28,14 +26,16 @@ type Client struct {
 	client *gogithub.Client
 	owner  string
 	repo   string
+
+	mergeMethod string
 }
 
-func NewClient(client *gogithub.Client, repository string) (*Client, error) {
+func NewClient(client *gogithub.Client, repository, mergeMethod string) (*Client, error) {
 	owner, repo, ok := strings.Cut(repository, "/")
 	if !ok || owner == "" || repo == "" || strings.Contains(repo, "/") {
 		return nil, fmt.Errorf("repository %q is not in owner/name form", repository)
 	}
-	return &Client{client: client, owner: owner, repo: repo}, nil
+	return &Client{client: client, owner: owner, repo: repo, mergeMethod: mergeMethod}, nil
 }
 
 func (c *Client) FindOpenPR(ctx context.Context, head, base string) (*PullRequest, error) {
@@ -89,7 +89,7 @@ func (c *Client) GetPR(ctx context.Context, number int) (PullRequest, error) {
 }
 
 func (c *Client) MergePR(ctx context.Context, number int, sha string) error {
-	opts := &gogithub.PullRequestOptions{MergeMethod: mergeMethodSquash, SHA: sha}
+	opts := &gogithub.PullRequestOptions{MergeMethod: c.mergeMethod, SHA: sha}
 	result, _, err := c.client.PullRequests.Merge(ctx, c.owner, c.repo, number, "", opts)
 	if err != nil {
 		return fmt.Errorf("merge pull request #%d: %w", number, err)

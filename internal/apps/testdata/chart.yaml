@@ -1,0 +1,11 @@
+apiVersion: v2
+name: homelab
+dependencies:
+  - name: homelab-chart
+    version: ^0.3.0
+    alias: blog
+  - name: homelab-chart
+    version: ^0.3.0
+    alias: bluesky
+  - name: other
+    alias: notmine

@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ignored-dir
+spec:
+  sourceHydrator:
+    drySource:
+      path: charts/all
+      helm:
+        valueFiles:
+          - ../../apps/blog/environments/dev/homelab.yaml
+    syncSource:
+      targetBranch: environments/ignored-dir
+      path: ignored-dir
+    hydrateTo:
+      targetBranch: environments/ignored-dir-next
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: blog-prod
+spec:
+  source:
+    path: apps/blog/environments/prod
+    targetRevision: homelab
