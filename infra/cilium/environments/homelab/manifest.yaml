@@ -221,6 +221,7 @@ data:
   enable-ipv6-masquerade: "true"
   enable-tcx: "true"
   datapath-mode: "veth"
+  enable-bpf-masquerade: "false"
   enable-masquerade-to-route-source: "false"
 
   enable-xt-socket-fallback: "true"
@@ -237,7 +238,8 @@ data:
   # host-firewall and BPF masquerading)
   devices: "eth0 enp+"
 
-  kube-proxy-replacement: "false"
+  kube-proxy-replacement: "true"
+  kube-proxy-replacement-healthz-bind-address: ""
   enable-no-service-endpoints-routable: "true"
   bpf-lb-sock: "false"
   nodeport-addresses: ""
@@ -1318,7 +1320,7 @@ spec:
     metadata:
       annotations:
         # ensure pods roll when configmap updates
-        cilium.io/cilium-configmap-checksum: "3ceaa18f4b1d186660f53597b56322ad061169c961b36ffb3b0e95625513000f"
+        cilium.io/cilium-configmap-checksum: "caccaf8c06dd75bc0ab4870a7215ab6134d69eb1e1ce93108c10de4e95afbbcc"
         # Set app AppArmor's profile to "unconfined". The value of this annotation
         # can be modified as long users know which profiles they have available
         # in AppArmor.
@@ -1888,7 +1890,7 @@ spec:
     metadata:
       annotations:
         # ensure pods roll when configmap updates
-        cilium.io/cilium-configmap-checksum: "3ceaa18f4b1d186660f53597b56322ad061169c961b36ffb3b0e95625513000f"
+        cilium.io/cilium-configmap-checksum: "caccaf8c06dd75bc0ab4870a7215ab6134d69eb1e1ce93108c10de4e95afbbcc"
       labels:
         io.cilium/app: operator
         name: cilium-operator
