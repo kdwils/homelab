@@ -1,0 +1,72 @@
+# Used for BOTH the one-time manual bootstrap and the GitOps (render-homelab) render.
+# Keep them identical so the Argo CD handoff is a zero diff.
+# See docs/plans/flannel-to-cilium-migration.md
+cilium:
+  cluster:
+    name: homelab
+    id: 0
+
+  # Phase 1: CNI only. kube-proxy (k3s built-in), MetalLB and kube-vip are unchanged.
+  kubeProxyReplacement: false
+
+  # Keep the pod CIDR k3s already allocated to each node (10.42.<n>.0/24),
+  # so there is no re-IPing and flannel can be restored without changing subnets.
+  ipam:
+    mode: kubernetes
+  k8s:
+    requireIPv4PodCIDR: true
+  ipv4:
+    enabled: true
+  ipv6:
+    enabled: false
+
+  routingMode: tunnel
+  tunnelProtocol: vxlan
+  tunnelPort: 8472
+
+  # Never attach to tailscale0. eth0 = Pis, enp* = amd64 workers (verify w2).
+  devices: "eth0 enp+"
+
+  # Reach the API server through the kube-vip VIP, not the Tailscale IP or the ClusterIP.
+  k8sServiceHost: 192.168.0.20
+  k8sServicePort: 6443
+
+  # k3s does not use the upstream CNI paths.
+  cni:
+    confPath: /var/lib/rancher/k3s/agent/etc/cni/net.d
+    binPath: /var/lib/rancher/k3s/data/cni
+    exclusive: true
+
+  policyEnforcementMode: default
+
+  # MetalLB owns LoadBalancer IPs in phase 1. Keep Cilium's LB-IPAM from claiming Services.
+  enableLBIPAM: false
+  defaultLBServiceIPAM: none
+
+  # Restart agent/operator when the ConfigMap changes (GitOps-driven config changes).
+  rollOutCiliumPods: true
+
+  operator:
+    replicas: 2
+    rollOutPods: true
+    prometheus:
+      enabled: false
+
+  prometheus:
+    enabled: false
+
+  # Enabled in a follow-up (needs cert-manager issuer and ServiceMonitor CRDs).
+  hubble:
+    enabled: false
+    relay:
+      enabled: false
+    ui:
+      enabled: false
+
+  envoy:
+    enabled: false
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi

@@ -27,6 +27,7 @@ resources:
   - longhorn.yaml
   - mealie.yaml
   - metallb.yaml
+  - cilium.yaml
   - mediaz.yaml
   - nats.yaml
   - overseerr.yaml
