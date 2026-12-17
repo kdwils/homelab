@@ -2,5 +2,8 @@ dependencies:
 - name: cilium
   repository: https://helm.cilium.io
   version: 1.20.6
-digest: sha256:6b630c018ea0d010df2d13a2061fe71882a5c0302486b1b07f8d132b78acb94c
-generated: "2026-12-17T10:34:51.552903-05:00"
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.2
+digest: sha256:2d2c0dd7586d9b3a2874bae5cfaedac1a487f9f83a771418413d75885bc542b6
+generated: "2026-12-17T14:54:19.746957-05:00"
