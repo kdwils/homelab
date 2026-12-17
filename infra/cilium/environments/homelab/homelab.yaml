@@ -27,9 +27,13 @@ cilium:
   # Never attach to tailscale0. eth0 = Pis, enp* = amd64 workers (verify w2).
   devices: "eth0 enp+"
 
-  # Reach the API server through the kube-vip VIP, not the Tailscale IP or the ClusterIP.
-  k8sServiceHost: 192.168.0.20
-  k8sServicePort: 6443
+  # Reach the API server through the k3s local supervisor load balancer (127.0.0.1:6444,
+  # present on every node, balances across healthy servers). Do NOT use the kube-vip VIP:
+  # after a reboot the VIP can hold the address while 6443 does not forward (IPVS race), which
+  # leaves the agents stuck at "Establishing connection to apiserver" and the CNI down.
+  # Cilium agents and the operator run hostNetwork, so the loopback address is reachable.
+  k8sServiceHost: 127.0.0.1
+  k8sServicePort: 6444
 
   # With flannel-backend: none, k3s writes no cni section into the containerd config,
   # so containerd uses its defaults (/etc/cni/net.d and /opt/cni/bin), not the k3s dirs.
