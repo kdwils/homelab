@@ -39,7 +39,7 @@ Supersedes the earlier draft `docs/plans/flannel-to-cilium-migration.md` where t
 | m1 `/etc/rancher/k3s/config.yaml` | `cluster-init: true`, `node-ip`, `tls-san` (incl. 192.168.0.20, k8s.int.kyledev.co, Tailscale name/IP), `disable: [traefik, servicelb, gateway-api-crd]`, OIDC + audit `kube-apiserver-arg`. **No** flannel settings |
 | m1 service | `ExecStart=/usr/local/bin/k3s server --cluster-init` |
 | Worker join | w1's agent: `--server https://100.123.171.8:6443` (a **Tailscale** IP). w2 not yet inspected |
-| k3s CNI paths (**not** the upstream defaults) | conf dir `/var/lib/rancher/k3s/agent/etc/cni/net.d` (contains `10-flannel.conflist`), bin dir `/var/lib/rancher/k3s/data/cni` (dir of symlinks to `.../data/<hash>/bin/cni`). `/etc/cni/net.d` is empty; `/opt/cni/bin` does not exist |
+| k3s CNI paths | **While flannel runs** k3s uses conf dir `/var/lib/rancher/k3s/agent/etc/cni/net.d` (contains `10-flannel.conflist`) and bin dir `/var/lib/rancher/k3s/data/cni`. **With `flannel-backend: none` k3s writes no `cni` section into the containerd config, so containerd falls back to its defaults: conf `/etc/cni/net.d`, bin `/opt/cni/bin`.** Cilium must use the defaults (verified in the 2026-12-17 run; the k3s dirs left nodes `NetworkReady=false`) |
 | Kubeconfig auth | The user's normal kubeconfig likely uses **OIDC via PocketID**, which runs inside the cluster. It will stop working during the outage. See 4.1 |
 | Stateful / sensitive | Longhorn (replicas only on w1/w2), CNPG, NATS (3 pods on w1/w2), Tailscale operator + `ts-*` proxies (Plex path via `ts-homelab-gateway`), CrowdSec agent DaemonSet, Blocky (LAN DNS), sealed-secrets |
 | GitOps | Argo CD (`infra` project allows everything). Kargo renders Helm into the `homelab` branch (`render-homelab` ClusterPromotionTask); app `targetRevision: homelab`. A source-hydrator migration is in progress for some apps (`docs/plans/source-hydrator-migration.md`); infra apps still use the `homelab` branch flow |
@@ -72,7 +72,7 @@ Key values decisions (already encoded in the values file):
 - `kubeProxyReplacement: false` (phase 1). Keep k3s kube-proxy, MetalLB, kube-vip.
 - `devices: "eth0 enp+"` so Cilium never attaches to `tailscale0`. **Verify w2's NIC matches `enp+`.**
 - `k8sServiceHost: 192.168.0.20`, `k8sServicePort: 6443`.
-- `cni.confPath: /var/lib/rancher/k3s/agent/etc/cni/net.d`, `cni.binPath: /var/lib/rancher/k3s/data/cni`, `cni.exclusive: true`.
+- `cni.confPath: /etc/cni/net.d`, `cni.binPath: /opt/cni/bin`, `cni.exclusive: true` (containerd defaults once flannel is off; see §1).
 - `enableLBIPAM: false`, `defaultLBServiceIPAM: none` (MetalLB owns LB IPs).
 - Hubble, Envoy, Prometheus metrics: off. `operator.replicas: 2`. Agent request 100m/256Mi.
 - The chart renders **no Secrets** with these values and renders byte-identically twice, so there is no cert drift in phase 1.
@@ -297,7 +297,7 @@ cilium status --wait
 kubectl get nodes          # m1-m3 should become Ready as the conflist is written
 kubectl get ciliumnodes -o custom-columns=NAME:.metadata.name,CIDR:.spec.ipam.podCIDRs
 ```
-Expected: CIDRs equal each node's `10.42.x.0/24`; the agent writes `05-cilium.conflist` into `/var/lib/rancher/k3s/agent/etc/cni/net.d/` on each node (verify with `ssh N@N 'sudo ls /var/lib/rancher/k3s/agent/etc/cni/net.d'`) and `cilium-cni` into `/var/lib/rancher/k3s/data/cni/`.
+Expected: CIDRs equal each node's `10.42.x.0/24`; the agent writes `05-cilium.conflist` into `/etc/cni/net.d/` on each node (verify with `ssh N@N 'ls /etc/cni/net.d'`) and `cilium-cni` into `/opt/cni/bin/`. If nodes stay `NetworkReady=false` (`sudo k3s crictl info`), check which dirs containerd reads (`containerd.log`: "no network config found in ...").
 
 Also check `ssh N@N 'networkctl list | grep -E "cilium|lxc"'`: these must show `unmanaged`. If systemd-networkd/netplan has claimed them, stop and ask (do not improvise `.link`/`.network` files).
 
@@ -375,7 +375,7 @@ Because the pod CIDR and `node.spec.podCIDR` are unchanged, flannel comes back w
 # 1. remove Cilium (resources only; no Helm release)
 kubectl delete -f /tmp/cilium-manifest.yaml          # includes cluster roles, CRDs are operator-created: leave them
 # 2. on every node
-ssh N@N 'sudo rm -f /var/lib/rancher/k3s/agent/etc/cni/net.d/05-cilium.conflist /var/lib/rancher/k3s/agent/etc/cni/net.d/*.cilium_bak; sudo rm -f /var/lib/rancher/k3s/data/cni/cilium-cni'
+ssh N@N 'sudo rm -f /etc/cni/net.d/05-cilium.conflist /etc/cni/net.d/*.cilium_bak; sudo rm -f /opt/cni/bin/cilium-cni /opt/cni/bin/loopback'
 ssh N@N 'sudo ip link delete cilium_vxlan 2>/dev/null; sudo ip link delete cilium_host 2>/dev/null; sudo ip link delete cilium_net 2>/dev/null'
 # 3. on servers: restore the pre-change config (removes flannel-backend/disable-network-policy)
 ssh mX@mX 'sudo cp /etc/rancher/k3s/config.yaml.pre-cilium /etc/rancher/k3s/config.yaml'
@@ -424,3 +424,22 @@ Worst case (etcd damaged): restore from `/var/lib/rancher/k3s/server/db/snapshot
 - PRs: #2218 (chart, safe), #2219 (enable app, after bootstrap).
 - Cilium version: 1.20.6. k3s: v1.37.3+k3s1.
 - Human gates: 0 (report), 1 (start window), 2 (declare window closed), plus approval to merge PRs and the homelab render PR.
+
+## 12. Execution notes and corrections (2026-12-17 run; follow these over the text above)
+
+Timeline: outage T0 13:47:43 EST; control planes Ready on Cilium ~T+20; all services back ~T+28; the T+45 checkpoint was met. Total planned work ~30 minutes.
+
+1. **Full-downtime approach instead of rolling control-plane restarts (5.5/5.6).** Because homelab downtime was acceptable, all three control planes were stopped together, given identical `config.yaml`, and rebooted together. Rationale: k3s compares "critical" server args (`flannel-backend`, `disable-network-policy`) against the server it joins, so a rolling restart with new config next to old-config servers might fail with a critical-config mismatch. This was reasoned, not tested; the all-at-once path worked (etcd 3/3, no mismatch). Order: stop workers, stop CPs, remove flannel files, reboot CPs, etcd gate, then continue.
+2. **Worker `--server` during the window**: pointed at a control-plane IP (`https://192.168.0.90:6443`), not the VIP (kube-vip is a DaemonSet and only starts after the API is up). Original URLs restored after the window. Use a kubeconfig that targets a node IP too.
+3. **Worker reboot (5.7) skipped**: agents were stopped and `k3s-killall.sh` removed flannel links/chains; the workers needed a manual shutdown anyway. Reboot them during soak.
+4. **CNI paths**: see §1 (containerd defaults with flannel off). This was the only real blocker.
+5. **kube-vip IPVS race after reboot**: the VIP was held but 6443 on it did not forward (IPVS only had one backend). Cilium's init container uses `k8sServiceHost: 192.168.0.20` and hung on "Establishing connection to apiserver" until the kube-vip pods were restarted one at a time. Before Phase 3 run `curl -sk https://192.168.0.20:6443/readyz` (expect 401/ok); if it fails, restart kube-vip pods. Consider `k8sServiceHost` = a node IP or fixing kube-vip startup as a follow-up.
+6. **Operator Pending on cordoned nodes**: uncordon the control planes right after applying Cilium (the operator must schedule to create the CRDs the agents wait for).
+7. **DaemonSet rolling update stalls with dead nodes**: pods stuck `Terminating`/`Pending` on stopped worker nodes use up `maxUnavailable: 2`; force-delete them and delete the CP agent pods to pick up a changed template.
+8. **Stale pod objects after the outage**: delete `Unknown` and `Failed` pods (crowdsec, longhorn CSI) so controllers recreate them.
+9. **Pod MTU**: Cilium keeps interface MTU 1500 and sets `mtu 1450` on routes to remote pod CIDRs. The §6.5 "pod MTU = 1450" check should read the routes (`ip route` in a pod).
+10. **Envoy source IP for LAN clients**: `10.42.<node>.x` of the node's `cilium_host` (baseline was m3's `flannel.1` 10.42.2.0; now 10.42.2.15). Pass criterion: inside 10.42.0.0/16.
+11. **`cilium connectivity test`** takes >25 min when L7 tests time out; consider `--test '!/l7/'` plus a separate L7 investigation. Result on 2026-12-17: all L3/L4 tests passed; `echo-ingress-l7`, `echo-ingress-l7-named-port`, `client-egress-l7`, `client-egress-l7-method`, `client-egress-l7-method-port-range` failed (timeouts/HTTP errors via the embedded Envoy). No policies exist yet, so nothing is affected; investigate before Phase 5 network policies.
+12. **Argo CD `resource.exclusions`**: setting it in values REPLACES the chart default list (Endpoints/EndpointSlice, Lease, Authz/Authn reviews, CSR/CertificateRequest, Kyverno reports). Repeat the defaults when overriding, or do not override. Fixed in #2228 (defaults + `CiliumNode`); the override was then replaced by `configs.cm.resourceExclusionsAdditional` (appended to the chart defaults).
+13. **Node DNS**: nodes list Blocky (192.168.0.21) first and 192.168.0.19 second; left unchanged. During the outage lookups fell back to .19 without problems.
+14. **Phase 4 zero-diff**: after #2226/#2228 and the Kargo render (#2229), `kubectl diff --server-side` of the `homelab`-branch Cilium manifest against the live cluster was empty.

@@ -1,6 +1,6 @@
 # Used for BOTH the one-time manual bootstrap and the GitOps (render-homelab) render.
 # Keep them identical so the Argo CD handoff is a zero diff.
-# See docs/plans/flannel-to-cilium-migration.md
+# See docs/plans/flannel-to-cilium-agent-runbook.md
 cilium:
   cluster:
     name: homelab
