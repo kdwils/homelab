@@ -51,20 +51,45 @@ cilium:
     replicas: 2
     rollOutPods: true
     prometheus:
-      enabled: false
+      enabled: true
+      serviceMonitor:
+        enabled: true
+        trustCRDsExist: true
+    dashboards:
+      enabled: true
 
   prometheus:
-    enabled: false
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      trustCRDsExist: true
+
+  # Official upstream dashboards, shipped as ConfigMaps (label grafana_dashboard) for the Grafana sidecar.
+  dashboards:
+    enabled: true
 
   # Hubble: flow visibility. Relay + UI, exposed via the homelab Envoy Gateway (see `homelab:` below).
   # TLS certs are generated in-cluster by a CronJob (not at render time), so the render stays
-  # deterministic and there is no Argo drift. No metrics/ServiceMonitor yet.
+  # deterministic and there is no Argo drift.
   hubble:
     enabled: true
     tls:
       auto:
         enabled: true
         method: cronJob
+    metrics:
+      enabled:
+        - dns:query;ignoreAAAA
+        - drop
+        - tcp
+        - flow
+        - port-distribution
+        - icmp
+      serviceMonitor:
+        enabled: true
+        trustCRDsExist: true
+      dashboards:
+        enabled: true
     relay:
       enabled: true
     ui:
