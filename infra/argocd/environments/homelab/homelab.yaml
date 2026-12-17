@@ -23,6 +23,18 @@ argocd:
         requestedIDTokenClaims:
           groups:
             essential: true
+      # Cilium runtime objects are created by the agent/operator, not by the chart.
+      # Excluding them keeps Argo CD fast and avoids false OutOfSync/prune attempts.
+      resource.exclusions: |
+        - apiGroups:
+            - cilium.io
+          kinds:
+            - CiliumIdentity
+            - CiliumEndpoint
+            - CiliumEndpointSlice
+            - CiliumNode
+          clusters:
+            - "*"
       resource.customizations: |
         apiextensions.k8s.io/CustomResourceDefinition:
           ignoreDifferences: |

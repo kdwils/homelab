@@ -9,6 +9,7 @@ resources:
   - envoy-gateway.yaml
   - kube-vip.yaml
   - metallb.yaml
+  - cilium.yaml
   - longhorn.yaml
   - cert-manager.yaml
   - cnpg.yaml
