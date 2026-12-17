@@ -438,60 +438,15 @@ data:
       - /endpoints
       - /ports
   resource.exclusions: |
-    ### Network resources created by the Kubernetes control plane and excluded to reduce the number of watched events and UI clutter
     - apiGroups:
-      - ''
-      - discovery.k8s.io
+        - cilium.io
       kinds:
-      - Endpoints
-      - EndpointSlice
-    ### Internal Kubernetes resources excluded reduce the number of watched events
-    - apiGroups:
-      - coordination.k8s.io
-      kinds:
-      - Lease
-    ### Internal Kubernetes Authz/Authn resources excluded reduce the number of watched events
-    - apiGroups:
-      - authentication.k8s.io
-      - authorization.k8s.io
-      kinds:
-      - SelfSubjectReview
-      - TokenReview
-      - LocalSubjectAccessReview
-      - SelfSubjectAccessReview
-      - SelfSubjectRulesReview
-      - SubjectAccessReview
-    ### Intermediate Certificate Request excluded reduce the number of watched events
-    - apiGroups:
-      - certificates.k8s.io
-      kinds:
-      - CertificateSigningRequest
-    - apiGroups:
-      - cert-manager.io
-      kinds:
-      - CertificateRequest
-    ### Cilium internal resources excluded reduce the number of watched events and UI Clutter
-    - apiGroups:
-      - cilium.io
-      kinds:
-      - CiliumIdentity
-      - CiliumEndpoint
-      - CiliumEndpointSlice
-    ### Kyverno intermediate and reporting resources excluded reduce the number of watched events and improve performance
-    - apiGroups:
-      - kyverno.io
-      - reports.kyverno.io
-      - wgpolicyk8s.io
-      kinds:
-      - PolicyReport
-      - ClusterPolicyReport
-      - EphemeralReport
-      - ClusterEphemeralReport
-      - AdmissionReport
-      - ClusterAdmissionReport
-      - BackgroundScanReport
-      - ClusterBackgroundScanReport
-      - UpdateRequest
+        - CiliumIdentity
+        - CiliumEndpoint
+        - CiliumEndpointSlice
+        - CiliumNode
+      clusters:
+        - "*"
   statusbadge.enabled: "true"
   statusbadge.url: https://argocd.kyledev.co/
   timeout.hard.reconciliation: 0s
@@ -35965,7 +35920,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
+        checksum/cm: 4c260e8267e1d3ca1b973417785ff101ee9e6a52c849a01952b46ea463931292
       labels:
         app.kubernetes.io/component: repo-server
         app.kubernetes.io/instance: argocd
@@ -36431,7 +36386,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
+        checksum/cm: 4c260e8267e1d3ca1b973417785ff101ee9e6a52c849a01952b46ea463931292
       labels:
         app.kubernetes.io/component: server
         app.kubernetes.io/instance: argocd
@@ -37027,7 +36982,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
+        checksum/cm: 4c260e8267e1d3ca1b973417785ff101ee9e6a52c849a01952b46ea463931292
       labels:
         app.kubernetes.io/component: application-controller
         app.kubernetes.io/instance: argocd
