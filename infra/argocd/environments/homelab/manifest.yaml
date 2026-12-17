@@ -477,6 +477,7 @@ data:
       - CiliumIdentity
       - CiliumEndpoint
       - CiliumEndpointSlice
+      - CiliumNode
     ### Kyverno intermediate and reporting resources excluded reduce the number of watched events and improve performance
     - apiGroups:
       - kyverno.io
@@ -35965,7 +35966,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
+        checksum/cm: d0789364361f7517474614c9d44885fae3c0f5d119d04ac8f0d51658fef49d35
       labels:
         app.kubernetes.io/component: repo-server
         app.kubernetes.io/instance: argocd
@@ -36431,7 +36432,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
+        checksum/cm: d0789364361f7517474614c9d44885fae3c0f5d119d04ac8f0d51658fef49d35
       labels:
         app.kubernetes.io/component: server
         app.kubernetes.io/instance: argocd
@@ -37027,7 +37028,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: 9d773577a44e161411c30a70c1047040c8e73fd10e430d3f99a60df346da9b14
+        checksum/cm: d0789364361f7517474614c9d44885fae3c0f5d119d04ac8f0d51658fef49d35
       labels:
         app.kubernetes.io/component: application-controller
         app.kubernetes.io/instance: argocd
