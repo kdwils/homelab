@@ -56,13 +56,19 @@ cilium:
   prometheus:
     enabled: false
 
-  # Enabled in a follow-up (needs cert-manager issuer and ServiceMonitor CRDs).
+  # Hubble: flow visibility. Relay + UI, exposed via the homelab Envoy Gateway (see `homelab:` below).
+  # TLS certs are generated in-cluster by a CronJob (not at render time), so the render stays
+  # deterministic and there is no Argo drift. No metrics/ServiceMonitor yet.
   hubble:
-    enabled: false
+    enabled: true
+    tls:
+      auto:
+        enabled: true
+        method: cronJob
     relay:
-      enabled: false
+      enabled: true
     ui:
-      enabled: false
+      enabled: true
 
   envoy:
     enabled: false
@@ -71,3 +77,16 @@ cilium:
     requests:
       cpu: 100m
       memory: 256Mi
+
+homelab:
+  httproute:
+    create: true
+    hostnames:
+      - hubble.int.kyledev.co
+    parentRefs:
+      - name: homelab
+        namespace: envoy-gateway-system
+    rules:
+      - backendRefs:
+          - name: hubble-ui
+            port: 80
