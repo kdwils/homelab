@@ -6,8 +6,12 @@ cilium:
     name: homelab
     id: 0
 
-  # Phase 1: CNI only. kube-proxy (k3s built-in), MetalLB and kube-vip are unchanged.
-  kubeProxyReplacement: false
+  # kube-proxy replacement (docs/plans/cilium-features-plan.md Phase 2). Cilium takes over Service
+  # load balancing. k3s kube-proxy keeps running until it is disabled per node (disable-kube-proxy),
+  # MetalLB and kube-vip are unchanged. Masquerading stays on iptables until native routing (Phase 4).
+  kubeProxyReplacement: true
+  bpf:
+    masquerade: false
 
   # Keep the pod CIDR k3s already allocated to each node (10.42.<n>.0/24),
   # so there is no re-IPing and flannel can be restored without changing subnets.
