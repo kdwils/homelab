@@ -1,0 +1,19 @@
+{{- /*
+Renders the top-level `ciliumNetworkPolicies:` list from any app's values file as CiliumNetworkPolicy
+objects in the release namespace. The shared homelab-chart does not support them.
+
+  ciliumNetworkPolicies:
+    - name: <app>-baseline
+      spec:            # passed through verbatim (endpointSelector, ingress, egress, ...)
+        endpointSelector: {}
+*/ -}}
+{{- range .Values.ciliumNetworkPolicies }}
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ required "ciliumNetworkPolicies[].name is required" .name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  {{- required "ciliumNetworkPolicies[].spec is required" .spec | toYaml | nindent 2 }}
+{{- end }}
