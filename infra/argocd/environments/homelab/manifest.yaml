@@ -437,7 +437,7 @@ data:
       - /metadata
       - /endpoints
       - /ports
-  resource.exclusions: |
+  resource.exclusions: |-
     ### Network resources created by the Kubernetes control plane and excluded to reduce the number of watched events and UI clutter
     - apiGroups:
       - ''
@@ -477,7 +477,6 @@ data:
       - CiliumIdentity
       - CiliumEndpoint
       - CiliumEndpointSlice
-      - CiliumNode
     ### Kyverno intermediate and reporting resources excluded reduce the number of watched events and improve performance
     - apiGroups:
       - kyverno.io
@@ -493,6 +492,10 @@ data:
       - BackgroundScanReport
       - ClusterBackgroundScanReport
       - UpdateRequest
+    - apiGroups:
+      - cilium.io
+      kinds:
+      - CiliumNode
   statusbadge.enabled: "true"
   statusbadge.url: https://argocd.kyledev.co/
   timeout.hard.reconciliation: 0s
@@ -35966,7 +35969,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: d0789364361f7517474614c9d44885fae3c0f5d119d04ac8f0d51658fef49d35
+        checksum/cm: 4c20bbb1d2aefd34872e15021dc6759b1f740cab0afd9cf6948f7373072cdacd
       labels:
         app.kubernetes.io/component: repo-server
         app.kubernetes.io/instance: argocd
@@ -36432,7 +36435,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: d0789364361f7517474614c9d44885fae3c0f5d119d04ac8f0d51658fef49d35
+        checksum/cm: 4c20bbb1d2aefd34872e15021dc6759b1f740cab0afd9cf6948f7373072cdacd
       labels:
         app.kubernetes.io/component: server
         app.kubernetes.io/instance: argocd
@@ -37028,7 +37031,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: e68b4f6ae0be1d0cd57316c06ec71ec9b4c19adce74812e1ac691eeadd6cf82e
-        checksum/cm: d0789364361f7517474614c9d44885fae3c0f5d119d04ac8f0d51658fef49d35
+        checksum/cm: 4c20bbb1d2aefd34872e15021dc6759b1f740cab0afd9cf6948f7373072cdacd
       labels:
         app.kubernetes.io/component: application-controller
         app.kubernetes.io/instance: argocd
