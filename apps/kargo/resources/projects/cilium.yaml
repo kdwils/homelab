@@ -27,7 +27,7 @@ spec:
     - chart:
         repoURL: https://helm.cilium.io
         name: cilium
-        semverConstraint: ">=0.0.0"
+        semverConstraint: "~1.20.0"
     - git:
         repoURL: https://github.com/kdwils/homelab.git
         branch: main
