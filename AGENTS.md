@@ -142,6 +142,14 @@ Direct Kubernetes manifests with a `kustomization.yaml`. ArgoCD points to the di
 
 Examples: `apps/excalidraw/`, `apps/hoarder/`.
 
+### Cluster Networking (CNI)
+
+The CNI is **Cilium** (tunnel vxlan, `kubeProxyReplacement: false`), migrated from k3s's embedded flannel. kube-proxy, MetalLB and kube-vip are unchanged. Values live in `infra/cilium/environments/homelab/homelab.yaml` (rendered by `render-homelab`).
+
+- k3s servers run with `flannel-backend: none` and `disable-network-policy: true` in `/etc/rancher/k3s/config.yaml`. Do not remove these.
+- With flannel off, containerd uses its default CNI dirs: conf `/etc/cni/net.d`, bin `/opt/cni/bin` (not the `/var/lib/rancher/k3s/...` dirs).
+- Cilium needs the API server at `k8sServiceHost` (the kube-vip VIP). Rollback and execution notes: `docs/plans/flannel-to-cilium-agent-runbook.md`.
+
 ### Infrastructure Components (Critical Deployment Order)
 
 1. **SealedSecrets** - Encrypts secrets in git, decrypts in cluster
