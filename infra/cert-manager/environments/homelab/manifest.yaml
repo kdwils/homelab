@@ -10,9 +10,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   selector:
     matchLabels:
@@ -33,9 +33,9 @@ metadata:
     app.kubernetes.io/name: cainjector
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 ---
 # Source: cert-manager/charts/cert-manager/templates/serviceaccount.yaml
 apiVersion: v1
@@ -49,9 +49,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 ---
 # Source: cert-manager/charts/cert-manager/templates/webhook-serviceaccount.yaml
 apiVersion: v1
@@ -65,9 +65,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 ---
 # Source: cert-manager/charts/cert-manager/templates/controller-config.yaml
 apiVersion: v1
@@ -80,9 +80,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 data:
   config.yaml: |
     apiVersion: controller.config.cert-manager.io/v1alpha1
@@ -101,9 +101,9 @@ metadata:
     app.kubernetes.io/name: "cert-manager"
     app.kubernetes.io/instance: "cert-manager"
     app.kubernetes.io/component: "crds"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   group: acme.cert-manager.io
   names:
@@ -3434,9 +3434,9 @@ metadata:
     app.kubernetes.io/name: "cert-manager"
     app.kubernetes.io/instance: "cert-manager"
     app.kubernetes.io/component: "crds"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   group: acme.cert-manager.io
   names:
@@ -3725,9 +3725,9 @@ metadata:
     app.kubernetes.io/name: "cert-manager"
     app.kubernetes.io/instance: "cert-manager"
     app.kubernetes.io/component: "crds"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   group: cert-manager.io
   names:
@@ -4052,9 +4052,9 @@ metadata:
     app.kubernetes.io/name: "cert-manager"
     app.kubernetes.io/instance: "cert-manager"
     app.kubernetes.io/component: "crds"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   group: cert-manager.io
   names:
@@ -4511,7 +4511,8 @@ spec:
                       description: |-
                         Size is the key bit size of the corresponding private key for this certificate.
 
-                        If `algorithm` is set to `RSA`, valid values are `2048`, `4096` or `8192`,
+                        If `algorithm` is set to `RSA`, valid values are between `2048` and `8192`,
+                        for example `2048`, `3072` or `4096`,
                         and will default to `2048` if not specified.
                         If `algorithm` is set to `ECDSA`, valid values are `256`, `384` or `521`,
                         and will default to `256` if not specified.
@@ -4973,9 +4974,9 @@ metadata:
     app.kubernetes.io/name: "cert-manager"
     app.kubernetes.io/instance: "cert-manager"
     app.kubernetes.io/component: "crds"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   group: cert-manager.io
   names:
@@ -8927,9 +8928,9 @@ metadata:
     app.kubernetes.io/name: "cert-manager"
     app.kubernetes.io/instance: "cert-manager"
     app.kubernetes.io/component: "crds"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   group: cert-manager.io
   names:
@@ -12878,9 +12879,9 @@ metadata:
     app.kubernetes.io/name: cainjector
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["cert-manager.io"]
     resources: ["certificates"]
@@ -12912,9 +12913,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["cert-manager.io"]
     resources: ["issuers", "issuers/status"]
@@ -12940,9 +12941,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["cert-manager.io"]
     resources: ["clusterissuers", "clusterissuers/status"]
@@ -12968,9 +12969,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["cert-manager.io"]
     resources: ["certificates", "certificates/status", "certificaterequests", "certificaterequests/status"]
@@ -13005,9 +13006,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["acme.cert-manager.io"]
     resources: ["orders", "orders/status"]
@@ -13048,9 +13049,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   # Use to update challenge resource status
   - apiGroups: ["acme.cert-manager.io"]
@@ -13110,9 +13111,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["cert-manager.io"]
     resources: ["certificates", "certificaterequests"]
@@ -13149,9 +13150,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
     rbac.authorization.k8s.io/aggregate-to-cluster-reader: "true"
 rules:
   - apiGroups: ["cert-manager.io"]
@@ -13168,9 +13169,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
     rbac.authorization.k8s.io/aggregate-to-view: "true"
     rbac.authorization.k8s.io/aggregate-to-edit: "true"
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
@@ -13193,9 +13194,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
     rbac.authorization.k8s.io/aggregate-to-edit: "true"
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
 rules:
@@ -13223,9 +13224,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cert-manager"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["cert-manager.io"]
     resources: ["signers"]
@@ -13247,9 +13248,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cert-manager"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["certificates.k8s.io"]
     resources: ["certificatesigningrequests"]
@@ -13275,9 +13276,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
 - apiGroups: ["authorization.k8s.io"]
   resources: ["subjectaccessreviews"]
@@ -13293,9 +13294,9 @@ metadata:
     app.kubernetes.io/name: cainjector
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13315,9 +13316,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13337,9 +13338,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13359,9 +13360,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13381,9 +13382,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13403,9 +13404,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13425,9 +13426,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13447,9 +13448,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cert-manager"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13469,9 +13470,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cert-manager"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13491,9 +13492,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -13515,9 +13516,9 @@ metadata:
     app.kubernetes.io/name: cainjector
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   # Used for leader election by the controller
   # cert-manager-cainjector-leader-election is used by the CertificateBased injector controller
@@ -13543,9 +13544,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
   - apiGroups: ["coordination.k8s.io"]
     resources: ["leases"]
@@ -13566,9 +13567,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 rules:
 - apiGroups: [""]
   resources: ["secrets"]
@@ -13593,9 +13594,9 @@ metadata:
     app.kubernetes.io/name: cainjector
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -13618,9 +13619,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -13641,9 +13642,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -13664,9 +13665,9 @@ metadata:
     app.kubernetes.io/name: cainjector
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   type: ClusterIP
   ports:
@@ -13689,9 +13690,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   type: ClusterIP
   ports:
@@ -13714,9 +13715,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   type: ClusterIP
   ports:
@@ -13744,9 +13745,9 @@ metadata:
     app.kubernetes.io/name: cainjector
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cainjector"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   replicas: 1
   selector:
@@ -13761,9 +13762,9 @@ spec:
         app.kubernetes.io/name: cainjector
         app.kubernetes.io/instance: cert-manager
         app.kubernetes.io/component: "cainjector"
-        app.kubernetes.io/version: "v1.21.3"
+        app.kubernetes.io/version: "v1.21.4"
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: cert-manager-v1.21.3
+        helm.sh/chart: cert-manager-v1.21.4
       annotations:
         prometheus.io/path: "/metrics"
         prometheus.io/scrape: 'true'
@@ -13777,7 +13778,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: cert-manager-cainjector
-          image: "quay.io/jetstack/cert-manager-cainjector:v1.21.3"
+          image: "quay.io/jetstack/cert-manager-cainjector:v1.21.4"
           imagePullPolicy: IfNotPresent
           args:
           - --v=2
@@ -13811,9 +13812,9 @@ metadata:
     app.kubernetes.io/name: cert-manager
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   replicas: 1
   selector:
@@ -13828,9 +13829,9 @@ spec:
         app.kubernetes.io/name: cert-manager
         app.kubernetes.io/instance: cert-manager
         app.kubernetes.io/component: "controller"
-        app.kubernetes.io/version: "v1.21.3"
+        app.kubernetes.io/version: "v1.21.4"
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: cert-manager-v1.21.3
+        helm.sh/chart: cert-manager-v1.21.4
       annotations:
         prometheus.io/path: "/metrics"
         prometheus.io/scrape: 'true'
@@ -13849,14 +13850,14 @@ spec:
         
       containers:
         - name: cert-manager-controller
-          image: "quay.io/jetstack/cert-manager-controller:v1.21.3"
+          image: "quay.io/jetstack/cert-manager-controller:v1.21.4"
           imagePullPolicy: IfNotPresent
           args:
           - --v=2
           - --config=/var/cert-manager/config/config.yaml
           - --cluster-resource-namespace=$(POD_NAMESPACE)
           - --leader-election-namespace=kube-system
-          - --acme-http01-solver-image=quay.io/jetstack/cert-manager-acmesolver:v1.21.3
+          - --acme-http01-solver-image=quay.io/jetstack/cert-manager-acmesolver:v1.21.4
           - --max-concurrent-challenges=60
           ports:
           - containerPort: 9402
@@ -13906,9 +13907,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
 spec:
   replicas: 2
   selector:
@@ -13923,9 +13924,9 @@ spec:
         app.kubernetes.io/name: webhook
         app.kubernetes.io/instance: cert-manager
         app.kubernetes.io/component: "webhook"
-        app.kubernetes.io/version: "v1.21.3"
+        app.kubernetes.io/version: "v1.21.4"
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: cert-manager-v1.21.3
+        helm.sh/chart: cert-manager-v1.21.4
       annotations:
         prometheus.io/path: "/metrics"
         prometheus.io/scrape: 'true'
@@ -13939,7 +13940,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: cert-manager-webhook
-          image: "quay.io/jetstack/cert-manager-webhook:v1.21.3"
+          image: "quay.io/jetstack/cert-manager-webhook:v1.21.4"
           imagePullPolicy: IfNotPresent
           args:
           - --v=2
@@ -14026,9 +14027,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
   annotations:
     cert-manager.io/inject-ca-from-secret: "cert-manager/cert-manager-webhook-ca"
 webhooks:
@@ -14082,9 +14083,9 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
-    app.kubernetes.io/version: "v1.21.3"
+    app.kubernetes.io/version: "v1.21.4"
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: cert-manager-v1.21.3
+    helm.sh/chart: cert-manager-v1.21.4
   annotations:
     cert-manager.io/inject-ca-from-secret: "cert-manager/cert-manager-webhook-ca"
 webhooks:
