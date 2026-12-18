@@ -94,8 +94,6 @@ promotion:
       autoMerge: false
     - name: nats
       autoMerge: false
-    - name: coder
-      autoMerge: false
     - name: kyverno-policies
       autoMerge: false
     - name: vpa
@@ -113,8 +111,6 @@ promotion:
     - name: alloy
       autoMerge: false
     - name: loki
-      autoMerge: false
-    - name: tempo
       autoMerge: false
     - name: kube-prometheus-stack
       autoMerge: false
