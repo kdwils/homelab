@@ -1,0 +1,9 @@
+dependencies:
+- name: renovate
+  repository: https://docs.renovatebot.com/helm-charts
+  version: 47.38.0
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.2
+digest: sha256:e1cc768b16957ca60f05cc23087da7a284b8c6104969a197e7fa717a9a906136
+generated: "2026-12-18T11:58:00.793124-05:00"

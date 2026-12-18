@@ -22,3 +22,4 @@ resources:
   - nfs-provisioner.yaml
   - system-upgrade.yaml
   - gitops-promoter.yaml
+  - renovate.yaml
