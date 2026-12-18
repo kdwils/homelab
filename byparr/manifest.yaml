@@ -1,0 +1,162 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/instance: byparr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: byparr
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: byparr-0.3.2
+  name: byparr
+spec:
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: envoy-gateway-system
+        - podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: byparr
+      app.kubernetes.io/name: byparr
+  policyTypes:
+    - Ingress
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: byparr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: byparr
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: byparr-0.3.2
+  name: byparr
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: byparr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: byparr
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: byparr-0.3.2
+  name: byparr
+spec:
+  ports:
+    - name: http
+      port: 8191
+      protocol: TCP
+      targetPort: 8191
+  selector:
+    app.kubernetes.io/instance: byparr
+    app.kubernetes.io/name: byparr
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: byparr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: byparr
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: byparr-0.3.2
+  name: byparr
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: byparr
+      app.kubernetes.io/name: byparr
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: byparr
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: byparr
+        app.kubernetes.io/version: 1.16.0
+        helm.sh/chart: byparr-0.3.2
+    spec:
+      containers:
+        - env:
+            - name: PORT
+              value: "8191"
+          image: ghcr.io/thephaseless/byparr:3.1.1
+          imagePullPolicy: IfNotPresent
+          name: byparr
+          ports:
+            - containerPort: 8191
+              name: http
+              protocol: TCP
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+      securityContext: {}
+      serviceAccountName: byparr
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app.kubernetes.io/instance: byparr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: byparr
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: byparr-0.3.2
+  name: byparr
+spec:
+  hostnames:
+    - byparr.int.kyledev.co
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: homelab
+      namespace: envoy-gateway-system
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: byparr
+          port: 8191
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  labels:
+    app.kubernetes.io/instance: byparr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: byparr
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: byparr-0.3.2
+  name: byparr
+spec:
+  resourcePolicy:
+    containerPolicies:
+      - containerName: '*'
+        controlledResources:
+          - cpu
+          - memory
+        controlledValues: RequestsAndLimits
+        maxAllowed:
+          cpu: 500m
+          memory: 512Mi
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: byparr
+  updatePolicy:
+    updateMode: InPlace
