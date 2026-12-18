@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: coder
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: coder:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: coder
     server: "https://kubernetes.default.svc"
-  source:
-    path: apps/coder/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/coder
+      targetRevision: main
+      helm:
+        releaseName: coder
+        valueFiles:
+          - ../../apps/coder/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/coder
+      path: coder
+    hydrateTo:
+      targetBranch: environments/coder-next
   project: apps
   syncPolicy:
     automated:

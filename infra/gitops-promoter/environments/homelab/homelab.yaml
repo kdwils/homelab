@@ -90,3 +90,9 @@ promotion:
       autoMerge: false
     - name: pocketid
       autoMerge: false
+    - name: vaultwarden
+      autoMerge: false
+    - name: nats
+      autoMerge: false
+    - name: coder
+      autoMerge: false
