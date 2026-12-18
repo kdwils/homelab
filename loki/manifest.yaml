@@ -1,0 +1,621 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+  name: loki
+  namespace: monitoring
+---
+apiVersion: v1
+data:
+  config.yaml: |2
+
+    auth_enabled: false
+    bloom_build:
+      builder:
+        planner_address: ""
+      enabled: false
+    bloom_gateway:
+      client:
+        addresses: ""
+      enabled: false
+    common:
+      compactor_grpc_address: 'loki.monitoring.svc.cluster.local:9095'
+      path_prefix: /var/loki
+      replication_factor: 1
+      storage:
+        filesystem:
+          chunks_directory: /var/loki/chunks
+          rules_directory: /var/loki/rules
+    compactor:
+      delete_request_store: filesystem
+      retention_enabled: true
+    frontend:
+      scheduler_address: ""
+      tail_proxy_url: ""
+    frontend_worker:
+      scheduler_address: ""
+    index_gateway:
+      mode: simple
+    limits_config:
+      max_cache_freshness_per_query: 10m
+      query_timeout: 300s
+      reject_old_samples: true
+      reject_old_samples_max_age: 168h
+      retention_period: 168h
+      split_queries_by_interval: 15m
+      volume_enabled: true
+    memberlist:
+      join_members:
+      - loki-memberlist.monitoring.svc.cluster.local
+    pattern_ingester:
+      enabled: false
+    query_range:
+      align_queries_with_step: true
+    ruler:
+      enable_api: true
+      ring:
+        kvstore:
+          store: inmemory
+      rule_path: /var/loki/rules-tmp
+      storage:
+        local:
+          directory: /rules
+        type: local
+      wal:
+        dir: /var/loki/ruler-wal
+    runtime_config:
+      file: /etc/loki/runtime-config/runtime-config.yaml
+    schema_config:
+      configs:
+      - from: "2024-04-01"
+        index:
+          period: 24h
+          prefix: loki_index_
+        object_store: filesystem
+        schema: v13
+        store: tsdb
+    server:
+      grpc_listen_port: 9095
+      http_listen_port: 3100
+      http_server_read_timeout: 600s
+      http_server_write_timeout: 600s
+    storage_config:
+      bloom_shipper:
+        working_directory: /var/loki/data/bloomshipper
+      boltdb_shipper:
+        index_gateway_client:
+          server_address: ""
+      hedging:
+        at: 250ms
+        max_per_second: 20
+        up_to: 3
+      tsdb_shipper:
+        index_gateway_client:
+          server_address: ""
+      use_thanos_objstore: false
+    tracing:
+      enabled: false
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+  name: loki
+  namespace: monitoring
+---
+apiVersion: v1
+data:
+  runtime-config.yaml: |
+    {}
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+  name: loki-runtime
+  namespace: monitoring
+---
+apiVersion: v1
+data:
+  dns.yaml: |-
+    # Blocky DNS alerts. Labels: {app="blocky", action, client_ip, response_code}.
+    # NOTE: client_ip is mostly the SNATed node address (10.42.x.0), so "per client" here means
+    # per node/pod-network source until Blocky preserves real client IPs.
+    groups:
+      - name: dns-security
+        interval: 1m
+        rules:
+          # Blocked queries in 10m > 5x the average 10m rate over 24h, with an absolute floor of 50.
+          - alert: DNSBlockedSpike
+            expr: |
+              (
+                sum by (client_ip) (count_over_time({app="blocky", action="blocked"}[10m])) > 50
+              )
+              and
+              (
+                sum by (client_ip) (count_over_time({app="blocky", action="blocked"}[10m]))
+                > 5 * (sum by (client_ip) (count_over_time({app="blocky", action="blocked"}[24h])) / 144)
+              )
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Blocked DNS queries spiking from {{ $labels.client_ip }}"
+
+          # Observed peak is ~150 per 10m from the busiest node (search-domain NXDOMAINs).
+          - alert: DNSHighNXDOMAINRate
+            expr: |
+              sum by (client_ip) (count_over_time({app="blocky", response_code="NXDOMAIN"}[10m])) > 300
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High NXDOMAIN rate from {{ $labels.client_ip }} (DGA/malware pattern?)"
+
+          - alert: DNSNewClientHighVolume
+            expr: |
+              sum by (client_ip) (count_over_time({app="blocky", client_ip!=""}[1h])) > 200
+              unless
+              sum by (client_ip) (count_over_time({app="blocky", client_ip!=""}[7d] offset 1h))
+            labels:
+              severity: info
+            annotations:
+              summary: "DNS client {{ $labels.client_ip }} unseen in the retention window is sending high volume"
+
+          # First label >= 50 chars. Excludes known benign: *.invalid. probes and Microsoft Teams trouter.
+          - alert: DNSQueryToTunnelingDomain
+            expr: |
+              sum(count_over_time({app="blocky"} |~ "question_name=[a-z0-9-]{50,}\\." !~ "question_name=\\S+\\.(invalid|office\\.net)\\. " [10m])) > 0
+            labels:
+              severity: warning
+            annotations:
+              summary: "DNS query with very long label (possible tunneling)"
+kind: ConfigMap
+metadata:
+  labels:
+    loki_rule: "1"
+  name: loki-rules-dns
+  namespace: monitoring
+---
+apiVersion: v1
+data:
+  host.yaml: |-
+    # Host-level security alerts from journald (Alloy: {job="journal", unit, node}).
+    # Journal lines with no systemd unit (kernel messages) have no `unit` label, so match unit="".
+    groups:
+      - name: host-security
+        interval: 1m
+        rules:
+          - alert: SSHFailedLoginBurst
+            expr: |
+              sum by (node) (count_over_time({job="journal", unit="ssh.service"} |~ "Failed password|Invalid user" [5m])) > 10
+            labels:
+              severity: warning
+            annotations:
+              summary: "More than 10 failed SSH logins in 5m on {{ $labels.node }}"
+
+          # Accepted login from a source address not seen in the previous (up to 7d) retention window.
+          - alert: SSHLoginFromNewIP
+            expr: |
+              sum by (src) (count_over_time({job="journal", unit="ssh.service"} |= "Accepted" | regexp "from (?P<src>\\S+) port" [15m]))
+              unless
+              sum by (src) (count_over_time({job="journal", unit="ssh.service"} |= "Accepted" | regexp "from (?P<src>\\S+) port" [7d] offset 15m))
+            labels:
+              severity: warning
+            annotations:
+              summary: "SSH login accepted from previously unseen address {{ $labels.src }}"
+
+          # sudo does not log COMMAND= lines to the journal here, only PAM session open/close.
+          - alert: SudoSessionOpened
+            expr: |
+              sum by (node) (count_over_time({job="journal"} |= "pam_unix(sudo:session): session opened" [5m])) > 0
+            labels:
+              severity: info
+            annotations:
+              summary: "sudo session opened on {{ $labels.node }}"
+
+          - alert: KernelOOMOrSegfault
+            expr: |
+              sum by (node) (count_over_time({job="journal", unit=""} |~ "Out of memory|oom-kill|segfault" [5m])) > 0
+            labels:
+              severity: warning
+            annotations:
+              summary: "Kernel OOM kill or segfault on {{ $labels.node }}"
+kind: ConfigMap
+metadata:
+  labels:
+    loki_rule: "1"
+  name: loki-rules-host
+  namespace: monitoring
+---
+apiVersion: v1
+data:
+  k8s-audit.yaml: |-
+    # k3s API audit alerts. Source: {job="k3s-audit", node, verb, resource} (m1-m3 only).
+    # Allowlists were built from 24h-7d of real audit data; extend them deliberately.
+    groups:
+      - name: k8s-audit-security
+        interval: 1m
+        rules:
+          - alert: PodExecInto
+            expr: |
+              sum by (user, node) (
+                count_over_time(
+                  {job="k3s-audit", resource="pods"} |= "/exec"
+                  | json user="user.username", subresource="objectRef.subresource"
+                  | subresource="exec"
+                  | user!="system:admin"
+                  [5m]
+                )
+              ) > 0
+            labels:
+              severity: warning
+            annotations:
+              summary: "kubectl exec into a pod by {{ $labels.user }}"
+
+          # get/list of secrets by anything outside the known controllers.
+          - alert: SecretReadByUnexpectedSA
+            expr: |
+              sum by (user, node) (
+                count_over_time(
+                  {job="k3s-audit", resource="secrets", verb=~"get|list"}
+                  | json user="user.username"
+                  | user!~"system:admin|system:k3s-supervisor|system:kube-.*|system:serviceaccount:(argocd|cert-manager|cnpg|envoy-gateway-system|kargo|kube-system|longhorn-system|metallb-system|monitoring|tailscale|system-upgrade):.*"
+                  [5m]
+                )
+              ) > 0
+            labels:
+              severity: critical
+            annotations:
+              summary: "Secret read by unexpected identity {{ $labels.user }}"
+
+          # RBAC writes by anyone other than the GitOps/controller identities seen in real data.
+          - alert: RBACChange
+            expr: |
+              sum by (user, resource, verb) (
+                count_over_time(
+                  {job="k3s-audit", resource=~"clusterrolebindings|rolebindings|clusterroles|roles", verb=~"create|update|patch|delete"}
+                  | json user="user.username"
+                  | user!~"system:k3s-supervisor|system:serviceaccount:argocd:argocd-application-controller|system:serviceaccount:kube-system:generic-garbage-collector|system:serviceaccount:kargo:kargo-management-controller|system:serviceaccount:cnpg:cnpg-cloudnative-pg|system:serviceaccount:tailscale:operator"
+                  [5m]
+                )
+              ) > 0
+            labels:
+              severity: critical
+            annotations:
+              summary: "{{ $labels.verb }} on {{ $labels.resource }} by {{ $labels.user }}"
+
+          - alert: AnonymousAccess
+            expr: |
+              sum by (node) (
+                count_over_time(
+                  {job="k3s-audit"} |= "system:anonymous"
+                  | json user="user.username", code="responseStatus.code"
+                  | user="system:anonymous"
+                  | code<400
+                  [5m]
+                )
+              ) > 0
+            labels:
+              severity: critical
+            annotations:
+              summary: "Successful anonymous API request on {{ $labels.node }}"
+
+          - alert: RepeatedForbidden
+            expr: |
+              sum by (user) (
+                count_over_time(
+                  {job="k3s-audit"} |= "\"code\":403"
+                  | json user="user.username", code="responseStatus.code"
+                  | code="403"
+                  [5m]
+                )
+              ) > 20
+            labels:
+              severity: warning
+            annotations:
+              summary: "More than 20 forbidden API responses in 5m for {{ $labels.user }}"
+
+          # The audit policy/config is applied manually per node; this catches drift or a dead collector.
+          - alert: AuditLogGoneSilent
+            expr: |
+              absent_over_time({job="k3s-audit", node="m1"}[30m])
+              or absent_over_time({job="k3s-audit", node="m2"}[30m])
+              or absent_over_time({job="k3s-audit", node="m3"}[30m])
+            labels:
+              severity: warning
+            annotations:
+              summary: "No k3s audit log lines from {{ $labels.node }} for 30m"
+kind: ConfigMap
+metadata:
+  labels:
+    loki_rule: "1"
+  name: loki-rules-k8s-audit
+  namespace: monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+  name: loki-clusterrole
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - configmaps
+      - secrets
+    verbs:
+      - get
+      - watch
+      - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+  name: loki-clusterrolebinding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: loki-clusterrole
+subjects:
+  - kind: ServiceAccount
+    name: loki
+    namespace: monitoring
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+  name: loki-memberlist
+  namespace: monitoring
+spec:
+  clusterIP: None
+  ports:
+    - name: tcp
+      port: 7946
+      protocol: TCP
+      targetPort: http-memberlist
+  selector:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/part-of: memberlist
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+    prometheus.io/service-monitor: "false"
+    variant: headless
+  name: loki-headless
+  namespace: monitoring
+spec:
+  clusterIP: None
+  ports:
+    - name: http-metrics
+      port: 3100
+      protocol: TCP
+      targetPort: http-metrics
+  selector:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+  name: loki
+  namespace: monitoring
+spec:
+  ports:
+    - name: http-metrics
+      port: 3100
+      protocol: TCP
+      targetPort: http-metrics
+    - name: grpc
+      port: 9095
+      protocol: TCP
+      targetPort: grpc
+  selector:
+    app.kubernetes.io/component: single-binary
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/component: single-binary
+    app.kubernetes.io/instance: loki
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/part-of: memberlist
+    app.kubernetes.io/version: 3.6.11
+    helm.sh/chart: loki-7.7.0
+  name: loki
+  namespace: monitoring
+spec:
+  podManagementPolicy: Parallel
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: single-binary
+      app.kubernetes.io/instance: loki
+      app.kubernetes.io/name: loki
+  serviceName: loki-headless
+  template:
+    metadata:
+      annotations:
+        checksum/config: be6b18bcea2a517537dd5633312dce8af8223c237a8b4f6038f11a5db98d7205
+        kubectl.kubernetes.io/default-container: loki
+        storage/size: 20Gi
+      labels:
+        app.kubernetes.io/component: single-binary
+        app.kubernetes.io/instance: loki
+        app.kubernetes.io/name: loki
+        app.kubernetes.io/part-of: memberlist
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: single-binary
+                  app.kubernetes.io/instance: loki
+                  app.kubernetes.io/name: loki
+              topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: true
+      containers:
+        - args:
+            - -config.file=/etc/loki/config/config.yaml
+            - -target=all
+          image: docker.io/grafana/loki:3.6.11
+          imagePullPolicy: IfNotPresent
+          name: loki
+          ports:
+            - containerPort: 3100
+              name: http-metrics
+              protocol: TCP
+            - containerPort: 9095
+              name: grpc
+              protocol: TCP
+            - containerPort: 7946
+              name: http-memberlist
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /ready
+              port: http-metrics
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              memory: 1Gi
+            requests:
+              cpu: 50m
+              memory: 192Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /etc/loki/config
+              name: config
+            - mountPath: /etc/loki/runtime-config
+              name: runtime-config
+            - mountPath: /var/loki
+              name: storage
+            - mountPath: /rules/fake
+              name: sc-rules-volume
+        - env:
+            - name: METHOD
+              value: WATCH
+            - name: LABEL
+              value: loki_rule
+            - name: FOLDER
+              value: /rules/fake
+            - name: RESOURCE
+              value: both
+            - name: NAMESPACE
+              value: monitoring
+            - name: WATCH_SERVER_TIMEOUT
+              value: "60"
+            - name: WATCH_CLIENT_TIMEOUT
+              value: "60"
+            - name: LOG_LEVEL
+              value: INFO
+          image: docker.io/kiwigrid/k8s-sidecar:2.5.0
+          imagePullPolicy: IfNotPresent
+          name: loki-sc-rules
+          resources:
+            limits:
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /rules/fake
+              name: sc-rules-volume
+      enableServiceLinks: true
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+      serviceAccountName: loki
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - emptyDir: {}
+          name: tmp
+        - configMap:
+            items:
+              - key: config.yaml
+                path: config.yaml
+            name: loki
+          name: config
+        - configMap:
+            name: loki-runtime
+          name: runtime-config
+        - emptyDir: {}
+          name: sc-rules-volume
+  updateStrategy:
+    rollingUpdate:
+      partition: 0
+  volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: storage
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 20Gi
+        storageClassName: longhorn
