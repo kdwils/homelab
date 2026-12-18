@@ -16,8 +16,8 @@
     "enabled": true,
     "title": "Dependency Dashboard"
   },
-  "prConcurrentLimit": 10,
-  "prHourlyLimit": 4,
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
   "rebaseWhen": "conflicted",
   "automerge": false,
   "platformAutomerge": false,
