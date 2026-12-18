@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "3b04281ac7fe6a004091e4f112f53f9ab1270305",
+  "drySha": "6a15420feeddfa050024c93b634fa9104a14c666",
   "commands": [
     "helm template gitops-promoter . --namespace promoter-system --values ./infra/gitops-promoter/environments/homelab/homelab.yaml --include-crds"
   ]

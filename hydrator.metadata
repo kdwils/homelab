@@ -1,8 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "3b04281ac7fe6a004091e4f112f53f9ab1270305",
+  "drySha": "6a15420feeddfa050024c93b634fa9104a14c666",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:30:19Z",
-  "subject": "fix(gitops-promoter): drop CrowdSec SecurityPolicy from the webhook route (#2265)",
-  "body": "The bouncer's WAF challenge blocks GitHub's webhook deliveries (ext_authz_denied since the\nReferenceGrant started working), so Promoter only noticed new -next branches on its 5 minute\nrequeue. Also drop the now unused promoter-system ReferenceGrant entry.\n"
+  "date": "2026-12-18T15:33:34Z",
+  "subject": "feat: hydrate and promote bazarr, byparr, flaresolverr, mediaz, prowlarr with GitOps Promoter (#2268)"
 }
