@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: mealie
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: mealie:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: mealie
     server: "https://kubernetes.default.svc"
-  source:
-    path: apps/mealie/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: mealie
+        valueFiles:
+          - ../../apps/mealie/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/mealie
+      path: mealie
+    hydrateTo:
+      targetBranch: environments/mealie-next
   project: apps
   syncPolicy:
     automated:

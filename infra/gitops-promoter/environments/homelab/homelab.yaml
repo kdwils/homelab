@@ -72,3 +72,11 @@ promotion:
       autoMerge: false
     - name: gitops-promoter
       autoMerge: false
+    - name: rss
+      autoMerge: false
+    - name: events
+      autoMerge: false
+    - name: mealie
+      autoMerge: false
+    - name: bluesky
+      autoMerge: false

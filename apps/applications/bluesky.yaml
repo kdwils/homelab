@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: bluesky
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: bluesky:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: bluesky
     server: "https://kubernetes.default.svc"
-  source:
-    path: apps/bluesky/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: bluesky
+        valueFiles:
+          - ../../apps/bluesky/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/bluesky
+      path: bluesky
+    hydrateTo:
+      targetBranch: environments/bluesky-next
   project: apps
   syncPolicy:
     automated:
