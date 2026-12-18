@@ -134,5 +134,3 @@ promotion:
       autoMerge: false
     - name: cilium
       autoMerge: false
-    - name: renovate
-      autoMerge: false
