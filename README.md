@@ -15,4 +15,4 @@ Helm values live on `main`. The ArgoCD source hydrator renders them to per-app `
 
 
 # Declarative Secrets
-Secrets are managed via the [SealedSecrets](https://github.com/bitnami-labs/sealed-secrets) operator. Secrets are encrypted prior to checking them into git, and then are decrypted by the operator once deployed to the cluster.
+Secrets are managed via the [SealedSecrets](https://github.com/bitnami/sealed-secrets) operator. Secrets are encrypted prior to checking them into git, and then are decrypted by the operator once deployed to the cluster.
