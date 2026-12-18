@@ -122,3 +122,5 @@ promotion:
       autoMerge: false
     - name: kube-prometheus-stack
       autoMerge: false
+    - name: kyverno
+      autoMerge: false

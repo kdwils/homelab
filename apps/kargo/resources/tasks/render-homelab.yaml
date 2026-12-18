@@ -71,16 +71,6 @@ spec:
         outPath: ./target/infra/sealedsecrets/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-kyverno
-      config:
-        path: ./source/charts/kyverno
-        valuesFiles:
-          - ./source/infra/kyverno/environments/homelab/homelab.yaml
-        namespace: kyverno
-        releaseName: kyverno
-        outPath: ./target/infra/kyverno/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
       as: render-argocd
       config:
         path: ./source/charts/argocd

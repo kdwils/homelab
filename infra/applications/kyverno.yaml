@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: kyverno
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: kyverno:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: kyverno
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/kyverno/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/kyverno
+      targetRevision: main
+      helm:
+        releaseName: kyverno
+        valueFiles:
+          - ../../infra/kyverno/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/kyverno
+      path: kyverno
+    hydrateTo:
+      targetBranch: environments/kyverno-next
   project: infra
   syncPolicy:
     automated:
