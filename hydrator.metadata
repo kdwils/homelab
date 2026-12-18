@@ -1,0 +1,8 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "b00d3841d02c37b8185b71a85c3c52df16ddfab0",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-18T16:01:13Z",
+  "subject": "Merge pull request #2337 from kdwils/fix/render-homelab-conflict-markers",
+  "body": "fix: remove conflict markers from render-homelab\n"
+}
