@@ -1,0 +1,251 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: seerr-chart
+    app.kubernetes.io/part-of: seerr-chart
+    app.kubernetes.io/version: v3.5.2
+    helm.sh/chart: seerr-chart-3.11.1
+  name: overseerr-seerr-chart
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: homelab
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: homelab-0.3.2
+  name: overseerr-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  volumeName: overseerr
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: seerr-chart
+    app.kubernetes.io/part-of: seerr-chart
+    app.kubernetes.io/version: v3.5.2
+    helm.sh/chart: seerr-chart-3.11.1
+  name: overseerr-seerr-chart
+spec:
+  ipFamilyPolicy: PreferDualStack
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+  selector:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/name: seerr-chart
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: seerr-chart
+    app.kubernetes.io/part-of: seerr-chart
+    app.kubernetes.io/version: v3.5.2
+    helm.sh/chart: seerr-chart-3.11.1
+  name: overseerr-seerr-chart
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: overseerr
+      app.kubernetes.io/name: seerr-chart
+  serviceName: overseerr-seerr-chart
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: overseerr
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: seerr-chart
+        app.kubernetes.io/part-of: seerr-chart
+        app.kubernetes.io/version: v3.5.2
+        helm.sh/chart: seerr-chart-3.11.1
+    spec:
+      containers:
+        - image: ghcr.io/seerr-team/seerr:v3.5.2
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /api/v1/settings/public
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          name: seerr-chart
+          ports:
+            - containerPort: 5055
+              name: http
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /api/v1/settings/public
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - mountPath: /app/config
+              name: config
+              subPath: null
+      hostUsers: true
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      serviceAccountName: overseerr-seerr-chart
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: overseerr-pvc
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: homelab
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: homelab-0.3.2
+  name: overseerr-homelab
+spec:
+  hostnames:
+    - seerr.kyledev.co
+    - seerr.int.kyledev.co
+    - seerr.ts.kyledev.co
+    - overseerr.kyledev.co
+    - overseerr.int.kyledev.co
+    - overseerr.ts.kyledev.co
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: homelab
+      namespace: envoy-gateway-system
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: overseerr-seerr-chart
+          port: 80
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  labels:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: homelab
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: homelab-0.3.2
+  name: overseerr-homelab
+spec:
+  extAuth:
+    bodyToExtAuth:
+      maxRequestBytes: 65536
+    grpc:
+      backendRefs:
+        - group: ""
+          kind: Service
+          name: homelab-envoy-proxy-bouncer
+          namespace: crowdsec
+          port: 8080
+          weight: 1
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: overseerr-homelab
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  labels:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: homelab
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: homelab-0.3.2
+  name: overseerr-homelab
+spec:
+  resourcePolicy:
+    containerPolicies:
+      - containerName: '*'
+        controlledResources:
+          - cpu
+          - memory
+        controlledValues: RequestsAndLimits
+        maxAllowed:
+          cpu: 500m
+          memory: 512Mi
+  targetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: overseerr-seerr-chart
+  updatePolicy:
+    updateMode: InPlace
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app.kubernetes.io/instance: overseerr
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: seerr-chart
+    app.kubernetes.io/part-of: seerr-chart
+    app.kubernetes.io/version: v3.5.2
+    helm.sh/chart: seerr-chart-3.11.1
+  name: overseerr-seerr-chart-test-connection
+spec:
+  containers:
+    - args:
+        - overseerr-seerr-chart:80
+      command:
+        - wget
+      image: busybox
+      name: wget
+  restartPolicy: Never
