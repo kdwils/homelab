@@ -1,0 +1,8 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "26784274cbf108a56fc11e831c24188ba5ab96b8",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-18T15:42:54Z",
+  "subject": "feat: hydrate and promote plex, overseerr, pocketid with GitOps Promoter (Wave 2: user facing apps) (#2281)",
+  "body": "* feat: hydrate and promote radarr, sonarr, transmission, blog-prod with GitOps Promoter\n\n* feat: hydrate and promote plex, overseerr, pocketid with GitOps Promoter\n"
+}
