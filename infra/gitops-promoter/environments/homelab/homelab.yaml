@@ -96,3 +96,5 @@ promotion:
       autoMerge: false
     - name: coder
       autoMerge: false
+    - name: blocky
+      autoMerge: false

@@ -212,15 +212,6 @@ spec:
         outPath: ./target/infra/cnpg/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-blocky
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/infra/blocky/environments/homelab/homelab.yaml
-        namespace: dns
-        releaseName: blocky
-        outPath: ./target/infra/blocky/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-kube-vip
       config:
         path: ./source/charts/homelab
