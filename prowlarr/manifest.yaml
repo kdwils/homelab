@@ -108,7 +108,7 @@ spec:
               value: "1000"
             - name: TZ
               value: UTC
-          image: ghcr.io/linuxserver/prowlarr:2.7.0
+          image: ghcr.io/linuxserver/prowlarr:3.1.0
           imagePullPolicy: IfNotPresent
           name: prowlarr
           ports:
