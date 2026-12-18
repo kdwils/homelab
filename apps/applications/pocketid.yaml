@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: pocketid
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: pocketid:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: pocketid
     server: "https://kubernetes.default.svc"
-  source:
-    path: apps/pocketid/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: pocketid
+        valueFiles:
+          - ../../apps/pocketid/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/pocketid
+      path: pocketid
+    hydrateTo:
+      targetBranch: environments/pocketid-next
   project: apps
   syncPolicy:
     automated:

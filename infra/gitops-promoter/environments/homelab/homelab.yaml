@@ -84,3 +84,9 @@ promotion:
       autoMerge: false
     - name: blog-prod
       autoMerge: false
+    - name: plex
+      autoMerge: false
+    - name: overseerr
+      autoMerge: false
+    - name: pocketid
+      autoMerge: false
