@@ -126,3 +126,5 @@ promotion:
       autoMerge: false
     - name: longhorn
       autoMerge: false
+    - name: metallb
+      autoMerge: false

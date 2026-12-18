@@ -31,16 +31,6 @@ spec:
         outPath: ./target/infra/envoy-gateway/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-metallb
-      config:
-        path: ./source/charts/metallb
-        valuesFiles:
-          - ./source/infra/metallb/environments/homelab/homelab.yaml
-        namespace: metallb-system
-        releaseName: metallb
-        outPath: ./target/infra/metallb/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
       as: render-cilium
       config:
         path: ./source/charts/cilium
