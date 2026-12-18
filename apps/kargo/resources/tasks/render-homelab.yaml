@@ -81,15 +81,6 @@ spec:
         outPath: ./target/infra/kyverno/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-tailscale
-      config:
-        path: ./source/charts/tailscale
-        valuesFiles:
-          - ./source/infra/tailscale/environments/homelab/homelab.yaml
-        namespace: tailscale
-        releaseName: tailscale
-        outPath: ./target/infra/tailscale/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-argocd
       config:
         path: ./source/charts/argocd

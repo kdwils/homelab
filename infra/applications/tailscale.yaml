@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: tailscale
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: tailscale:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: tailscale
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/tailscale/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/tailscale
+      targetRevision: main
+      helm:
+        releaseName: tailscale
+        valueFiles:
+          - ../../infra/tailscale/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/tailscale
+      path: tailscale
+    hydrateTo:
+      targetBranch: environments/tailscale-next
   project: infra
   syncPolicy:
     automated:

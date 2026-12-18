@@ -108,3 +108,5 @@ promotion:
       autoMerge: false
     - name: cnpg
       autoMerge: false
+    - name: tailscale
+      autoMerge: false
