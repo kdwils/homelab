@@ -10,6 +10,9 @@
 # About
 This repo contains my declarative setup for my home k3s cluster. Applications are synced to the cluster via ArogCD, and the applications live under the `/apps` folder. I also manage ArgoCD itself via this repository after an initial manual deployment.
 
+# How changes reach the cluster
+Helm values live on `main`. The ArgoCD source hydrator renders them to per-app `environments/<app>-next` branches, [GitOps Promoter](https://github.com/argoproj-labs/gitops-promoter) opens a promotion PR to `environments/<app>`, and ArgoCD syncs once that PR is merged. Dependency updates come from Renovate. See `AGENTS.md` for details.
+
 
 # Declarative Secrets
 Secrets are managed via the [SealedSecrets](https://github.com/bitnami-labs/sealed-secrets) operator. Secrets are encrypted prior to checking them into git, and then are decrypted by the operator once deployed to the cluster.

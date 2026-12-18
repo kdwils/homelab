@@ -4,9 +4,9 @@ This file provides guidance to AI agents when working with code in this reposito
 
 ## Repository Overview
 
-This is a GitOps-managed homelab Kubernetes cluster (k3s) using ArgoCD for continuous deployment and Kargo for progressive delivery. Applications are organized into four ArgoCD projects: **infra** (infrastructure), **apps** (personal projects), **media** (*arr stack), and **monitoring** (observability).
+This is a GitOps-managed homelab Kubernetes cluster (k3s) using ArgoCD for continuous deployment, the ArgoCD source hydrator plus GitOps Promoter for rendered manifests, and Renovate for dependency updates. Applications are organized into four ArgoCD projects: **infra** (infrastructure), **apps** (personal projects), **media** (*arr stack), and **monitoring** (observability).
 
-Source-of-truth Helm values live on `main`. Kargo renders those values into plain Kubernetes manifests and pushes them to the shared **`homelab`** branch. ArgoCD then syncs from the `homelab` branch for rendered apps, or directly from `main` for simple Kustomize apps.
+Source-of-truth Helm values live on `main`. The ArgoCD source hydrator renders them into plain Kubernetes manifests and pushes them to per-app `environments/<app>-next` branches. GitOps Promoter opens a PR from each `-next` branch to `environments/<app>`, which is merged by hand, and ArgoCD syncs `environments/<app>`. Simple Kustomize apps (Pattern B) are not hydrated yet and sync directly from `main`.
 
 ## Essential Commands
 
@@ -15,14 +15,15 @@ Source-of-truth Helm values live on `main`. Kargo renders those values into plai
 # View cluster resources
 kubectl get applications -n argocd
 kubectl get appprojects -n argocd
-kubectl get stages,warehouses -A  # Kargo resources
+kubectl -n promoter-system get promotionstrategy  # one per hydrated app
 
 # Sync an ArgoCD application manually
 kubectl patch app <app-name> -n argocd -p '{"operation":{"initiatedBy":{"username":"admin"},"sync":{"revision":"HEAD"}}}' --type merge
 
-# Check Kargo promotion status
-kubectl get freight -n <namespace>
-kubectl describe stage <stage-name> -n <namespace>
+# Check hydration and promotion
+kubectl -n argocd get app <app> -o jsonpath='{.status.sourceHydrator}'
+kubectl -n promoter-system get promotionstrategy <app>
+git ls-remote --heads origin 'environments/*-next'
 ```
 
 ### Local Development
@@ -50,36 +51,41 @@ cd docs/diagrams && python3 generate_diagrams.py && python3 export_svgs.py
 1. **Parent Application** (`projects/parent-app.yaml`) - Bootstrap application that manages everything
 2. **Top-level Kustomization** (`kustomization.yaml`) - References all project application directories
 3. **ArgoCD Projects** (`projects/*.yaml`) - Define project boundaries and permissions
-4. **ArgoCD Applications** (`*/applications/*.yaml`) - Point either to rendered manifests on the `homelab` branch or to Kustomize directories on `main`
+4. **ArgoCD Applications** (`*/applications/*.yaml`) - Use `sourceHydrator` to render a chart on `main` (Pattern A and A2), or point to Kustomize directories on `main` (Pattern B)
 
-### Kargo Progressive Delivery
+### Hydration and Promotion
 
-Kargo resources live under `apps/kargo/`. There are two kinds of Kargo projects in this repo:
+Each Helm-rendered app is an ArgoCD Application with `spec.sourceHydrator`:
 
-#### 1. Per-Application Projects (`apps/kargo/resources/projects/<app>.yaml`)
-
-Each app has a project/warehouse/stage that watches:
-- The app's container image (semver)
-- Git paths under the app's `environments/**` directory
-- `charts/homelab/**` (for apps using the consolidated chart)
-
-When new freight is available, the `main` stage opens a PR against `main` that updates image tags (or chart versions) in the source values files. `autoPromotionEnabled: true` means this happens automatically.
-
-#### 2. Global Render Project (`apps/kargo/resources/projects/homelab-project.yaml`)
-
-- **Warehouse** `homelab-project` watches all source files on `main` (`apps/**`, `infra/**`, `media/**`, `monitoring/**`, `charts/**`)
-- **Stage** `deploy` runs the `render-homelab` ClusterPromotionTask
-- The `render-homelab` task (`apps/kargo/resources/tasks/render-homelab.yaml`) runs `helm template` for every app and writes the rendered manifests to the `homelab` branch
-- It then opens a PR against `homelab`; once merged, ArgoCD syncs
-
-**Promotion Flow**:
-```
-New image/chart -> App project updates source values on main (PR) -> PR merged ->
-homelab-project detects main change -> render-homelab renders all manifests -> PR opened against homelab ->
-manual approval -> ArgoCD syncs
+```yaml
+sourceHydrator:
+  drySource:
+    repoURL: https://github.com/kdwils/homelab
+    path: charts/homelab            # or charts/<component> for Pattern A2
+    targetRevision: main
+    helm:
+      releaseName: <app>
+      valueFiles:
+        - ../../apps/<app>/environments/homelab/homelab.yaml
+  syncSource:
+    targetBranch: environments/<app>
+    path: <app>
+  hydrateTo:
+    targetBranch: environments/<app>-next
 ```
 
-When adding or removing an app, update the `render-homelab` ClusterPromotionTask so the new app is rendered and obsolete apps are removed.
+**Flow**:
+```
+Change merged to main (values, chart, or Renovate bump) ->
+ArgoCD hydrator renders it to environments/<app>-next ->
+GitOps Promoter opens a PR environments/<app>-next -> environments/<app> ->
+manual review and merge (autoMerge: false) -> ArgoCD syncs environments/<app>
+```
+
+- GitOps Promoter is configured in `infra/gitops-promoter/environments/homelab/homelab.yaml`. Every hydrated app must be listed under `promotion.apps`, otherwise no PR is opened. Remove an app from that list when you remove the app, or its PromotionStrategy sits at `Ready=False`.
+- Review the Promoter PR diff carefully: it is the rendered manifest change that reaches the cluster.
+- Helm dependencies are not committed. The hydrator rebuilds them from `Chart.lock` (`charts/*/charts/*.tgz` is gitignored). The one exception is `charts/sealedsecrets`, whose upstream chart repo is gone, so its archive stays committed.
+- Do not edit `environments/*` branches by hand.
 
 ### Application Patterns
 
@@ -110,14 +116,7 @@ media/<app>/
       homelab.yaml       # values under the alias key
 ```
 
-ArgoCD Application:
-```yaml
-source:
-  path: apps/<app>/environments/homelab   # or media/<app>/environments/homelab
-  targetRevision: homelab
-```
-
-On `main`, that path contains `homelab.yaml` (source values). On the `homelab` branch, Kargo writes `manifest.yaml` (rendered manifests) to the same path.
+ArgoCD Application: `sourceHydrator` with `drySource.path: charts/homelab` and `valueFiles` pointing at the app's `homelab.yaml` (see Hydration and Promotion). `main` only ever holds the source values; rendered manifests live on the `environments/*` branches.
 
 Apps using this pattern include: blog, bluesky, baldsky, mealie, pocketid, rss, vaultwarden, events, and most media apps (radarr, sonarr, bazarr, prowlarr, byparr, flaresolverr, plex, transmission, mediaz).
 
@@ -134,7 +133,7 @@ charts/<component>/
     homelab.yaml             # values for both the upstream chart and homelab-chart
 ```
 
-Examples: argocd, cert-manager, cloudflared, cnpg, coder, crowdsec, envoy-gateway, envoy-proxy-bouncer, kargo, kube-prometheus-stack, longhorn, nats, sealedsecrets, seerr, tailscale, vpa.
+Examples: argocd, cert-manager, cloudflared, cnpg, coder, crowdsec, envoy-gateway, envoy-proxy-bouncer, kube-prometheus-stack, longhorn, nats, sealedsecrets, seerr, tailscale, vpa.
 
 **Pattern B: Simple Kustomize**
 
@@ -144,7 +143,7 @@ Examples: `apps/excalidraw/`, `apps/hoarder/`.
 
 ### Cluster Networking (CNI)
 
-The CNI is **Cilium** (tunnel vxlan, `kubeProxyReplacement: false`), migrated from k3s's embedded flannel. kube-proxy, MetalLB and kube-vip are unchanged. Values live in `infra/cilium/environments/homelab/homelab.yaml` (rendered by `render-homelab`).
+The CNI is **Cilium** (tunnel vxlan, `kubeProxyReplacement: false`), migrated from k3s's embedded flannel. kube-proxy, MetalLB and kube-vip are unchanged. Values live in `infra/cilium/environments/homelab/homelab.yaml` (hydrated through the `cilium` Application).
 
 - k3s servers run with `flannel-backend: none` and `disable-network-policy: true` in `/etc/rancher/k3s/config.yaml`. Do not remove these.
 - With flannel off, containerd uses its default CNI dirs: conf `/etc/cni/net.d`, bin `/opt/cni/bin` (not the `/var/lib/rancher/k3s/...` dirs).
@@ -194,7 +193,7 @@ httproute:
       namespace: envoy-gateway-system
 ```
 
-See `docs/diagrams/` for the full picture of how these hostnames resolve and route into the gateway (Cloudflare Tunnel, the Plex VPS+Caddy exception, Blocky DNS, cert-manager, CrowdSec ext-authz) and how Kargo/ArgoCD fit around it.
+See `docs/diagrams/` for the full picture of how these hostnames resolve and route into the gateway (Cloudflare Tunnel, the Plex VPS+Caddy exception, Blocky DNS, cert-manager, CrowdSec ext-authz) and how ArgoCD and GitOps Promoter fit around it.
 
 #### Plex routing and DNS
 
@@ -224,17 +223,14 @@ securityPolicy:
 
 ### Dependency Updates
 
-**Renovate** (`renovate.json`):
-- Runs Monday mornings
-- Auto-updates patch/minor versions (grouped weekly)
-- Major versions require dashboard approval
-- Pinned versions for security-critical apps (vaultwarden, pocketid)
-- Custom regex manager detects images in Kustomize files
-
-**Kargo**:
-- Watches for new images/charts automatically
-- App projects create PRs that update source values on `main`
-- The global `homelab-project` renders manifests and opens a PR against `homelab`
+**Renovate** (`renovate.json`, Mend-hosted app):
+- Runs Monday before 6am Eastern; majors need approval from the dependency dashboard
+- Managers: `helmv3` (`charts/*/Chart.yaml`, with `Chart.lock`) and `helm-values` for images in `*/environments/**/homelab.yaml`
+- Kargo's old version constraints are reproduced as `packageRules` (blocky 0.35, bluesky 0.4, cloudflared 2026 calver, cilium 1.20, envoy-gateway 1.x, plex version-only compare)
+- `homelab-chart` bumps are one PR and restart every pod on the shared chart (the `helm.sh/chart` label is in every pod template). State that cost in review
+- Critical infra and security-critical apps are labelled and never automerged
+- events and mediaz (only `sha-*` tags) are not managed yet
+- `renovate.json` is validated on PRs by `.github/workflows/renovate-config.yaml`
 
 ## Working with Applications
 
@@ -253,9 +249,9 @@ dependencies:
     alias: <app>
 ```
 
-2. Update `charts/homelab/Chart.lock` and cached deps:
+2. Update `charts/homelab/Chart.lock`:
 ```bash
-cd charts/homelab && helm dependency update
+cd charts/homelab && helm dependency update   # the .tgz archives are gitignored
 ```
 
 3. Create values files:
@@ -264,45 +260,23 @@ mkdir -p apps/<app>/environments/homelab   # or media/<app>/environments/homelab
 ```
 Write `homelab.yaml` with values under the alias key (`<app>:`).
 
-4. Create ArgoCD Application (`apps/applications/<app>.yaml` or `media/applications/<app>.yaml`):
-```yaml
-source:
-  path: apps/<app>/environments/homelab
-  targetRevision: homelab
-```
+4. Create ArgoCD Application (`apps/applications/<app>.yaml` or `media/applications/<app>.yaml`) with a `sourceHydrator` as shown in Hydration and Promotion (copy an existing app such as `rss`).
 
 5. Add the application file to the relevant `applications/kustomization.yaml`.
 
-6. Create Kargo project: `apps/kargo/resources/projects/<app>.yaml` (copy from an existing one, e.g. `bluesky.yaml` or `blog.yaml`).
+6. Add the app to `promotion.apps` in `infra/gitops-promoter/environments/homelab/homelab.yaml` (`autoMerge: false`).
 
-7. Add the Kargo project to `apps/kargo/resources/projects/kustomization.yaml`.
-
-8. Update `apps/kargo/resources/tasks/render-homelab.yaml` to render the new app:
-```yaml
-- uses: helm-template
-  as: render-<app>
-  config:
-    path: ./source/charts/homelab
-    valuesFiles:
-      - ./source/apps/<app>/environments/homelab/homelab.yaml
-    namespace: <namespace>
-    releaseName: <app>
-    outPath: ./target/apps/<app>/environments/homelab/manifest.yaml
-```
-
-9. Commit and push. The app project will auto-promote source changes; the global `homelab-project` will render manifests and open a PR against `homelab`.
+7. Commit and open a PR. After it merges, the hydrator renders the app to `environments/<app>-next` and GitOps Promoter opens the promotion PR; merge it to deploy.
 
 #### Option 2: Third-Party Chart Wrapper (Pattern A2)
 
 For infrastructure components with an upstream Helm chart.
 
 1. Create `charts/<component>/Chart.yaml` with the upstream chart and `homelab-chart` aliased as `homelab`.
-2. Download dependencies: `cd charts/<component> && helm dependency update`.
+2. Generate the lock file: `cd charts/<component> && helm dependency update` (commit `Chart.lock`, not the `.tgz`).
 3. Create `<project>/<component>/environments/homelab/homelab.yaml` with values.
-4. Create ArgoCD Application (`<project>/applications/<component>.yaml`) with `targetRevision: homelab`.
-5. Create Kargo project: `apps/kargo/resources/projects/<component>.yaml`.
-6. Add to `apps/kargo/resources/projects/kustomization.yaml`.
-7. Update `apps/kargo/resources/tasks/render-homelab.yaml` to render the new component using its own chart path.
+4. Create ArgoCD Application (`<project>/applications/<component>.yaml`) with `sourceHydrator.drySource.path: charts/<component>`.
+5. Add the component to `promotion.apps` in `infra/gitops-promoter/environments/homelab/homelab.yaml`.
 
 #### Option 3: Simple Kustomize Application (Pattern B)
 
@@ -318,11 +292,10 @@ mkdir apps/<app>   # or infra/, monitoring/, media/
 
 ### Updating an Application
 
-**Kargo-Managed Apps (Patterns A and A2)**:
-- App projects update source values on `main` automatically
-- Review and merge those PRs
-- The global `homelab-project` will detect the change, render manifests, and open a PR against `homelab`
-- Review/merge the `homelab` PR to trigger ArgoCD sync
+**Hydrated apps (Patterns A and A2)**:
+- Renovate opens PRs against `main` for image and chart bumps; review and merge them
+- The hydrator renders the change to `environments/<app>-next` and GitOps Promoter opens a promotion PR
+- Review the rendered diff and merge the promotion PR to trigger the ArgoCD sync
 
 **Simple Apps (Pattern B)**:
 - Update image tags or manifests directly
@@ -337,12 +310,9 @@ kubectl get app <app> -n argocd -o yaml
 # View application logs
 kubectl logs -n <namespace> -l app=<app>
 
-# Check Kargo freight status
-kubectl get freight -n <namespace>
-kubectl describe freight <freight-name> -n <namespace>
-
-# View promotion status
-kubectl describe stage <stage-name> -n <namespace>
+# Check hydrator and promotion state
+kubectl -n argocd get app <app> -o jsonpath='{.status.sourceHydrator}'
+kubectl -n promoter-system describe promotionstrategy <app>
 
 # Check sealed secret decryption
 kubectl get secret <secret-name> -n <namespace>
@@ -355,13 +325,8 @@ kubectl get secret <secret-name> -n <namespace>
   projects/                    # ArgoCD AppProjects and parent app
     parent-app.yaml            # Bootstrap application
     apps.yaml / infra.yaml / media.yaml / monitoring.yaml
-  apps/                        # Personal projects + shared Kargo config
+  apps/                        # Personal projects
     applications/               # ArgoCD Application resources
-    kargo/                      # Kargo config shared by ALL projects
-      environments/homelab/     # Kargo installation values
-      resources/
-        projects/               # One file per Kargo project
-        tasks/                  # Shared ClusterPromotionTasks
     <app>/                      # Per-app values (Pattern A) or Kustomize manifests (Pattern B)
       environments/
         homelab/
@@ -435,10 +400,10 @@ Coder workspace templates and modules can be stored under `apps/coder/templates/
 ## Important Notes
 
 - All ArgoCD applications use automated sync with prune and self-heal
-- Kargo-managed apps sync from the shared `homelab` branch, which only Kargo pushes to
-- Simple Kustomize apps sync directly from `main`
+- Hydrated apps sync from `environments/<app>`, which only GitOps Promoter updates (via the promotion PR). Never push to `environments/*` branches by hand
+- Simple Kustomize apps (Pattern B) sync directly from `main`
 - Never commit unencrypted secrets - always use `kubeseal`
 - Infrastructure apps must remain operational - they are critical dependencies
-- When adding or removing a Kargo-managed app, update both the per-app Kargo project and the global `render-homelab` ClusterPromotionTask
-- Review Kargo PRs carefully - they modify deployment manifests
+- When adding or removing a hydrated app, update `promotion.apps` in `infra/gitops-promoter/environments/homelab/homelab.yaml`
+- Review Promoter PRs carefully - they are the rendered manifests that reach the cluster
 - Do not commit `secrets/`, `secret.yaml`, `values.yaml`, or `.terraform/` directories
