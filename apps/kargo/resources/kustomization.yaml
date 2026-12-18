@@ -4,3 +4,4 @@ resources:
   - sealedsecret.yaml
   - global-credentials-rolebinding.yaml
   - tasks
+  - projects
