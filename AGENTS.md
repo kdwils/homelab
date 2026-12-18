@@ -143,11 +143,20 @@ Examples: `apps/excalidraw/`, `apps/hoarder/`.
 
 ### Cluster Networking (CNI)
 
-The CNI is **Cilium** (tunnel vxlan, `kubeProxyReplacement: false`), migrated from k3s's embedded flannel. kube-proxy, MetalLB and kube-vip are unchanged. Values live in `infra/cilium/environments/homelab/homelab.yaml` (hydrated through the `cilium` Application).
+The CNI is **Cilium** (tunnel vxlan, `kubeProxyReplacement: true`), migrated from k3s's embedded flannel. Cilium also replaces kube-proxy: k3s runs with `disable-kube-proxy: true` and there are no `KUBE-SVC` iptables rules, so **Cilium is the only thing translating Service IPs**. MetalLB and kube-vip are unchanged. Values live in `infra/cilium/environments/homelab/homelab.yaml` (hydrated through the `cilium` Application).
 
 - k3s servers run with `flannel-backend: none` and `disable-network-policy: true` in `/etc/rancher/k3s/config.yaml`. Do not remove these.
 - With flannel off, containerd uses its default CNI dirs: conf `/etc/cni/net.d`, bin `/opt/cni/bin` (not the `/var/lib/rancher/k3s/...` dirs).
 - Cilium needs the API server at `k8sServiceHost` (the kube-vip VIP). Rollback and execution notes: `docs/plans/flannel-to-cilium-agent-runbook.md`.
+- `socketLB.hostNamespaceOnly: true` is required. With socket LB active in pod namespaces, Cilium only translates a ClusterIP when a process in the pod calls `connect()`/`sendmsg()`. Packets a pod merely *forwards* (the Tailscale operator proxies DNAT tailnet traffic to a Service ClusterIP) were never translated, hit the host stack as an untranslated VIP, and were dropped because kube-proxy is gone. Symptom: `dig @<tailnet IP>` hangs while an in-cluster `dig` to the same ClusterIP works. Hubble shows `<svc>:53 (world) to-stack FORWARDED` instead of `to-endpoint`. Do not remove this setting. Related runbook: `docs/plans/kube-proxy-removal-runbook.md`.
+
+### Tailscale (operator, ACLs, DNS)
+
+The Tailscale operator (`infra/tailscale/`) creates a proxy pod (`ts-<svc>-*` in the `tailscale` namespace) for each Service with `loadBalancerClass: tailscale`. ACLs live outside this repo in `github.com/kdwils/tailscale-acls` (`policy.hujson`). Pushes to its `main` apply the ACL via GitHub Actions using the `TS_API_KEY` secret, which **expires** (a 401 `API token invalid` in the run means it needs regenerating; a failed run means the ACL change is NOT live).
+
+- Proxies get `tag:k8s` by default (`PROXY_TAGS`). Override per Service with the annotation `tailscale.com/tags: "tag:xxx"`. Every tag you use must be listed in `tagOwners` with `tag:k8s-operator` as owner, or the operator cannot assign it. Apply the ACL change before the cluster change.
+- ACLs are port scoped. `tag:vps` and `tag:mgnx-vps` may only reach `tag:homelab-gateway:443/8443`. Anyone (`*`) may reach `tag:dns:53`. `tailscale ping` succeeding does not prove a port is allowed, because disco pings bypass ACLs.
+- Blocky's tailnet exposure is the `blocky-tailscale` extraService (`infra/blocky/environments/homelab/homelab.yaml`), tagged `tag:dns`, tailnet IP `100.126.199.55` (`dns-blocky-tailscale.tail18ac2.ts.net`). The Plex VPS (`oracle-vps`, tag `tag:vps`) resolves DNS through it. If the VPS cannot resolve names (even `dnf` fails), check in order: the proxy's tag matches an ACL rule; `kubectl -n dns logs deploy/blocky` shows queries from the proxy pod IP; Hubble shows `to-endpoint` and not `to-stack` for the proxy's traffic (see Cluster Networking).
 
 ### Infrastructure Components (Critical Deployment Order)
 
