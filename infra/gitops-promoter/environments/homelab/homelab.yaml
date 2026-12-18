@@ -76,3 +76,11 @@ promotion:
       autoMerge: false
     - name: prowlarr
       autoMerge: false
+    - name: radarr
+      autoMerge: false
+    - name: sonarr
+      autoMerge: false
+    - name: transmission
+      autoMerge: false
+    - name: blog-prod
+      autoMerge: false

@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: sonarr
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: sonarr:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: media
     server: "https://kubernetes.default.svc"
-  source:
-    path: media/sonarr/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: sonarr
+        valueFiles:
+          - ../../media/sonarr/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/sonarr
+      path: sonarr
+    hydrateTo:
+      targetBranch: environments/sonarr-next
   project: media
   syncPolicy:
     automated:
