@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "735c70ed94b73de389dad7fde8d6f96cdd3261c1",
+  "drySha": "6d89cf47003545f668434fc82c4839832c57ec93",
   "commands": [
     "helm template crowdsec . --namespace crowdsec --values ./monitoring/crowdsec/environments/homelab/homelab.yaml --include-crds"
   ]
