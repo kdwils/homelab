@@ -10337,6 +10337,46 @@ spec:
     name: gitops-promoter
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: rss
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: rss
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: events
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: events
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: mealie
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: mealie
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: bluesky
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: bluesky
+---
+apiVersion: promoter.argoproj.io/v1alpha1
 kind: GitRepository
 metadata:
   name: homelab
@@ -10426,6 +10466,70 @@ spec:
     group: promoter.argoproj.io
     kind: DependentsSuccessfulCommitStatus
     name: gitops-promoter
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: rss
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/rss
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: rss
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: events
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/events
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: events
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: mealie
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/mealie
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: mealie
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: bluesky
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/bluesky
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: bluesky
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: ScmProvider

@@ -1,7 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "a4c8947ae764205d9e426c72e4de33c4aca09b31",
+  "drySha": "a4491bcfe68743dea741c723e4f822f616c0912f",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:15:36Z",
-  "subject": "feat(gitops-promoter): promote gitops-promoter with its own PromotionStrategy (#2256)"
+  "date": "2026-12-18T15:22:58Z",
+  "subject": "feat: hydrate and promote rss, events, mealie, bluesky with GitOps Promoter (#2259)"
 }
