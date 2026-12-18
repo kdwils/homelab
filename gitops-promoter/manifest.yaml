@@ -10519,16 +10519,6 @@ spec:
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: DependentsSuccessfulCommitStatus
 metadata:
-  name: coder
-  namespace: promoter-system
-spec:
-  key: dependents-successful
-  promotionStrategyRef:
-    name: coder
----
-apiVersion: promoter.argoproj.io/v1alpha1
-kind: DependentsSuccessfulCommitStatus
-metadata:
   name: kyverno-policies
   namespace: promoter-system
 spec:
@@ -10615,16 +10605,6 @@ spec:
   key: dependents-successful
   promotionStrategyRef:
     name: loki
----
-apiVersion: promoter.argoproj.io/v1alpha1
-kind: DependentsSuccessfulCommitStatus
-metadata:
-  name: tempo
-  namespace: promoter-system
-spec:
-  key: dependents-successful
-  promotionStrategyRef:
-    name: tempo
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: DependentsSuccessfulCommitStatus
@@ -11118,22 +11098,6 @@ spec:
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: PromotionStrategy
 metadata:
-  name: coder
-  namespace: promoter-system
-spec:
-  environments:
-    - autoMerge: false
-      branch: environments/coder
-  gitRepositoryRef:
-    name: homelab
-  orderCommitStatusRef:
-    group: promoter.argoproj.io
-    kind: DependentsSuccessfulCommitStatus
-    name: coder
----
-apiVersion: promoter.argoproj.io/v1alpha1
-kind: PromotionStrategy
-metadata:
   name: kyverno-policies
   namespace: promoter-system
 spec:
@@ -11274,22 +11238,6 @@ spec:
     group: promoter.argoproj.io
     kind: DependentsSuccessfulCommitStatus
     name: loki
----
-apiVersion: promoter.argoproj.io/v1alpha1
-kind: PromotionStrategy
-metadata:
-  name: tempo
-  namespace: promoter-system
-spec:
-  environments:
-    - autoMerge: false
-      branch: environments/tempo
-  gitRepositoryRef:
-    name: homelab
-  orderCommitStatusRef:
-    group: promoter.argoproj.io
-    kind: DependentsSuccessfulCommitStatus
-    name: tempo
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: PromotionStrategy
