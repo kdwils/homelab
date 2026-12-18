@@ -1,0 +1,120 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: renovate
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: renovate
+    app.kubernetes.io/version: 45.43.0
+    helm.sh/chart: renovate-47.38.0
+  name: renovate
+  namespace: renovate
+---
+apiVersion: v1
+data:
+  config.json: |-
+    {
+      "platform": "github",
+      "repositories": ["kdwils/homelab"],
+      "onboarding": false,
+      "requireConfig": "required",
+      "autodiscover": false
+    }
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/instance: renovate
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: renovate
+    app.kubernetes.io/version: 45.43.0
+    helm.sh/chart: renovate-47.38.0
+  name: renovate-config
+  namespace: renovate
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  labels:
+    app.kubernetes.io/instance: renovate
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: renovate
+    app.kubernetes.io/version: 45.43.0
+    helm.sh/chart: renovate-47.38.0
+  name: renovate
+  namespace: renovate
+spec:
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: renovate
+        app.kubernetes.io/name: renovate
+    spec:
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/instance: renovate
+            app.kubernetes.io/name: renovate
+        spec:
+          automountServiceAccountToken: false
+          containers:
+            - env:
+                - name: RENOVATE_CONFIG_FILE
+                  value: /usr/src/app/config.json
+              envFrom:
+                - secretRef:
+                    name: renovate-token
+              image: ghcr.io/renovatebot/renovate:45.43.0
+              imagePullPolicy: IfNotPresent
+              name: renovate
+              resources:
+                limits:
+                  cpu: "2"
+                  memory: 2Gi
+                requests:
+                  cpu: 100m
+                  memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - mountPath: /usr/src/app/config.json
+                  name: config-volume
+                  subPath: config.json
+                - mountPath: /tmp
+                  name: tmp
+          restartPolicy: Never
+          securityContext:
+            fsGroup: 12021
+            runAsGroup: 0
+            runAsNonRoot: true
+            runAsUser: 12021
+          serviceAccountName: renovate
+          volumes:
+            - configMap:
+                name: renovate-config
+              name: config-volume
+            - emptyDir: {}
+              name: tmp
+      ttlSecondsAfterFinished: 86400
+  schedule: 0 * * * *
+  successfulJobsHistoryLimit: 1
+  timeZone: America/New_York
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: renovate-token
+  namespace: renovate
+spec:
+  encryptedData:
+    RENOVATE_TOKEN: AgATcyaxxhlZvVSUVO0fH4+JLBkWjTse719eqlNaZCDsTb3RZ76oaG8T41VLcpkxC46uDHD9QnOUssQXMaaNPmj0zfuxOLhhIsozLDAldUBQ55oKciK+/vTz9PKD6Ss4GAkQDxsCUKZOkfiyZ5eT2B67a/39/4sz2rUPY2ZvvBt/pXhfK09fQHjntUB2eWt5W8NAivw9QuUN6nCJF35OE9vWOrO4KTCe0CWS/YjZcM4hqIjVVP642ci0nERfNsBFgJjKEqTql/qDzoWBrOfE8bJgisOcCRlc13wh0y7PLRJkkwaGG42m/o2HblmTJkFXAwHyaz2oGAJsjbjud/Ed47zjfDBYnxyvM3SfKVspj/AYpqY6zQ1jHqFzS5Q5Hco5B4QFFL0VCA9FDeHLgKNFAoJDwn3Sel9MhnAcE5BG+WCcWW4oHAONthkQ4LsR3vdlKwGOgLOVQeWdEArNJWFD3VTws9pI+BkMBJlcOVEgTu6Esou3l7UkUPK75QLSqabNvq2hu8q8260srHsZ9rVgIsVyHGX/2X8dh80rw5mdUcJNFr4dwNw8PMYhRMAge/DYNbEZul26os0l2XelbGyPoDVZHUWHb7SjGYQHL2M8kYV/H+2M6bFso9YazrVT/xmIw+aRuw7Zi2tf2CBsonoj0+2DUYKc+zwZEmqYf4NSxj5Md9S01ezBLyXEDYE7HmQdvo1HmKkJom5gvbVu7jHICEXKnPEHhGbf81Cp80s+EBT0Gi+4cXbUQjYbJpTCSMxlq6K6znljbJezOGkf2qJ8yyI/8A1adlGEcv69HUQEyQrDQkcQ6z6+SPJH50WnVsk=
+  template:
+    metadata:
+      name: renovate-token
+      namespace: renovate
+    type: Opaque
