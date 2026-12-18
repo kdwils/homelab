@@ -132,3 +132,5 @@ promotion:
       autoMerge: false
     - name: envoy-gateway
       autoMerge: false
+    - name: sealedsecrets
+      autoMerge: false
