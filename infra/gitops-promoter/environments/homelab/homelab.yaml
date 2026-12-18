@@ -98,3 +98,5 @@ promotion:
       autoMerge: false
     - name: blocky
       autoMerge: false
+    - name: cloudflared
+      autoMerge: false

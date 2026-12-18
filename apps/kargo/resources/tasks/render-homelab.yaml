@@ -31,15 +31,6 @@ spec:
         outPath: ./target/infra/envoy-gateway/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-cloudflared
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/infra/cloudflared/environments/homelab/homelab.yaml
-        namespace: cloudflared
-        releaseName: cloudflared
-        outPath: ./target/infra/cloudflared/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-longhorn
       config:
         path: ./source/charts/longhorn

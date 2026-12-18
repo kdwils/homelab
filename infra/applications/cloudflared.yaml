@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: cloudflared
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: cloudflared:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: cloudflared
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/cloudflared/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: cloudflared
+        valueFiles:
+          - ../../infra/cloudflared/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/cloudflared
+      path: cloudflared
+    hydrateTo:
+      targetBranch: environments/cloudflared-next
   project: infra
   syncPolicy:
     automated:
