@@ -69,15 +69,6 @@ spec:
         namespace: kargo
         releaseName: kargo
         outPath: ./target/apps/kargo/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-kube-vip
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/infra/kube-vip/environments/homelab/homelab.yaml
-        namespace: kube-system
-        releaseName: kube-vip
-        outPath: ./target/infra/kube-vip/environments/homelab/manifest.yaml
     - uses: git-commit
       as: commit-all
       config:
