@@ -10717,6 +10717,16 @@ spec:
     name: sealedsecrets
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: argocd
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: argocd
+---
+apiVersion: promoter.argoproj.io/v1alpha1
 kind: GitRepository
 metadata:
   name: homelab
@@ -11414,6 +11424,22 @@ spec:
     group: promoter.argoproj.io
     kind: DependentsSuccessfulCommitStatus
     name: sealedsecrets
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: argocd
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/argocd
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: argocd
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: ScmProvider
