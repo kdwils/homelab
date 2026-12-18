@@ -124,3 +124,5 @@ promotion:
       autoMerge: false
     - name: kyverno
       autoMerge: false
+    - name: longhorn
+      autoMerge: false

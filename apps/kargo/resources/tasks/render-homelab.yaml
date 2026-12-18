@@ -31,16 +31,6 @@ spec:
         outPath: ./target/infra/envoy-gateway/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-longhorn
-      config:
-        path: ./source/charts/longhorn
-        valuesFiles:
-          - ./source/infra/longhorn/environments/homelab/homelab.yaml
-        namespace: longhorn-system
-        releaseName: longhorn
-        outPath: ./target/infra/longhorn/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
       as: render-metallb
       config:
         path: ./source/charts/metallb
