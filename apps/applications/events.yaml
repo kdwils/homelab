@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: events
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: events:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: events
     server: "https://kubernetes.default.svc"
-  source:
-    path: apps/events/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: events
+        valueFiles:
+          - ../../apps/events/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/events
+      path: events
+    hydrateTo:
+      targetBranch: environments/events-next
   project: apps
   syncPolicy:
     automated:

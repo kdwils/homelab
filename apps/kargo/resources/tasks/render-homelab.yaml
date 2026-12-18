@@ -21,33 +21,6 @@ spec:
           - branch: ${{ vars.targetBranch }}
             path: ./target
     - uses: helm-template
-      as: render-mealie
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/mealie/environments/homelab/homelab.yaml
-        namespace: mealie
-        releaseName: mealie
-        outPath: ./target/apps/mealie/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-rss
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/rss/environments/homelab/homelab.yaml
-        namespace: rss
-        releaseName: rss
-        outPath: ./target/apps/rss/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-bluesky
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/bluesky/environments/homelab/homelab.yaml
-        namespace: bluesky
-        releaseName: bluesky
-        outPath: ./target/apps/bluesky/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-pocketid
       config:
         path: ./source/charts/homelab
@@ -101,15 +74,6 @@ spec:
         namespace: media
         releaseName: sonarr
         outPath: ./target/media/sonarr/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-events
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/events/environments/homelab/homelab.yaml
-        namespace: events
-        releaseName: events
-        outPath: ./target/apps/events/environments/homelab/manifest.yaml
     - uses: helm-template
       as: render-blog-prod
       config:
