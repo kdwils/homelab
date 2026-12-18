@@ -164,16 +164,6 @@ spec:
         releaseName: alloy
         outPath: ./target/monitoring/alloy/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-cnpg
-      config:
-        path: ./source/charts/cnpg
-        valuesFiles:
-          - ./source/infra/cnpg/environments/homelab/homelab.yaml
-        namespace: cnpg
-        releaseName: cnpg
-        outPath: ./target/infra/cnpg/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
       as: render-kube-vip
       config:
         path: ./source/charts/homelab

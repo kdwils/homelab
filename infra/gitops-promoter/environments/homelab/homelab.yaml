@@ -106,3 +106,5 @@ promotion:
       autoMerge: false
     - name: headlamp
       autoMerge: false
+    - name: cnpg
+      autoMerge: false
