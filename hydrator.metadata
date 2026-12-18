@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "26784274cbf108a56fc11e831c24188ba5ab96b8",
+  "drySha": "3077d73e8d53aa02af30a66f8f1372753c2129c4",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:42:54Z",
-  "subject": "feat: hydrate and promote plex, overseerr, pocketid with GitOps Promoter (Wave 2: user facing apps) (#2281)",
-  "body": "* feat: hydrate and promote radarr, sonarr, transmission, blog-prod with GitOps Promoter\n\n* feat: hydrate and promote plex, overseerr, pocketid with GitOps Promoter\n"
+  "date": "2026-12-18T15:44:12Z",
+  "subject": "Merge pull request #2282 from kdwils/feat/hydrate-w2b",
+  "body": "feat: hydrate and promote vaultwarden, nats, coder with GitOps Promoter (Wave 2: stateful apps)\n"
 }
