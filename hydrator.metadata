@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "735c70ed94b73de389dad7fde8d6f96cdd3261c1",
+  "drySha": "6d89cf47003545f668434fc82c4839832c57ec93",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:46:40Z",
-  "subject": "Merge pull request #2308 from kdwils/feat/hydrate-wave3",
-  "body": "feat: hydrate and promote wave 3 (14 wrapper charts) with GitOps Promoter\n"
+  "date": "2026-12-18T17:33:22Z",
+  "subject": "chore(deps): update homelab-chart docker tag to v0.3.2 (#2358)",
+  "body": "Co-authored-by: Renovate <renovate@whitesourcesoftware.com>\n"
 }
