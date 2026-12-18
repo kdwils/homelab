@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: blog-dev
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: blog:dev
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
