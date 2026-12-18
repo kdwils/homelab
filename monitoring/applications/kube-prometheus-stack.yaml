@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: kube-prometheus-stack
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: kube-prometheus-stack:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: monitoring
     server: "https://kubernetes.default.svc"
-  source:
-    path: monitoring/kube-prometheus-stack/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/kube-prometheus-stack
+      targetRevision: main
+      helm:
+        releaseName: kube-prometheus-stack
+        valueFiles:
+          - ../../monitoring/kube-prometheus-stack/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/kube-prometheus-stack
+      path: kube-prometheus-stack
+    hydrateTo:
+      targetBranch: environments/kube-prometheus-stack-next
   project: monitoring
   syncPolicy:
     automated:

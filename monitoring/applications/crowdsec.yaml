@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: crowdsec
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: crowdsec:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: crowdsec
     server: "https://kubernetes.default.svc"
-  source:
-    path: monitoring/crowdsec/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/crowdsec
+      targetRevision: main
+      helm:
+        releaseName: crowdsec
+        valueFiles:
+          - ../../monitoring/crowdsec/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/crowdsec
+      path: crowdsec
+    hydrateTo:
+      targetBranch: environments/crowdsec-next
   project: monitoring
   syncPolicy:
     automated:

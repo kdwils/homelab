@@ -9,11 +9,20 @@ spec:
   destination:
     namespace: kyverno
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/kyverno-policies/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/kyverno-policies
+      targetRevision: main
+      helm:
+        releaseName: kyverno-policies
+        valueFiles:
+          - ../../infra/kyverno-policies/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/kyverno-policies
+      path: kyverno-policies
+    hydrateTo:
+      targetBranch: environments/kyverno-policies-next
   project: infra
   syncPolicy:
     automated:

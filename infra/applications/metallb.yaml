@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: metallb
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: metallb-system:main
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: metallb-system
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/metallb/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/metallb
+      targetRevision: main
+      helm:
+        releaseName: metallb
+        valueFiles:
+          - ../../infra/metallb/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/metallb
+      path: metallb
+    hydrateTo:
+      targetBranch: environments/metallb-next
   project: infra
   syncPolicy:
     automated:
