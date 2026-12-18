@@ -10467,6 +10467,36 @@ spec:
     name: blog-prod
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: plex
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: plex
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: overseerr
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: overseerr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: pocketid
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: pocketid
+---
+apiVersion: promoter.argoproj.io/v1alpha1
 kind: GitRepository
 metadata:
   name: homelab
@@ -10764,6 +10794,54 @@ spec:
     group: promoter.argoproj.io
     kind: DependentsSuccessfulCommitStatus
     name: blog-prod
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: plex
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/plex
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: plex
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: overseerr
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/overseerr
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: overseerr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: pocketid
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/pocketid
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: pocketid
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: ScmProvider
