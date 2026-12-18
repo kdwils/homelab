@@ -10377,6 +10377,56 @@ spec:
     name: bluesky
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: bazarr
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: bazarr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: byparr
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: byparr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: flaresolverr
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: flaresolverr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: mediaz
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: mediaz
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: prowlarr
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: prowlarr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
 kind: GitRepository
 metadata:
   name: homelab
@@ -10530,6 +10580,86 @@ spec:
     group: promoter.argoproj.io
     kind: DependentsSuccessfulCommitStatus
     name: bluesky
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: bazarr
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/bazarr
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: bazarr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: byparr
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/byparr
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: byparr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: flaresolverr
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/flaresolverr
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: flaresolverr
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: mediaz
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/mediaz
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: mediaz
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: prowlarr
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/prowlarr
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: prowlarr
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: ScmProvider
