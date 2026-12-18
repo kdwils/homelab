@@ -10555,31 +10555,3 @@ spec:
       name: github-app-promoter
       namespace: promoter-system
     type: Opaque
----
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: SecurityPolicy
-metadata:
-  labels:
-    app.kubernetes.io/instance: gitops-promoter
-    app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: homelab
-    app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: homelab-0.3.2
-  name: promoter-webhook
-spec:
-  extAuth:
-    bodyToExtAuth:
-      maxRequestBytes: 65536
-    failOpen: true
-    grpc:
-      backendRefs:
-        - group: ""
-          kind: Service
-          name: homelab-envoy-proxy-bouncer
-          namespace: crowdsec
-          port: 8080
-          weight: 1
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      name: promoter-webhook
