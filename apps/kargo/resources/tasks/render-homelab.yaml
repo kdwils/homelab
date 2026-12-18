@@ -21,16 +21,6 @@ spec:
           - branch: ${{ vars.targetBranch }}
             path: ./target
     - uses: helm-template
-      as: render-cilium
-      config:
-        path: ./source/charts/cilium
-        valuesFiles:
-          - ./source/infra/cilium/environments/homelab/homelab.yaml
-        namespace: kube-system
-        releaseName: cilium
-        outPath: ./target/infra/cilium/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
       as: render-kargo
       config:
         path: ./source/charts/kargo
