@@ -70,3 +70,5 @@ promotion:
       autoMerge: false
     - name: cert-manager
       autoMerge: false
+    - name: gitops-promoter
+      autoMerge: false

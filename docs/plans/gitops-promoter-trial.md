@@ -8,7 +8,7 @@ No cron. Triggers are events: the GitHub App webhook (push to `-next`) enqueues 
 - One `PromotionStrategy` + `DependentsSuccessfulCommitStatus` per app, one environment each: branch `environments/<app>` (active), `environments/<app>-next` (proposed). Matches the current hydrator naming, no rename needed.
 - Everything lives in `promoter-system`: controller, `ScmProvider`, `GitRepository`, the App key Secret, strategies. Rendered by `charts/gitops-promoter` from `infra/gitops-promoter/environments/homelab/homelab.yaml` (`promotion.apps` list).
 - `autoMerge: false` everywhere to start. PRs are opened and kept current; merge by hand.
-- `gitops-promoter` itself is hydrated by Argo CD (Application `infra/applications/gitops-promoter.yaml`) but is **not** promoted by itself; merge its own PR manually.
+- `gitops-promoter` is hydrated by Argo CD and promoted by its own `PromotionStrategy` like every other app (`environments/gitops-promoter`). The PR is opened by the running controller and merged by hand (`autoMerge: false`). The first PR that adds this strategy has to be opened and merged manually once. If a release breaks the controller, merge or revert the hydrated PR by hand: the Application and hydrator do not depend on Promoter.
 
 ## Known constraints (verified in v0.51.0 source and docs)
 - Merges with a merge commit only (`MergeMethod: "merge"`, roadmap #673 for squash). The squash decision from Step 4 does not apply; merge commits sync cleanly (Step 4).
