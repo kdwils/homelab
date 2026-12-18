@@ -1,0 +1,7 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "ce9584f5f11bd74c41630ec183d1abdfc5b4cab2",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-18T15:36:35Z",
+  "subject": "feat: hydrate and promote radarr, sonarr, transmission, blog-prod with GitOps Promoter (#2275)"
+}
