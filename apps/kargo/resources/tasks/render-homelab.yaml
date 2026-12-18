@@ -31,16 +31,6 @@ spec:
         outPath: ./target/infra/cilium/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-argocd
-      config:
-        path: ./source/charts/argocd
-        valuesFiles:
-          - ./source/infra/argocd/environments/homelab/homelab.yaml
-        namespace: argocd
-        releaseName: argocd
-        outPath: ./target/infra/argocd/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
       as: render-kargo
       config:
         path: ./source/charts/kargo

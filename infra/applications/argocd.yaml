@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: argocd
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: argocd:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: argocd
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/argocd/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/argocd
+      targetRevision: main
+      helm:
+        releaseName: argocd
+        valueFiles:
+          - ../../infra/argocd/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/argocd
+      path: argocd
+    hydrateTo:
+      targetBranch: environments/argocd-next
   project: infra
   syncPolicy:
     automated:
