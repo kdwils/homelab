@@ -3,18 +3,26 @@ kind: Application
 metadata:
   name: envoy-gateway
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: envoy-gateway-system:main
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: envoy-gateway-system
     server: "https://kubernetes.default.svc"
-  source:
-    repoURL: "https://github.com/kdwils/homelab"
-    path: infra/envoy-gateway/environments/homelab
-    targetRevision: homelab
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/envoy-gateway
+      targetRevision: main
+      helm:
+        releaseName: envoy-gateway
+        valueFiles:
+          - ../../infra/envoy-gateway/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/envoy-gateway
+      path: envoy-gateway
+    hydrateTo:
+      targetBranch: environments/envoy-gateway-next
   project: infra
   syncPolicy:
     automated:

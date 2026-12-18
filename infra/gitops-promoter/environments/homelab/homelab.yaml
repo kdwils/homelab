@@ -130,3 +130,5 @@ promotion:
       autoMerge: false
     - name: kube-vip
       autoMerge: false
+    - name: envoy-gateway
+      autoMerge: false
