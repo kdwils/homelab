@@ -1,9 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
+  "extends": [
+    "config:recommended",
+    ":semanticCommitTypeAll(chore)"
+  ],
   "timezone": "America/New_York",
-  "schedule": ["before 6am on monday"],
-  "labels": ["dependencies", "renovate"],
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "labels": [
+    "dependencies",
+    "renovate"
+  ],
   "dependencyDashboard": {
     "enabled": true,
     "title": "Dependency Dashboard"
@@ -13,7 +21,10 @@
   "rebaseWhen": "conflicted",
   "automerge": false,
   "platformAutomerge": false,
-  "enabledManagers": ["helmv3", "helm-values"],
+  "enabledManagers": [
+    "helmv3",
+    "helm-values"
+  ],
   "helm-values": {
     "managerFilePatterns": [
       "/^(apps|infra|media|monitoring)/.+/environments/.+/homelab\\.ya?ml$/"
@@ -23,69 +34,102 @@
   "packageRules": [
     {
       "description": "Majors need approval from the dependency dashboard (Kargo never crossed a major, constraints were ^N)",
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true,
-      "addLabels": ["major-update"]
+      "addLabels": [
+        "major-update"
+      ]
     },
     {
       "description": "Container images in values files use strict semver, like Kargo strictSemvers",
-      "matchManagers": ["helm-values"],
-      "matchDatasources": ["docker"],
+      "matchManagers": [
+        "helm-values"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
       "versioning": "semver"
     },
     {
       "description": "Kargo is being decommissioned; do not bump it",
-      "matchFileNames": ["apps/kargo/**", "charts/kargo/**", "charts/kargo-projects/**"],
+      "matchFileNames": [
+        "apps/kargo/**",
+        "charts/kargo/**",
+        "charts/kargo-projects/**"
+      ],
       "enabled": false
     },
     {
       "description": "Plex tags are <version>.<build>-<hash>; compare on the version only",
-      "matchPackageNames": ["plexinc/pms-docker"],
+      "matchPackageNames": [
+        "plexinc/pms-docker"
+      ],
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-[a-f0-9]+$"
     },
     {
       "description": "events and mediaz publish only sha-<commit> tags, which Renovate cannot order. Enable once they publish semver tags.",
-      "matchPackageNames": ["ghcr.io/kdwils/events", "ghcr.io/kasuboski/mediaz"],
+      "matchPackageNames": [
+        "ghcr.io/kdwils/events",
+        "ghcr.io/kasuboski/mediaz"
+      ],
       "enabled": false
     },
     {
       "description": "Kargo minor pin: blocky ^0.35.0",
-      "matchPackageNames": ["ghcr.io/0xerr0r/blocky"],
+      "matchPackageNames": [
+        "ghcr.io/0xerr0r/blocky"
+      ],
       "allowedVersions": "/^v?0\\.35\\./"
     },
     {
       "description": "Kargo minor pin: bluesky pds ^0.4.0",
-      "matchPackageNames": ["ghcr.io/bluesky-social/pds"],
+      "matchPackageNames": [
+        "ghcr.io/bluesky-social/pds"
+      ],
       "allowedVersions": "/^0\\.4\\./"
     },
     {
-      "description": "Kargo calver pin: cloudflared ^2026.0.0",
-      "matchPackageNames": ["cloudflare/cloudflared"],
+      "description": "Kargo calver pin: cloudflared ^2026.0.0. Bumps stop at the year rollover; widen this on purpose in January.",
+      "matchPackageNames": [
+        "cloudflare/cloudflared"
+      ],
       "allowedVersions": "/^2026\\./"
     },
     {
       "description": "Kargo minor pin: cilium ~1.20.0",
-      "matchPackageNames": ["cilium"],
-      "allowedVersions": "/^1\\.20\\./"
+      "allowedVersions": "/^1\\.20\\./",
+      "matchDepNames": [
+        "cilium"
+      ]
     },
     {
       "description": "Kargo pin: envoy-gateway ^1.10.0",
-      "matchPackageNames": ["gateway-helm"],
-      "allowedVersions": ">=1.10.0 <2.0.0"
+      "allowedVersions": ">=1.10.0 <2.0.0",
+      "matchDepNames": [
+        "gateway-helm"
+      ]
     },
     {
       "description": "pocket-id was allowed prereleases (^3.0.0-0)",
-      "matchPackageNames": ["ghcr.io/pocket-id/pocket-id"],
+      "matchPackageNames": [
+        "ghcr.io/pocket-id/pocket-id"
+      ],
       "ignoreUnstable": false
     },
     {
       "description": "Security-critical apps: manual review only",
-      "matchPackageNames": ["vaultwarden/server", "ghcr.io/pocket-id/pocket-id"],
-      "addLabels": ["security-critical"],
-      "automerge": false
+      "matchPackageNames": [
+        "vaultwarden/server",
+        "ghcr.io/pocket-id/pocket-id"
+      ],
+      "addLabels": [
+        "security-critical"
+      ]
     },
     {
-      "description": "Critical infra: manual review only",
+      "description": "Critical infra: label for review. Promoter PRs are merged by hand, which is the actual gate.",
       "matchFileNames": [
         "infra/**",
         "charts/cilium/**",
@@ -94,30 +138,57 @@
         "charts/sealedsecrets/**",
         "charts/gitops-promoter/**"
       ],
-      "addLabels": ["critical-infra"],
-      "automerge": false
+      "addLabels": [
+        "critical-infra"
+      ]
     },
     {
       "description": "Blog dev and prod move together",
-      "matchPackageNames": ["ghcr.io/kdwils/blog"],
+      "matchPackageNames": [
+        "ghcr.io/kdwils/blog"
+      ],
       "groupName": "blog"
     },
     {
       "description": "homelab-chart bumps change the helm.sh/chart label in every pod template, so every pod on the shared chart restarts. One PR for all aliases, never automerged.",
-      "matchPackageNames": ["homelab-chart"],
       "groupName": "homelab-chart",
-      "addLabels": ["homelab-chart", "restarts-all-pods"],
-      "automerge": false,
+      "addLabels": [
+        "homelab-chart",
+        "restarts-all-pods"
+      ],
       "prBodyNotes": [
         "**Cost:** merging this restarts every pod that uses the shared homelab-chart (the `helm.sh/chart` label is in every pod template). Merge at a quiet time and promote the hydrated PRs deliberately."
+      ],
+      "matchDepNames": [
+        "homelab-chart"
       ]
     },
     {
-      "description": "Upstream charts: group minor and patch per week, excluding critical infra which stays separate",
-      "matchManagers": ["helmv3"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchPackageNames": ["!homelab-chart", "!cilium", "!gateway-helm", "!argo-cd"],
-      "groupName": "helm charts"
+      "description": "Upstream charts: group minor and patch weekly, excluding critical infra, storage and databases which stay separate",
+      "matchManagers": [
+        "helmv3"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "helm charts",
+      "matchDepNames": [
+        "!homelab-chart",
+        "!cilium",
+        "!gateway-helm",
+        "!argo-cd",
+        "!sealed-secrets",
+        "!cloudnative-pg",
+        "!longhorn",
+        "!cert-manager",
+        "!metallb",
+        "!gitops-promoter"
+      ]
     }
+  ],
+  "ignorePaths": [
+    "docs/**",
+    "**/node_modules/**"
   ]
 }

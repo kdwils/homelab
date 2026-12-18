@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate renovate.json
-        run: npx --yes --package renovate@latest -- renovate-config-validator --strict renovate.json
+        run: npx --yes --package renovate@45.43.1 -- renovate-config-validator --strict renovate.json
