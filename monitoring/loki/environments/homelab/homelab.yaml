@@ -2,6 +2,9 @@ loki:
   deploymentMode: SingleBinary
   loki:
     auth_enabled: false
+    podSecurityContext:
+      # Chart default adds fsGroupChangePolicy on kube >= 1.23; null keeps the pod template as it is today.
+      fsGroupChangePolicy: null
     commonConfig:
       replication_factor: 1
     schemaConfig:
@@ -61,6 +64,9 @@ loki:
       enabled: true
       storageClass: longhorn
       size: 20Gi
+      # Keep PVCs when the StatefulSet is deleted or scaled. The chart enables auto-delete on
+      # kube >= 1.23 (the hydrator renders with the cluster version), which Kargo never did.
+      enableStatefulSetAutoDeletePVC: false
   backend:
     replicas: 0
   read:

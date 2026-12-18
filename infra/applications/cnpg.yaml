@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: cnpg
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: cnpg:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: cnpg
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/cnpg/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/cnpg
+      targetRevision: main
+      helm:
+        releaseName: cnpg
+        valueFiles:
+          - ../../infra/cnpg/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/cnpg
+      path: cnpg
+    hydrateTo:
+      targetBranch: environments/cnpg-next
   project: infra
   syncPolicy:
     automated:

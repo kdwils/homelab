@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: headlamp
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: headlamp:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: headlamp
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/headlamp/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/headlamp
+      targetRevision: main
+      helm:
+        releaseName: headlamp
+        valueFiles:
+          - ../../infra/headlamp/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/headlamp
+      path: headlamp
+    hydrateTo:
+      targetBranch: environments/headlamp-next
   project: infra
   syncPolicy:
     automated:

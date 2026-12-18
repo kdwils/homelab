@@ -40,26 +40,6 @@ spec:
         releaseName: cloudflared
         outPath: ./target/infra/cloudflared/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-longhorn
-      config:
-        path: ./source/charts/longhorn
-        valuesFiles:
-          - ./source/infra/longhorn/environments/homelab/homelab.yaml
-        namespace: longhorn-system
-        releaseName: longhorn
-        outPath: ./target/infra/longhorn/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
-      as: render-metallb
-      config:
-        path: ./source/charts/metallb
-        valuesFiles:
-          - ./source/infra/metallb/environments/homelab/homelab.yaml
-        namespace: metallb-system
-        releaseName: metallb
-        outPath: ./target/infra/metallb/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
       as: render-cilium
       config:
         path: ./source/charts/cilium
@@ -80,54 +60,6 @@ spec:
         outPath: ./target/infra/sealedsecrets/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-kyverno
-      config:
-        path: ./source/charts/kyverno
-        valuesFiles:
-          - ./source/infra/kyverno/environments/homelab/homelab.yaml
-        namespace: kyverno
-        releaseName: kyverno
-        outPath: ./target/infra/kyverno/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
-      as: render-kyverno-policies
-      config:
-        path: ./source/charts/kyverno-policies
-        valuesFiles:
-          - ./source/infra/kyverno-policies/environments/homelab/homelab.yaml
-        namespace: kyverno
-        releaseName: kyverno-policies
-        outPath: ./target/infra/kyverno-policies/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-vpa
-      config:
-        path: ./source/charts/vpa
-        valuesFiles:
-          - ./source/infra/vpa/environments/homelab/homelab.yaml
-        namespace: kube-system
-        releaseName: vpa
-        outPath: ./target/infra/vpa/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
-      as: render-headlamp
-      config:
-        path: ./source/charts/headlamp
-        valuesFiles:
-          - ./source/infra/headlamp/environments/homelab/homelab.yaml
-        namespace: headlamp
-        releaseName: headlamp
-        outPath: ./target/infra/headlamp/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
-      as: render-tailscale
-      config:
-        path: ./source/charts/tailscale
-        valuesFiles:
-          - ./source/infra/tailscale/environments/homelab/homelab.yaml
-        namespace: tailscale
-        releaseName: tailscale
-        outPath: ./target/infra/tailscale/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-argocd
       config:
         path: ./source/charts/argocd
@@ -138,24 +70,6 @@ spec:
         outPath: ./target/infra/argocd/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-envoy-proxy-bouncer
-      config:
-        path: ./source/charts/envoy-proxy-bouncer
-        valuesFiles:
-          - ./source/monitoring/envoy-proxy-bouncer/environments/homelab/homelab.yaml
-        namespace: crowdsec
-        releaseName: envoy-proxy-bouncer
-        outPath: ./target/monitoring/envoy-proxy-bouncer/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-crowdsec
-      config:
-        path: ./source/charts/crowdsec
-        valuesFiles:
-          - ./source/monitoring/crowdsec/environments/homelab/homelab.yaml
-        namespace: crowdsec
-        releaseName: crowdsec
-        outPath: ./target/monitoring/crowdsec/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-kargo
       config:
         path: ./source/charts/kargo
@@ -164,53 +78,6 @@ spec:
         namespace: kargo
         releaseName: kargo
         outPath: ./target/apps/kargo/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-kube-prometheus-stack
-      config:
-        path: ./source/charts/kube-prometheus-stack
-        valuesFiles:
-          - ./source/monitoring/kube-prometheus-stack/environments/homelab/homelab.yaml
-        namespace: monitoring
-        releaseName: kube-prometheus-stack
-        outPath: ./target/monitoring/kube-prometheus-stack/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
-      as: render-tempo
-      config:
-        path: ./source/charts/tempo
-        valuesFiles:
-          - ./source/monitoring/tempo/environments/homelab/homelab.yaml
-        namespace: monitoring
-        releaseName: tempo
-        outPath: ./target/monitoring/tempo/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-loki
-      config:
-        path: ./source/charts/loki
-        valuesFiles:
-          - ./source/monitoring/loki/environments/homelab/homelab.yaml
-        namespace: monitoring
-        releaseName: loki
-        outPath: ./target/monitoring/loki/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-alloy
-      config:
-        path: ./source/charts/alloy
-        valuesFiles:
-          - ./source/monitoring/alloy/environments/homelab/homelab.yaml
-        namespace: monitoring
-        releaseName: alloy
-        outPath: ./target/monitoring/alloy/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-cnpg
-      config:
-        path: ./source/charts/cnpg
-        valuesFiles:
-          - ./source/infra/cnpg/environments/homelab/homelab.yaml
-        namespace: cnpg
-        releaseName: cnpg
-        outPath: ./target/infra/cnpg/environments/homelab/manifest.yaml
-        includeCRDs: true
     - uses: helm-template
       as: render-blocky
       config:

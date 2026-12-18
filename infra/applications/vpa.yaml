@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: vpa
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: vpa:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: kube-system
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/vpa/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/vpa
+      targetRevision: main
+      helm:
+        releaseName: vpa
+        valueFiles:
+          - ../../infra/vpa/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/vpa
+      path: vpa
+    hydrateTo:
+      targetBranch: environments/vpa-next
   project: infra
   syncPolicy:
     automated:

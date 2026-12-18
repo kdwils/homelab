@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: longhorn
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: longhorn-system:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: longhorn-system
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/longhorn/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/longhorn
+      targetRevision: main
+      helm:
+        releaseName: longhorn
+        valueFiles:
+          - ../../infra/longhorn/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/longhorn
+      path: longhorn
+    hydrateTo:
+      targetBranch: environments/longhorn-next
   project: infra
   syncPolicy:
     automated:

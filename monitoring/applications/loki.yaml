@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: loki
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: loki:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: monitoring
     server: "https://kubernetes.default.svc"
-  source:
-    path: monitoring/loki/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/loki
+      targetRevision: main
+      helm:
+        releaseName: loki
+        valueFiles:
+          - ../../monitoring/loki/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/loki
+      path: loki
+    hydrateTo:
+      targetBranch: environments/loki-next
   project: monitoring
   syncPolicy:
     automated:
