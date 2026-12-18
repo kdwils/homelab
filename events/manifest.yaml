@@ -1,0 +1,238 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: events
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: events-0.3.2
+  name: events
+spec:
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: envoy-gateway-system
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: events
+      app.kubernetes.io/name: events
+  policyTypes:
+    - Ingress
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: events
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: events-0.3.2
+  name: events
+---
+apiVersion: v1
+data:
+  config.yaml: |
+    logLevel: info
+    server:
+      port: 8080
+    db:
+      file: /data/events.duckdb
+    nats:
+      host: nats.int.kyledev.co
+      secure: true
+      enabled: false
+      jetstream:
+        enabled: true
+        streams:
+          - name: "events"
+            subjects:
+              - "events.*"
+            storage: "file"
+        consumers:
+          - name: "events"
+            streamName: "events"
+            ackPolicy: "explicit"
+            deliverPolicy: "new"
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: events
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: events-0.3.2
+  name: config
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: events
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: events-0.3.2
+  name: events-data-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: events
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: events-0.3.2
+  name: events
+spec:
+  ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/name: events
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: events
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: events-0.3.2
+  name: events
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: events
+      app.kubernetes.io/name: events
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: events
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: events
+        app.kubernetes.io/version: 1.16.0
+        helm.sh/chart: events-0.3.2
+    spec:
+      containers:
+        - args:
+            - serve
+            - --config=/app/config.yaml
+          image: ghcr.io/kdwils/events:sha-d587b55caaf44eb4aeada510069b29ae6baed656
+          imagePullPolicy: IfNotPresent
+          name: events
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - mountPath: /data
+              name: pvc-events-data-pvc
+              readOnly: false
+            - mountPath: /app/config.yaml
+              name: configmap-config
+              readOnly: true
+              subPath: config.yaml
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      serviceAccountName: events
+      volumes:
+        - name: pvc-events-data-pvc
+          persistentVolumeClaim:
+            claimName: events-data-pvc
+        - configMap:
+            name: config
+          name: configmap-config
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: events
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: events-0.3.2
+  name: events
+spec:
+  hostnames:
+    - events.int.kyledev.co
+    - events.ts.kyledev.co
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: homelab
+      namespace: envoy-gateway-system
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: events
+          port: 8080
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  labels:
+    app.kubernetes.io/instance: events
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: events
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: events-0.3.2
+  name: events
+spec:
+  resourcePolicy:
+    containerPolicies:
+      - containerName: '*'
+        controlledResources:
+          - cpu
+          - memory
+        controlledValues: RequestsAndLimits
+        maxAllowed:
+          cpu: 500m
+          memory: 512Mi
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: events
+  updatePolicy:
+    updateMode: InPlace
