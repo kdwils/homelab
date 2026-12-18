@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: prowlarr
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: prowlarr:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: media
     server: "https://kubernetes.default.svc"
-  source:
-    path: media/prowlarr/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: prowlarr
+        valueFiles:
+          - ../../media/prowlarr/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/prowlarr
+      path: prowlarr
+    hydrateTo:
+      targetBranch: environments/prowlarr-next
   project: media
   syncPolicy:
     automated:

@@ -39,24 +39,6 @@ spec:
         releaseName: overseerr
         outPath: ./target/media/seerr/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-prowlarr
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/prowlarr/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: prowlarr
-        outPath: ./target/media/prowlarr/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-bazarr
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/bazarr/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: bazarr
-        outPath: ./target/media/bazarr/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-radarr
       config:
         path: ./source/charts/homelab
@@ -211,24 +193,6 @@ spec:
         outPath: ./target/infra/argocd/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-byparr
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/byparr/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: byparr
-        outPath: ./target/media/byparr/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-flaresolverr
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/flaresolverr/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: flaresolverr
-        outPath: ./target/media/flaresolverr/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-plex
       config:
         path: ./source/charts/homelab
@@ -329,15 +293,6 @@ spec:
         namespace: coder
         releaseName: coder
         outPath: ./target/apps/coder/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-mediaz
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/mediaz/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: mediaz
-        outPath: ./target/media/mediaz/environments/homelab/manifest.yaml
     - uses: helm-template
       as: render-vaultwarden
       config:

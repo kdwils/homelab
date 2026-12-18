@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: mediaz
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: mediaz:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: media
     server: "https://kubernetes.default.svc"
-  source:
-    path: media/mediaz/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: mediaz
+        valueFiles:
+          - ../../media/mediaz/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/mediaz
+      path: mediaz
+    hydrateTo:
+      targetBranch: environments/mediaz-next
   project: media
   syncPolicy:
     automated:
