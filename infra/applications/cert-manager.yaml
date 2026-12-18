@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: cert-manager
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: cert-manager:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: cert-manager
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/cert-manager/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/cert-manager
+      targetRevision: main
+      helm:
+        releaseName: cert-manager
+        valueFiles:
+          - ../../infra/cert-manager/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/cert-manager
+      path: cert-manager
+    hydrateTo:
+      targetBranch: environments/cert-manager-next
   project: infra
   syncPolicy:
     automated:
