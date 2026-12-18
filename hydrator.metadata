@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "ea639dcae05b16982f0f112f99650979a1147060",
+  "drySha": "7bd1ff973b19b92049ddf7c12f4f46184e02a511",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T16:24:49Z",
-  "subject": "Merge pull request #2346 from kdwils/chore/promoter-remove-tempo-coder",
-  "body": "chore: remove undeployed tempo and coder from promotion\n"
+  "date": "2026-12-18T17:09:39Z",
+  "subject": "Merge pull request #2353 from kdwils/feat/self-hosted-renovate",
+  "body": "feat: self-host Renovate as an in-cluster CronJob\n"
 }
