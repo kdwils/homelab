@@ -64,3 +64,10 @@ renovate:
   extraVolumeMounts:
     - name: tmp
       mountPath: /tmp
+
+homelab:
+  sealedsecrets:
+    - name: renovate-token
+      namespace: renovate
+      data:
+        RENOVATE_TOKEN: AgATcyaxxhlZvVSUVO0fH4+JLBkWjTse719eqlNaZCDsTb3RZ76oaG8T41VLcpkxC46uDHD9QnOUssQXMaaNPmj0zfuxOLhhIsozLDAldUBQ55oKciK+/vTz9PKD6Ss4GAkQDxsCUKZOkfiyZ5eT2B67a/39/4sz2rUPY2ZvvBt/pXhfK09fQHjntUB2eWt5W8NAivw9QuUN6nCJF35OE9vWOrO4KTCe0CWS/YjZcM4hqIjVVP642ci0nERfNsBFgJjKEqTql/qDzoWBrOfE8bJgisOcCRlc13wh0y7PLRJkkwaGG42m/o2HblmTJkFXAwHyaz2oGAJsjbjud/Ed47zjfDBYnxyvM3SfKVspj/AYpqY6zQ1jHqFzS5Q5Hco5B4QFFL0VCA9FDeHLgKNFAoJDwn3Sel9MhnAcE5BG+WCcWW4oHAONthkQ4LsR3vdlKwGOgLOVQeWdEArNJWFD3VTws9pI+BkMBJlcOVEgTu6Esou3l7UkUPK75QLSqabNvq2hu8q8260srHsZ9rVgIsVyHGX/2X8dh80rw5mdUcJNFr4dwNw8PMYhRMAge/DYNbEZul26os0l2XelbGyPoDVZHUWHb7SjGYQHL2M8kYV/H+2M6bFso9YazrVT/xmIw+aRuw7Zi2tf2CBsonoj0+2DUYKc+zwZEmqYf4NSxj5Md9S01ezBLyXEDYE7HmQdvo1HmKkJom5gvbVu7jHICEXKnPEHhGbf81Cp80s+EBT0Gi+4cXbUQjYbJpTCSMxlq6K6znljbJezOGkf2qJ8yyI/8A1adlGEcv69HUQEyQrDQkcQ6z6+SPJH50WnVsk=
