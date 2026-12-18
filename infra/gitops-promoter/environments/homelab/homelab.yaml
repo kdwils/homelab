@@ -130,3 +130,5 @@ promotion:
       autoMerge: false
     - name: blocky
       autoMerge: false
+    - name: envoy-gateway
+      autoMerge: false

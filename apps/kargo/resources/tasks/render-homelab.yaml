@@ -21,6 +21,16 @@ spec:
           - branch: ${{ vars.targetBranch }}
             path: ./target
     - uses: helm-template
+<<<<<<< HEAD
+      as: render-cloudflared
+      config:
+        path: ./source/charts/homelab
+        valuesFiles:
+          - ./source/infra/cloudflared/environments/homelab/homelab.yaml
+        namespace: cloudflared
+        releaseName: cloudflared
+        outPath: ./target/infra/cloudflared/environments/homelab/manifest.yaml
+=======
       as: render-envoy-gateway
       config:
         path: ./source/charts/envoy-gateway
@@ -30,6 +40,7 @@ spec:
         releaseName: envoy-gateway
         outPath: ./target/infra/envoy-gateway/environments/homelab/manifest.yaml
         includeCRDs: true
+>>>>>>> origin/main
     - uses: helm-template
       as: render-cilium
       config:
