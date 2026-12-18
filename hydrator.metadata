@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "735c70ed94b73de389dad7fde8d6f96cdd3261c1",
+  "drySha": "dfc6b93435af8ec4debce31782ffae8f50c50972",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:46:40Z",
-  "subject": "Merge pull request #2308 from kdwils/feat/hydrate-wave3",
-  "body": "feat: hydrate and promote wave 3 (14 wrapper charts) with GitOps Promoter\n"
+  "date": "2026-12-18T17:25:26Z",
+  "subject": "chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.43.1 (#2357)",
+  "body": "Co-authored-by: Renovate <renovate@whitesourcesoftware.com>\n"
 }
