@@ -119,15 +119,6 @@ spec:
         releaseName: tempo
         outPath: ./target/monitoring/tempo/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-loki
-      config:
-        path: ./source/charts/loki
-        valuesFiles:
-          - ./source/monitoring/loki/environments/homelab/homelab.yaml
-        namespace: monitoring
-        releaseName: loki
-        outPath: ./target/monitoring/loki/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-kube-vip
       config:
         path: ./source/charts/homelab

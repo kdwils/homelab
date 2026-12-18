@@ -116,3 +116,5 @@ promotion:
       autoMerge: false
     - name: alloy
       autoMerge: false
+    - name: loki
+      autoMerge: false
