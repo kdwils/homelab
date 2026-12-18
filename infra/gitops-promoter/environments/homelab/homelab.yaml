@@ -136,3 +136,5 @@ promotion:
       autoMerge: false
     - name: argocd
       autoMerge: false
+    - name: cilium
+      autoMerge: false

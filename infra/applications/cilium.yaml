@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: cilium
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: cilium:main
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: kube-system
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/cilium/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/cilium
+      targetRevision: main
+      helm:
+        releaseName: cilium
+        valueFiles:
+          - ../../infra/cilium/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/cilium
+      path: cilium
+    hydrateTo:
+      targetBranch: environments/cilium-next
   project: infra
   syncPolicy:
     automated:
