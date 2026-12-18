@@ -135,4 +135,3 @@ homelab-envoy-proxy-bouncer:
       - pocketid
       - vaultwarden
       - envoy-gateway-system
-      - promoter-system
