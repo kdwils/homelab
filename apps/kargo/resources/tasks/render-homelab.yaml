@@ -91,15 +91,6 @@ spec:
         outPath: ./target/infra/argocd/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-envoy-proxy-bouncer
-      config:
-        path: ./source/charts/envoy-proxy-bouncer
-        valuesFiles:
-          - ./source/monitoring/envoy-proxy-bouncer/environments/homelab/homelab.yaml
-        namespace: crowdsec
-        releaseName: envoy-proxy-bouncer
-        outPath: ./target/monitoring/envoy-proxy-bouncer/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-kargo
       config:
         path: ./source/charts/kargo

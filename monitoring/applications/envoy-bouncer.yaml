@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: envoy-bouncer
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: envoy-proxy-bouncer:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: crowdsec
     server: "https://kubernetes.default.svc"
-  source:
-    path: monitoring/envoy-proxy-bouncer/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/envoy-proxy-bouncer
+      targetRevision: main
+      helm:
+        releaseName: envoy-proxy-bouncer
+        valueFiles:
+          - ../../monitoring/envoy-proxy-bouncer/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/envoy-bouncer
+      path: envoy-bouncer
+    hydrateTo:
+      targetBranch: environments/envoy-bouncer-next
   project: monitoring
   syncPolicy:
     automated:

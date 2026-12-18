@@ -112,3 +112,5 @@ promotion:
       autoMerge: false
     - name: crowdsec
       autoMerge: false
+    - name: envoy-bouncer
+      autoMerge: false
