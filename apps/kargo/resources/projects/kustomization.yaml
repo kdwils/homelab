@@ -4,7 +4,6 @@ resources:
   - argocd.yaml
   - bazarr.yaml
   - blocky.yaml
-  - bluesky.yaml
   - byparr.yaml
   - cert-manager.yaml
   - cloudflared.yaml
