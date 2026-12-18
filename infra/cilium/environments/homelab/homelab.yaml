@@ -12,6 +12,10 @@ cilium:
   kubeProxyReplacement: true
   bpf:
     masquerade: false
+  # Socket LB only in the host netns: Tailscale operator proxies DNAT forwarded packets to a ClusterIP,
+  # which socket LB in pod netns never translates (VPS -> blocky DNS timed out).
+  socketLB:
+    hostNamespaceOnly: true
 
   # Keep the pod CIDR k3s already allocated to each node (10.42.<n>.0/24),
   # so there is no re-IPing and flannel can be restored without changing subnets.
