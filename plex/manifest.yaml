@@ -1,0 +1,274 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: plex
+spec:
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: envoy-gateway-system
+        - podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: plex
+      app.kubernetes.io/name: plex
+  policyTypes:
+    - Ingress
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: plex
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: media
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Ti
+  storageClassName: nfs-client
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: plex-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 35Gi
+  volumeName: plex-pv
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: plex
+spec:
+  ports:
+    - name: pms
+      port: 32400
+      protocol: TCP
+      targetPort: 32400
+  selector:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/name: plex
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: plex
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: plex
+      app.kubernetes.io/name: plex
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: plex
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: plex
+        app.kubernetes.io/version: 1.16.0
+        helm.sh/chart: plex-0.3.2
+    spec:
+      containers:
+        - env:
+            - name: PLEX_TRANSCODER_TEMP
+              value: /transcode
+          envFrom:
+            - secretRef:
+                name: plex
+          image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
+          imagePullPolicy: IfNotPresent
+          name: plex
+          ports:
+            - containerPort: 32400
+              name: pms
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - mountPath: /movies
+              name: media
+              subPath: movies
+            - mountPath: /tv
+              name: media
+              subPath: tv
+            - mountPath: /config
+              name: plex
+              subPath: configs/plex
+            - mountPath: /transcode
+              name: transcode
+            - mountPath: /dev/dri
+              name: intel-gpu
+      nodeSelector:
+        kubernetes.io/hostname: w2
+      securityContext: {}
+      serviceAccountName: plex
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: media
+        - name: plex
+          persistentVolumeClaim:
+            claimName: plex-pvc
+        - emptyDir:
+            sizeLimit: 25Gi
+          name: transcode
+        - hostPath:
+            path: /dev/dri
+            type: Directory
+          name: intel-gpu
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: plex-int
+spec:
+  hostnames:
+    - plex.ts.kyledev.co
+    - plex.int.kyledev.co
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: homelab
+      namespace: envoy-gateway-system
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: plex
+          port: 32400
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: plex-public
+spec:
+  hostnames:
+    - plex.kyledev.co
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: homelab
+      namespace: envoy-gateway-system
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: plex
+          port: 32400
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: plex
+  namespace: media
+spec:
+  encryptedData:
+    PLEX_CLAIM: AgDIMCWv4S8Q9d9e4ZcIJ2EgWbYvBft7wvKHcuNUSBrk36WJv00rmxt+JAOLojYhWdQn8X8iOfhpzdUuPyRwfVuwA+vVlDGTgVS5DnS78QOk6W+d/6tbK/U1jGbuFbwMFkTU+r8UBWCOGcVYQRe2qiWkeXIwfBssZlyfw60/2CaUIGVMtTmbAruuM+/91XkaYOf30AU1uo3XK2PCO+iAoHu+u4WrW/AilMQEulpFPUDsdenC3e3KlISYfwAVf7csAdnqRmB3gW1gwxWviih7sjEYIGPK8wj0wWnYOWAAoO8DmCmFL8new2Z/bFkVIyXtSUU+RnZaXui7OxxuxVHFjYRVTHxcgr8/Nnv4onvNKFnGMR19EMfRH76WYKP6r9i7OYs0F7tzfkNmTxyM3RW6++ENxo2w0mvrxdBoCJMNXDUkQIc7xfLC5g0Jz6n2CDVFguly9sa7sCKc/eK+e1b7wcvSxtkbtFfzL361GEmHsWsi19MjEZDvyVEMvmTXuDEcG8mm/s1jQ6akZeDPZeQvYuM98AEKXuWSlzFOZAOKBB2LFNb9HnDICBk0UEf1QO6+XvzvEQbkg4CBHiuQdOV40Hn2gGGDKMz7rnOMCWIfuJF2WqmklMWhzhRwkMl/+y/bOzQ7dttKaR8KlSJwzYINijw4uVxOd0aEWHiRsYnab31yWGjPdNttv18l/ubsWhMU4bONfWAnj7T0vWXlZRdZS9VCkpIk0MwQ9kHVlQ==
+  template:
+    metadata:
+      name: plex
+      namespace: media
+    type: Opaque
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.2
+  name: plex
+spec:
+  extAuth:
+    bodyToExtAuth:
+      maxRequestBytes: 65536
+    grpc:
+      backendRefs:
+        - group: ""
+          kind: Service
+          name: homelab-envoy-proxy-bouncer
+          namespace: crowdsec
+          port: 8080
+          weight: 1
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: plex-public
