@@ -120,3 +120,5 @@ promotion:
       autoMerge: false
     - name: tempo
       autoMerge: false
+    - name: kube-prometheus-stack
+      autoMerge: false
