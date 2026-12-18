@@ -357,6 +357,16 @@ spec:
         outPath: ./target/infra/cert-manager/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
+      as: render-gitops-promoter
+      config:
+        path: ./source/charts/gitops-promoter
+        valuesFiles:
+          - ./source/infra/gitops-promoter/environments/homelab/homelab.yaml
+        namespace: promoter-system
+        releaseName: gitops-promoter
+        outPath: ./target/infra/gitops-promoter/environments/homelab/manifest.yaml
+        includeCRDs: true
+    - uses: helm-template
       as: render-cnpg
       config:
         path: ./source/charts/cnpg

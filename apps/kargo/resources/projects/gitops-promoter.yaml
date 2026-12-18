@@ -1,0 +1,83 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Project
+metadata:
+  name: gitops-promoter
+  annotations:
+    kargo.akuity.io/keep-namespace: "true"
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ProjectConfig
+metadata:
+  name: gitops-promoter
+  namespace: gitops-promoter
+spec:
+  promotionPolicies:
+    - stageSelector:
+        name: main
+      autoPromotionEnabled: true
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: gitops-promoter
+  namespace: gitops-promoter
+spec:
+  interval: "1h0m0s"
+  subscriptions:
+    - chart:
+        repoURL: https://argoproj-labs.github.io/gitops-promoter-helm/
+        name: gitops-promoter
+        semverConstraint: ">=0.0.0"
+    - git:
+        repoURL: https://github.com/kdwils/homelab.git
+        branch: main
+        includePaths:
+          - glob:infra/gitops-promoter/environments/**
+          - glob:charts/gitops-promoter/**
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: main
+  namespace: gitops-promoter
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: gitops-promoter
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      vars:
+        - name: gitRepo
+          value: https://github.com/kdwils/homelab
+        - name: targetBranch
+          value: main
+        - name: warehouse
+          value: gitops-promoter
+      steps:
+        - task:
+            name: git-ops-clone
+            kind: ClusterPromotionTask
+        - task:
+            name: helm-update-single-chart
+            kind: ClusterPromotionTask
+          vars:
+            - name: chartPath
+              value: charts/gitops-promoter
+            - name: chartRepo
+              value: https://argoproj-labs.github.io/gitops-promoter-helm/
+            - name: chartName
+              value: gitops-promoter
+        - task:
+            name: git-ops-commit-pr
+            kind: ClusterPromotionTask
+          vars:
+            - name: commitMessage
+              value: |
+                Update gitops-promoter chart dependencies
+            - name: prTitle
+              value: "Update gitops-promoter chart dependencies"
+            - name: prDescription
+              value: Update gitops-promoter chart dependencies

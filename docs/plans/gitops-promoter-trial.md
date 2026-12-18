@@ -8,7 +8,7 @@ No cron. Triggers are events: the GitHub App webhook (push to `-next`) enqueues 
 - One `PromotionStrategy` + `DependentsSuccessfulCommitStatus` per app, one environment each: branch `environments/<app>` (active), `environments/<app>-next` (proposed). Matches the current hydrator naming, no rename needed.
 - Everything lives in `promoter-system`: controller, `ScmProvider`, `GitRepository`, the App key Secret, strategies. Rendered by `charts/gitops-promoter` from `infra/gitops-promoter/environments/homelab/homelab.yaml` (`promotion.apps` list).
 - `autoMerge: false` everywhere to start. PRs are opened and kept current; merge by hand.
-- `gitops-promoter` itself is hydrated by Argo CD (Application `infra/applications/gitops-promoter.yaml`) but is **not** promoted by itself; merge its own PR manually.
+- `gitops-promoter` itself is a normal Kargo-managed Pattern A2 app (bootstrap): Kargo project `apps/kargo/resources/projects/gitops-promoter.yaml`, a `render-gitops-promoter` step in `render-homelab`, Application on `targetRevision: homelab`. The controller must not be deployed through the PRs it opens. Remove it from Kargo only when everything else has left Kargo, and then hydrate it with a manually merged PR.
 
 ## Known constraints (verified in v0.51.0 source and docs)
 - Merges with a merge commit only (`MergeMethod: "merge"`, roadmap #673 for squash). The squash decision from Step 4 does not apply; merge commits sync cleanly (Step 4).
@@ -26,8 +26,8 @@ No cron. Triggers are events: the GitHub App webhook (push to `-next`) enqueues 
 5. Then set `promotion.enabled: true` and the `appID` in the values file.
 
 ## Rollout
-1. Merge this PR to `main`. Hydrator creates `environments/gitops-promoter-next`; merge its PR by hand (as blog-dev, Step 3). Controller and CRDs come up; `promotion.enabled` is still false.
-2. Do owner actions 1-3, set `promotion.enabled: true`, merge, merge the hydrated PR.
+1. Merge this PR to `main`. `homelab-project` renders the app and Kargo opens a PR against `homelab`; merge it. Argo CD syncs the controller, CRDs, the sealed App key and the `blog-dev` strategy.
+2. Do owner actions 1-3 before the first PR is expected.
 3. Make a trivial `blog-dev` change. Expect: `-next` update, then a Promoter PR within seconds (with webhook) or <=5m (without).
 4. Merge it by hand. Check Argo CD sync and that `-next` still exists afterwards.
 5. If good: add apps to `promotion.apps` one at a time as they move to the hydrator (Step 8), and remove `homelabctl` work.

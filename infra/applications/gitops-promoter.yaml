@@ -9,22 +9,13 @@ spec:
   destination:
     namespace: promoter-system
     server: "https://kubernetes.default.svc"
-  # Hydrated by Argo CD, but deliberately not promoted by GitOps Promoter itself:
-  # the PR from environments/gitops-promoter-next is merged by hand.
-  sourceHydrator:
-    drySource:
-      repoURL: "https://github.com/kdwils/homelab"
-      path: charts/gitops-promoter
-      targetRevision: main
-      helm:
-        releaseName: gitops-promoter
-        valueFiles:
-          - ../../infra/gitops-promoter/environments/homelab/homelab.yaml
-    syncSource:
-      targetBranch: environments/gitops-promoter
-      path: gitops-promoter
-    hydrateTo:
-      targetBranch: environments/gitops-promoter-next
+  # Rendered by Kargo (render-homelab) like the other infra components, so the
+  # controller that promotes hydrated PRs is not itself promoted by them.
+  source:
+    path: infra/gitops-promoter/environments/homelab
+    repoURL: "https://github.com/kdwils/homelab"
+    targetRevision: homelab
+  sources: []
   project: infra
   syncPolicy:
     automated:
