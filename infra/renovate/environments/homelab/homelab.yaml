@@ -3,7 +3,7 @@ renovate:
   image:
     registry: ghcr.io
     repository: renovatebot/renovate
-    tag: 45.43.0
+    tag: 45.43.1
 
   cronjob:
     # Hourly so dashboard checkboxes, rebases and the Monday-morning schedule in renovate.json are
