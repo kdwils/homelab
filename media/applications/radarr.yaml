@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: radarr
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: radarr:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: media
     server: "https://kubernetes.default.svc"
-  source:
-    path: media/radarr/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: radarr
+        valueFiles:
+          - ../../media/radarr/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/radarr
+      path: radarr
+    hydrateTo:
+      targetBranch: environments/radarr-next
   project: media
   syncPolicy:
     automated:

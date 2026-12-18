@@ -38,19 +38,26 @@ kind: Application
 metadata:
   name: blog-prod
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: blog:prod
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: blog
     server: "https://kubernetes.default.svc"
-  source:
-    path: apps/blog/environments/prod
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: blog
+        valueFiles:
+          - ../../apps/blog/environments/prod/homelab.yaml
+    syncSource:
+      targetBranch: environments/blog-prod
+      path: blog-prod
+    hydrateTo:
+      targetBranch: environments/blog-prod-next
   project: apps
   syncPolicy:
     automated:

@@ -39,33 +39,6 @@ spec:
         releaseName: overseerr
         outPath: ./target/media/seerr/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-radarr
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/radarr/environments/homelab/homelab.yaml
-        namespace: radarr
-        releaseName: radarr
-        outPath: ./target/media/radarr/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-sonarr
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/sonarr/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: sonarr
-        outPath: ./target/media/sonarr/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-blog-prod
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/blog/environments/prod/homelab.yaml
-        namespace: blog
-        releaseName: blog
-        outPath: ./target/apps/blog/environments/prod/manifest.yaml
-    - uses: helm-template
       as: render-nats
       config:
         path: ./source/charts/nats
@@ -201,15 +174,6 @@ spec:
         namespace: media
         releaseName: plex
         outPath: ./target/media/plex/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-transmission
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/transmission/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: transmission
-        outPath: ./target/media/transmission/environments/homelab/manifest.yaml
     - uses: helm-template
       as: render-envoy-proxy-bouncer
       config:

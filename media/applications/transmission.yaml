@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: transmission
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: sonarr:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: media
     server: "https://kubernetes.default.svc"
-  source:
-    path: media/transmission/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: transmission
+        valueFiles:
+          - ../../media/transmission/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/transmission
+      path: transmission
+    hydrateTo:
+      targetBranch: environments/transmission-next
   project: media
   syncPolicy:
     automated:
