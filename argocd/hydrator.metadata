@@ -1,0 +1,7 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "b00d3841d02c37b8185b71a85c3c52df16ddfab0",
+  "commands": [
+    "helm template argocd . --namespace argocd --values ./infra/argocd/environments/homelab/homelab.yaml --include-crds"
+  ]
+}
