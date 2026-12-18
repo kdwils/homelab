@@ -10317,6 +10317,16 @@ spec:
     name: blog-dev
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: cert-manager
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: cert-manager
+---
+apiVersion: promoter.argoproj.io/v1alpha1
 kind: GitRepository
 metadata:
   name: homelab
@@ -10374,6 +10384,22 @@ spec:
     group: promoter.argoproj.io
     kind: DependentsSuccessfulCommitStatus
     name: blog-dev
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: cert-manager
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/cert-manager
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: cert-manager
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: ScmProvider
