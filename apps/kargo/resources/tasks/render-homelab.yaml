@@ -128,15 +128,6 @@ spec:
         releaseName: loki
         outPath: ./target/monitoring/loki/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-alloy
-      config:
-        path: ./source/charts/alloy
-        valuesFiles:
-          - ./source/monitoring/alloy/environments/homelab/homelab.yaml
-        namespace: monitoring
-        releaseName: alloy
-        outPath: ./target/monitoring/alloy/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-kube-vip
       config:
         path: ./source/charts/homelab

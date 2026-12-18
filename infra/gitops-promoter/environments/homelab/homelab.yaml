@@ -114,3 +114,5 @@ promotion:
       autoMerge: false
     - name: envoy-bouncer
       autoMerge: false
+    - name: alloy
+      autoMerge: false
