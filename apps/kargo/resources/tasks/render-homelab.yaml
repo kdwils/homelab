@@ -21,24 +21,6 @@ spec:
           - branch: ${{ vars.targetBranch }}
             path: ./target
     - uses: helm-template
-      as: render-pocketid
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/pocketid/environments/homelab/homelab.yaml
-        namespace: pocketid
-        releaseName: pocketid
-        outPath: ./target/apps/pocketid/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-seerr
-      config:
-        path: ./source/charts/seerr
-        valuesFiles:
-          - ./source/media/seerr/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: overseerr
-        outPath: ./target/media/seerr/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-nats
       config:
         path: ./source/charts/nats
@@ -165,15 +147,6 @@ spec:
         releaseName: argocd
         outPath: ./target/infra/argocd/environments/homelab/manifest.yaml
         includeCRDs: true
-    - uses: helm-template
-      as: render-plex
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/media/plex/environments/homelab/homelab.yaml
-        namespace: media
-        releaseName: plex
-        outPath: ./target/media/plex/environments/homelab/manifest.yaml
     - uses: helm-template
       as: render-envoy-proxy-bouncer
       config:

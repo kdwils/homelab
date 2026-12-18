@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: plex
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: plex:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: media
     server: "https://kubernetes.default.svc"
-  source:
-    path: media/plex/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: plex
+        valueFiles:
+          - ../../media/plex/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/plex
+      path: plex
+    hydrateTo:
+      targetBranch: environments/plex-next
   project: media
   syncPolicy:
     automated:
