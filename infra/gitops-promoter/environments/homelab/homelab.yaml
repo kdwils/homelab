@@ -66,3 +66,13 @@ promotion:
       autoMerge: false
     - name: bluesky
       autoMerge: false
+    - name: bazarr
+      autoMerge: false
+    - name: byparr
+      autoMerge: false
+    - name: flaresolverr
+      autoMerge: false
+    - name: mediaz
+      autoMerge: false
+    - name: prowlarr
+      autoMerge: false
