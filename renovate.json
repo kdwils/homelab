@@ -53,15 +53,6 @@
       "versioning": "semver"
     },
     {
-      "description": "Kargo is being decommissioned; do not bump it",
-      "matchFileNames": [
-        "apps/kargo/**",
-        "charts/kargo/**",
-        "charts/kargo-projects/**"
-      ],
-      "enabled": false
-    },
-    {
       "description": "Plex tags are <version>.<build>-<hash>; compare on the version only",
       "matchPackageNames": [
         "plexinc/pms-docker"
