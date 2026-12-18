@@ -110,3 +110,5 @@ promotion:
       autoMerge: false
     - name: tailscale
       autoMerge: false
+    - name: crowdsec
+      autoMerge: false

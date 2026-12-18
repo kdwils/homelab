@@ -100,15 +100,6 @@ spec:
         releaseName: envoy-proxy-bouncer
         outPath: ./target/monitoring/envoy-proxy-bouncer/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-crowdsec
-      config:
-        path: ./source/charts/crowdsec
-        valuesFiles:
-          - ./source/monitoring/crowdsec/environments/homelab/homelab.yaml
-        namespace: crowdsec
-        releaseName: crowdsec
-        outPath: ./target/monitoring/crowdsec/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-kargo
       config:
         path: ./source/charts/kargo
