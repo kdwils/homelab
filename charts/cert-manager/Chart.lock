@@ -1,9 +1,9 @@
 dependencies:
 - name: cert-manager
   repository: https://charts.jetstack.io
-  version: v1.21.4
+  version: v1.22.0
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.2.0
-digest: sha256:433c43ae134810b5e2e7b8002697103be33f7e8166ced6bef2df1a0ac78e1e46
-generated: "2026-12-17T16:13:49.791723377Z"
+digest: sha256:25a1f007e4dcf6fac8d37bd18424ab892039a53b94764a23d75c945473832b74
+generated: "2026-12-17T21:14:16.103103405Z"
