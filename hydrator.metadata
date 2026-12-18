@@ -1,0 +1,7 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "e9ef6fce4391b0667f12524728315a20e7f788c5",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-18T14:44:52Z",
+  "subject": "feat(gitops-promoter): deploy GitOps Promoter with the Argo CD source hydrator (#2247)"
+}
