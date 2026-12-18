@@ -120,6 +120,8 @@ blocky:
       loadBalancerClass: tailscale
       annotations:
         tailscale.com/expose: "true"
+        # ACL only allows port 53 to tag:dns (the operator default would be tag:k8s)
+        tailscale.com/tags: "tag:dns"
       ports:
         - name: dns-udp
           port: 53
