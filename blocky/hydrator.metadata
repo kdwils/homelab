@@ -1,0 +1,7 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "950e3feb9be79e3ea20396127d3b74e476ea2227",
+  "commands": [
+    "helm template blocky . --namespace dns --values ./infra/blocky/environments/homelab/homelab.yaml --include-crds"
+  ]
+}
