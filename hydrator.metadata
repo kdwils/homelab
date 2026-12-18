@@ -1,7 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "943b0f5c6039613d8cd505574abc3ef4fa6a7640",
+  "drySha": "6d89cf47003545f668434fc82c4839832c57ec93",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:11:51Z",
-  "subject": "feat(cert-manager): hydrate and promote with GitOps Promoter; allow promoter-system through the bouncer ReferenceGrant (#2254)"
+  "date": "2026-12-18T17:33:22Z",
+  "subject": "chore(deps): update homelab-chart docker tag to v0.3.2 (#2358)",
+  "body": "Co-authored-by: Renovate <renovate@whitesourcesoftware.com>\n"
 }
