@@ -1,8 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "09793a2af1e7508f546216f4455171944b7ddb3d",
+  "drySha": "630f2d96e0a2364bfd3f6284346a79d341ee2214",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T16:05:08Z",
-  "subject": "Merge pull request #2339 from kdwils/feat/promoter-cilium",
-  "body": "feat: hydrate and promote cilium with GitOps Promoter\n"
+  "date": "2026-12-18T18:36:56Z",
+  "subject": "cilium: socketLB hostNamespaceOnly for tailscale proxies"
 }
