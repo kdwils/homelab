@@ -1,7 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "943b0f5c6039613d8cd505574abc3ef4fa6a7640",
+  "drySha": "a4c8947ae764205d9e426c72e4de33c4aca09b31",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:11:51Z",
-  "subject": "feat(cert-manager): hydrate and promote with GitOps Promoter; allow promoter-system through the bouncer ReferenceGrant (#2254)"
+  "date": "2026-12-18T15:15:36Z",
+  "subject": "feat(gitops-promoter): promote gitops-promoter with its own PromotionStrategy (#2256)"
 }
