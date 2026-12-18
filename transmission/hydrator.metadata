@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "ce9584f5f11bd74c41630ec183d1abdfc5b4cab2",
+  "drySha": "a75e80937beed12f7b0b82aa0dc925a79957c06c",
   "commands": [
     "helm template transmission . --namespace media --values ./media/transmission/environments/homelab/homelab.yaml --include-crds"
   ]
