@@ -1,0 +1,8 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "950e3feb9be79e3ea20396127d3b74e476ea2227",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-18T15:57:26Z",
+  "subject": "Merge pull request #2329 from kdwils/feat/promoter-sealedsecrets",
+  "body": "feat: hydrate and promote sealedsecrets with GitOps Promoter\n"
+}
