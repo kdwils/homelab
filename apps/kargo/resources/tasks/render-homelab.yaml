@@ -21,6 +21,16 @@ spec:
           - branch: ${{ vars.targetBranch }}
             path: ./target
     - uses: helm-template
+<<<<<<< HEAD
+      as: render-cloudflared
+      config:
+        path: ./source/charts/homelab
+        valuesFiles:
+          - ./source/infra/cloudflared/environments/homelab/homelab.yaml
+        namespace: cloudflared
+        releaseName: cloudflared
+        outPath: ./target/infra/cloudflared/environments/homelab/manifest.yaml
+=======
       as: render-envoy-gateway
       config:
         path: ./source/charts/envoy-gateway
@@ -30,15 +40,7 @@ spec:
         releaseName: envoy-gateway
         outPath: ./target/infra/envoy-gateway/environments/homelab/manifest.yaml
         includeCRDs: true
-    - uses: helm-template
-      as: render-cloudflared
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/infra/cloudflared/environments/homelab/homelab.yaml
-        namespace: cloudflared
-        releaseName: cloudflared
-        outPath: ./target/infra/cloudflared/environments/homelab/manifest.yaml
+>>>>>>> origin/main
     - uses: helm-template
       as: render-cilium
       config:
@@ -50,6 +52,7 @@ spec:
         outPath: ./target/infra/cilium/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
+<<<<<<< HEAD
       as: render-sealedsecrets
       config:
         path: ./source/charts/sealedsecrets
@@ -58,6 +61,16 @@ spec:
         namespace: kube-system
         releaseName: sealedsecrets
         outPath: ./target/infra/sealedsecrets/environments/homelab/manifest.yaml
+=======
+      as: render-argocd
+      config:
+        path: ./source/charts/argocd
+        valuesFiles:
+          - ./source/infra/argocd/environments/homelab/homelab.yaml
+        namespace: argocd
+        releaseName: argocd
+        outPath: ./target/infra/argocd/environments/homelab/manifest.yaml
+>>>>>>> origin/main
         includeCRDs: true
     - uses: helm-template
       as: render-kargo
@@ -69,15 +82,7 @@ spec:
         releaseName: kargo
         outPath: ./target/apps/kargo/environments/homelab/manifest.yaml
     - uses: helm-template
-      as: render-blocky
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/infra/blocky/environments/homelab/homelab.yaml
-        namespace: dns
-        releaseName: blocky
-        outPath: ./target/infra/blocky/environments/homelab/manifest.yaml
-    - uses: helm-template
+<<<<<<< HEAD
       as: render-kube-vip
       config:
         path: ./source/charts/homelab
@@ -86,6 +91,16 @@ spec:
         namespace: kube-system
         releaseName: kube-vip
         outPath: ./target/infra/kube-vip/environments/homelab/manifest.yaml
+=======
+      as: render-blocky
+      config:
+        path: ./source/charts/homelab
+        valuesFiles:
+          - ./source/infra/blocky/environments/homelab/homelab.yaml
+        namespace: dns
+        releaseName: blocky
+        outPath: ./target/infra/blocky/environments/homelab/manifest.yaml
+>>>>>>> origin/main
     - uses: git-commit
       as: commit-all
       config:
