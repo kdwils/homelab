@@ -68,3 +68,5 @@ promotion:
   apps:
     - name: blog-dev
       autoMerge: false
+    - name: cert-manager
+      autoMerge: false
