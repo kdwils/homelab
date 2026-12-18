@@ -60,13 +60,6 @@
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-[a-f0-9]+$"
     },
     {
-      "description": "github-app-installation-token publishes date tags (YYYY.MM.DD); compare them as loose versions",
-      "matchPackageNames": [
-        "ghcr.io/mshekow/github-app-installation-token"
-      ],
-      "versioning": "loose"
-    },
-    {
       "description": "events and mediaz publish only sha-<commit> tags, which Renovate cannot order. Enable once they publish semver tags.",
       "matchPackageNames": [
         "ghcr.io/kdwils/events",
