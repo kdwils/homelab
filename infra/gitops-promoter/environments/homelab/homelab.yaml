@@ -1,0 +1,70 @@
+promoter:
+  # No Kubernetes aggregated API server (dashboard); the PRs are the interface.
+  apiserver:
+    enabled: false
+  manager:
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 10m
+        memory: 64Mi
+
+homelab:
+  sealedsecrets:
+    - name: github-app-promoter
+      namespace: promoter-system
+      data:
+        githubAppPrivateKey: AgCDLA15lGl6SqtlBNySdcYJ64+fCqvee5Vb5Vet6aAWp/5K+NqwLoa8qELk3Q+Aah3lesIkUNEdfeRCFS1V0G4mqdvOsRVJx4izn3j+nCodtJT6on1SypOzQXG2Gpa19P3K0jl9muWI+bfRN0tiXeDGcF32sgGCPCDgMWt8s2vymFJzsAp7IGYNFF4F6xYCDh0DjaXMEHKQeS7ECVR5uB0n9oe9NMKBMRmzkSdL7pPVAk4jHx/UA7p8W59HrtuV5piLJZtxy4sCcK/U4vn7qR75MmqO8vTSWL59ii30REqEXEuvRtI06b9AKYATewsizy+w2Ml/LsdVc3DqgOMErK04uOx7Wn9jLF7Hqr6iNak9OmHiD9SneV+Lnk835D54XRqNJAiF/anjOvNK5K6vb4uKCeYYiklZGp3dkPttaXsPkaeAbo9thgV/em71ji+eOobHAlhyn8nwSVcxXyl7U3S05063fp6O4nE/GINg8Id2guyiRiEHqxPgBm2WdVz1xDHoQzshk9f1RsdAIj9t7XlGeKhLFxaUxquShLglyNcsZZUeu5RvE5/425MvvL63wiN6zB5mgs00bRvdZKXyPxymuLdzGUtzfnUzEKGLlJ/lE9gPfIRsn9Yku1p5fRPVhK8FJk+Lw/VsjLvkuvco/G/NeM2tAmu9bury9bTVm6kgx+xsKnx5co+m/vJLfrEypryLhslPUH/SzzBF4zBQTlGuyOTxNzVH9+wqisQemRBWDHSHePXsdF24A8YoEo5vPQ5qUZxkdPJEX5an+uzQGGFqu2AuyAkawtOCk0JG5Yp6olQYbTYWpOh+1R/KZSdfTjoNJtjmncuq+apJObQz4ttL7NfiOiPhMZbaaiGjhsSmaywpbLnfX/UiJIRHQHFB6Wmi34l7rCBq9YrYXSo0V9tVBStY1U6XZLj2pHqF8AI2Zkh5fNUK/0Gof1HUEMnqXobJvDPtrTezkPOjPc8D/+iSKRKnBSiaZp2y1Oa06sKbOg/3xfZorLlmCEl78IChoh8DMoN97869DqdltuvxtxYVIzrm77Q+XcIUT4iHLRqotlbl+fbjBEsOAa53MhxsbuEi6HF50N719Mewbi/wggNvOMdzNQiHOxMuIUpRRNSkAxTngNpl8Ol6I+L24XT88h3FFDHcc2CjUOFIHTV64upD1da4R+l5cD9Ppx/oxGWoQ+dK4pfvLRLDFxCAwPyVDY/HwGQcRBie4jPMvD36sMdw6pYUt8t5cpqXLmLJ9DL9j5uWb9GbKucoH4CniDH93oVo19F2f584nUYRSYQguyUDYSmpvC6UvPLqIGpYsCEO7+Q77QW9t/C40QGLyc9U2hUTnp4fHKT5KwkSDAoWlkwDYwtCiR3sg0fBoNcuzo+nkFwDaMAZAWGeoh9qolUoXUkbnpqfVLud8ffoMDIp/2bVtRfF1vYp0L7I7VI/8g0/VRy/+7cglh5PgoEEKNmwzF1cgGmXgPJIJCrJZqLp6I4ui9gkEzkqCatjWu8vKoWSFIULAKarCmvBh2/8g4yNBOWumXNUYu+TkICBo+SSPQGTAS8COI9fgY1KJKte70k9Y3fbv/b883hokNufvQCPQFrgljfocIc2CH8TaobIuO67KR1eWg2wjDnlvWZEtnVfAZc6uC2/2swUcOEOWc5aSNYHbJ8pcg7DQ4eh5jnz9o4rlabfFuRvhgkj7uSFSIJWqIbxpUhP5IQ20kgSB+SMKj+oYfE4TNQAJI3dCRh/rH0+nr5yUDWAvk05nrWv01NH6g8ddVZkSgpna0yRm2alk06KFXPYmMzU4UolXhT0MLY/QyqDWMUrrSwGBcYbzL/zaDbIV/4IeF+2RNhiIbBCz4SlBTHaCKXImuvaeFDacaHTFrZlRhaFiJ4cqfLA8WfcxTK6ufjo35PtGy0vp/m6pT+FMDZjKuLdCLpFphtzCizCJgefIIsHgsX91Et4JIGQELL199KEDr5cPQWSWcB0i6U+draUvipansXyz6Ra60uob2Mbd2ZQc0CK6hD/S4KZl1Rw3f8qvcqzrQDvFQ7oXyInkxr8dAFfjotisIQNP3tZeKm2kYlO9GPtO3ahGRid1wn2FYQabSDcOK2w4CrwP0i9NEXhdnpH9K/SqSmR3eq2xHx1nYu7DNmWKs91iqeOcNdLxUF9QYsciqylUP+446b2QVVmoOwrLymRUiegsvYDvtWzmliAjDyJjjefi6wURzyRRIyUy8bfSa7zGpIZ0sySCvut6xlwE4UruRiXGwfA/e/EUopheJdhyqbEQXQxVfB75CejfLeK8vAd0Zgh6e5yEtIQkWLOpAfB7e9N5eH0WaGjhaGeML1jJMSlRJcT6E7mBeFOCUeWcp/8rRIIPhnKhSkEQILJ3FZ4zdZfjCrezCYiP7yJWR/IB2NGh1r+dM3dxzQalRNlJT6lLpCenVmiG6qDvieMEOmRlx/4ClfO8aSlaDfCckGdM9layqCy4z3QAGsuNfZbgo1b4bD1BZp0msv+TcoVS5yvtDvttIpRKlIXMayhpmNndP0FB57xiCtUk53jk9IlChJoArAIo9vRst0TL3De6gMv8zCgUI45qH8leABP6rS0VpTUaHG44p2LjCprs4WvWEM7gdtaxjR/YybGQc+6yPrTQPbbAAaLJXU656jAaAHUvDRIRaW7si2+9yFbYWYd/YQ2krx9elu+S5Xm7/ZJarx0+872Y5y0wMoqYOFlkg23XxwLJH8vuHltm9D+B85fUPiM3x76D/Jf53rCIlLFtGY7WZKSyjJ33oEVY7XvWbas+62yO0+NQ1LV+9xfMaOkFDHwFvK3Zng0nO8ugTvvWeZhO9Tp2ZhoTCOn79PZ9WeJONRu/yKhq1PR/CdozKqY94Gx/Drc1+5y4BucM5VHCNhSkPA/sCN98Q0k6Ou8Q/S+6ViJPI7m1I+Y7BAz1fXpM0IYvjO6YQ==
+
+  # GitHub App webhook (push to environments/*-next) -> promoter-webhook-receiver.
+  # Public through the Cloudflare tunnel, POST / only, behind CrowdSec.
+  httproutes:
+    - name: promoter-webhook
+      hostnames:
+        - promoter.kyledev.co
+      parentRefs:
+        - name: homelab
+          namespace: envoy-gateway-system
+      rules:
+        - matches:
+            - path:
+                type: Exact
+                value: /
+              method: POST
+          backendRefs:
+            - group: ""
+              kind: Service
+              name: gitops-promoter-webhook-receiver
+              port: 3333
+
+  securityPolicies:
+    - name: promoter-webhook
+      targetRoute: promoter-webhook
+      extAuth:
+        failOpen: true
+        bodyToExtAuth:
+          maxRequestBytes: 65536
+        grpc:
+          backendRefs:
+            - group: ""
+              kind: Service
+              name: homelab-envoy-proxy-bouncer
+              namespace: crowdsec
+              port: 8080
+              weight: 1
+
+promotion:
+  enabled: true
+  branchPrefix: environments/
+  scmProvider:
+    name: github
+    secretName: github-app-promoter
+    appID: 6285208
+  repository:
+    owner: kdwils
+    name: homelab
+  apps:
+    - name: blog-dev
+      autoMerge: false
