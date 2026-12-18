@@ -81,15 +81,6 @@ spec:
         outPath: ./target/infra/kyverno/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-kyverno-policies
-      config:
-        path: ./source/charts/kyverno-policies
-        valuesFiles:
-          - ./source/infra/kyverno-policies/environments/homelab/homelab.yaml
-        namespace: kyverno
-        releaseName: kyverno-policies
-        outPath: ./target/infra/kyverno-policies/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-vpa
       config:
         path: ./source/charts/vpa

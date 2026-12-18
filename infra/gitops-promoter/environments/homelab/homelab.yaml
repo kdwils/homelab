@@ -100,3 +100,5 @@ promotion:
       autoMerge: false
     - name: cloudflared
       autoMerge: false
+    - name: kyverno-policies
+      autoMerge: false
