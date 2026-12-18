@@ -62,6 +62,7 @@ kind: Service
 metadata:
   annotations:
     tailscale.com/expose: "true"
+    tailscale.com/tags: tag:dns
   labels:
     app.kubernetes.io/instance: blocky
     app.kubernetes.io/managed-by: Helm
