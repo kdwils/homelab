@@ -43,6 +43,8 @@ cilium:
     exclusive: true
 
   policyEnforcementMode: default
+  # Evaluate policy and log AUDIT verdicts in Hubble, but never drop. Disable only at Phase 3b enforcement.
+  policyAuditMode: true
 
   # MetalLB owns LoadBalancer IPs in phase 1. Keep Cilium's LB-IPAM from claiming Services.
   enableLBIPAM: false
