@@ -118,3 +118,5 @@ promotion:
       autoMerge: false
     - name: loki
       autoMerge: false
+    - name: tempo
+      autoMerge: false

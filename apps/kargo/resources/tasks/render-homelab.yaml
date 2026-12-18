@@ -110,15 +110,6 @@ spec:
         outPath: ./target/monitoring/kube-prometheus-stack/environments/homelab/manifest.yaml
         includeCRDs: true
     - uses: helm-template
-      as: render-tempo
-      config:
-        path: ./source/charts/tempo
-        valuesFiles:
-          - ./source/monitoring/tempo/environments/homelab/homelab.yaml
-        namespace: monitoring
-        releaseName: tempo
-        outPath: ./target/monitoring/tempo/environments/homelab/manifest.yaml
-    - uses: helm-template
       as: render-kube-vip
       config:
         path: ./source/charts/homelab
