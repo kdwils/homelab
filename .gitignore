@@ -5,3 +5,8 @@ values.yaml
 .DS_Store
 # GitHub App private keys
 *.private-key.pem
+
+# Helm dependency archives are fetched from Chart.lock at hydration time.
+# charts/sealedsecrets keeps its archive: its upstream repo URL is gone.
+charts/*/charts/*.tgz
+!charts/sealedsecrets/charts/*.tgz
