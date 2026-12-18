@@ -1,0 +1,108 @@
+renovate:
+  # Pinned so the helm-values manager bumps it like any other image.
+  image:
+    registry: ghcr.io
+    repository: renovatebot/renovate
+    tag: 45.43.0
+
+  cronjob:
+    # Installation tokens expire after 1h, so mint one per run. Documented approach:
+    # https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app
+    initContainers:
+      - name: github-app-token
+        image: ghcr.io/mshekow/github-app-installation-token:2026.07.26
+        command: ["sh", "-c"]
+        args:
+          - node index.js 6287171 194575206 /secrets/privateKey > /token/token
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi
+          limits:
+            memory: 128Mi
+        volumeMounts:
+          - name: app-key
+            mountPath: /secrets
+            readOnly: true
+          - name: token
+            mountPath: /token
+    preCommand: |
+      export RENOVATE_TOKEN="$(cat /token/token)"
+      export GITHUB_COM_TOKEN="$RENOVATE_TOKEN"
+    # Hourly so dashboard checkboxes, rebases and the Monday-morning schedule in renovate.json are
+    # all picked up. Renovate itself enforces `schedule` for branch creation.
+    schedule: "0 * * * *"
+    timeZone: America/New_York
+    concurrencyPolicy: Forbid
+    activeDeadlineSeconds: 1800
+    ttlSecondsAfterFinished: 86400
+    successfulJobsHistoryLimit: 1
+    failedJobsHistoryLimit: 3
+
+  # `renovate.renovate`: dependency key, then the upstream chart's own `renovate:` block.
+  # Global (self-hosted) config. Repo-level rules stay in renovate.json at the repo root.
+  renovate:
+    config: |
+      {
+        "platform": "github",
+        "repositories": ["kdwils/homelab"],
+        "onboarding": false,
+        "requireConfig": "required",
+        "autodiscover": false,
+        "username": "homelabrenovatebot[bot]",
+        "gitAuthor": "homelabrenovatebot <370808240+homelabrenovatebot[bot]@users.noreply.github.com>"
+      }
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+
+  serviceAccount:
+    create: true
+  automountServiceAccountToken: false
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 12021
+    runAsGroup: 0
+    fsGroup: 12021
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+
+  # Renovate clones into /tmp/renovate and containerbase installs helm on demand.
+  extraVolumes:
+    - name: tmp
+      emptyDir: {}
+    - name: token
+      emptyDir:
+        medium: Memory
+    - name: app-key
+      secret:
+        secretName: renovate-app
+  extraVolumeMounts:
+    - name: tmp
+      mountPath: /tmp
+    - name: token
+      mountPath: /token
+      readOnly: true
+
+# GitHub App "homelabrenovatebot" (App ID 6287171, installation 194575206). The private key is read
+# by the github-app-token initContainer.
+homelab:
+  sealedsecrets:
+    - name: renovate-app
+      namespace: renovate
+      data:
+        privateKey: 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

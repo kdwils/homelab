@@ -1,0 +1,12 @@
+apiVersion: v2
+name: renovate
+description: Self-hosted Renovate CronJob with homelab chart for the SealedSecret
+version: 0.1.0
+dependencies:
+  - name: renovate
+    version: 47.38.0
+    repository: https://docs.renovatebot.com/helm-charts
+  - name: homelab-chart
+    version: 0.3.2
+    repository: oci://ghcr.io/kdwils/charts
+    alias: homelab
