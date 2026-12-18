@@ -1,0 +1,57 @@
+{{- with .Values.promotion }}
+{{- if .enabled }}
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: ScmProvider
+metadata:
+  name: {{ .scmProvider.name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  secretRef:
+    name: {{ .scmProvider.secretName }}
+  github:
+    appID: {{ .scmProvider.appID | int64 }}
+    {{- with .scmProvider.installationID }}
+    installationID: {{ . | int64 }}
+    {{- end }}
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: GitRepository
+metadata:
+  name: {{ .repository.name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  github:
+    owner: {{ .repository.owner }}
+    name: {{ .repository.name }}
+  scmProviderRef:
+    name: {{ .scmProvider.name }}
+{{- range .apps }}
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: {{ .name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  gitRepositoryRef:
+    name: {{ $.Values.promotion.repository.name }}
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: {{ .name }}
+  environments:
+    - branch: {{ $.Values.promotion.branchPrefix }}{{ .name }}
+      autoMerge: {{ .autoMerge | default false }}
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: {{ .name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: {{ .name }}
+{{- end }}
+{{- end }}
+{{- end }}

@@ -3,3 +3,5 @@ secrets/
 secret.yaml
 values.yaml
 .DS_Store
+# GitHub App private keys
+*.private-key.pem

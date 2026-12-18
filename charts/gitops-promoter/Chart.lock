@@ -1,0 +1,9 @@
+dependencies:
+- name: gitops-promoter
+  repository: https://argoproj-labs.github.io/gitops-promoter-helm/
+  version: 0.30.0
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.2
+digest: sha256:61cd9fc538444200d46e5eace616a455f0b04423142a7ae9c9fc3ede4b29366b
+generated: "2026-12-18T09:32:51.084853-05:00"

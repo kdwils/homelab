@@ -1,0 +1,13 @@
+apiVersion: v2
+name: gitops-promoter
+description: GitOps Promoter, opens and merges the hydrated environment PRs
+version: 0.1.0
+dependencies:
+  - name: gitops-promoter
+    version: 0.30.0
+    repository: https://argoproj-labs.github.io/gitops-promoter-helm/
+    alias: promoter
+  - name: homelab-chart
+    version: 0.3.2
+    repository: oci://ghcr.io/kdwils/charts
+    alias: homelab
