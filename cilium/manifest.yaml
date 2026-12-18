@@ -11273,6 +11273,7 @@ data:
   bpf-lb-map-max: "65536"
   bpf-lb-mode-annotation: "false"
   bpf-lb-sock: "false"
+  bpf-lb-sock-hostns-only: "true"
   bpf-lb-source-range-all-types: "false"
   bpf-map-dynamic-size-ratio: "0.0025"
   bpf-policy-map-max: "16384"
@@ -14763,7 +14764,7 @@ spec:
   template:
     metadata:
       annotations:
-        cilium.io/cilium-configmap-checksum: caccaf8c06dd75bc0ab4870a7215ab6134d69eb1e1ce93108c10de4e95afbbcc
+        cilium.io/cilium-configmap-checksum: 69be61ec298a24d327a2a62c45c939277ae19640c4706c713a02a2318ac3c034
         kubectl.kubernetes.io/default-container: cilium-agent
       labels:
         app.kubernetes.io/name: cilium-agent
@@ -15274,7 +15275,7 @@ spec:
   template:
     metadata:
       annotations:
-        cilium.io/cilium-configmap-checksum: caccaf8c06dd75bc0ab4870a7215ab6134d69eb1e1ce93108c10de4e95afbbcc
+        cilium.io/cilium-configmap-checksum: 69be61ec298a24d327a2a62c45c939277ae19640c4706c713a02a2318ac3c034
       labels:
         app.kubernetes.io/name: cilium-operator
         app.kubernetes.io/part-of: cilium
