@@ -1,0 +1,8 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "09793a2af1e7508f546216f4455171944b7ddb3d",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-18T16:05:08Z",
+  "subject": "Merge pull request #2339 from kdwils/feat/promoter-cilium",
+  "body": "feat: hydrate and promote cilium with GitOps Promoter\n"
+}
