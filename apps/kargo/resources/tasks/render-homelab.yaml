@@ -21,16 +21,6 @@ spec:
           - branch: ${{ vars.targetBranch }}
             path: ./target
     - uses: helm-template
-      as: render-nats
-      config:
-        path: ./source/charts/nats
-        valuesFiles:
-          - ./source/apps/nats/environments/homelab/nats.yaml
-        namespace: nats
-        releaseName: nats
-        outPath: ./target/apps/nats/environments/homelab/manifest.yaml
-        includeCRDs: true
-    - uses: helm-template
       as: render-envoy-gateway
       config:
         path: ./source/charts/envoy-gateway
@@ -221,24 +211,6 @@ spec:
         releaseName: cnpg
         outPath: ./target/infra/cnpg/environments/homelab/manifest.yaml
         includeCRDs: true
-    - uses: helm-template
-      as: render-coder
-      config:
-        path: ./source/charts/coder
-        valuesFiles:
-          - ./source/apps/coder/environments/homelab/homelab.yaml
-        namespace: coder
-        releaseName: coder
-        outPath: ./target/apps/coder/environments/homelab/manifest.yaml
-    - uses: helm-template
-      as: render-vaultwarden
-      config:
-        path: ./source/charts/homelab
-        valuesFiles:
-          - ./source/apps/vaultwarden/environments/homelab/homelab.yaml
-        namespace: vaultwarden
-        releaseName: vaultwarden
-        outPath: ./target/apps/vaultwarden/environments/homelab/manifest.yaml
     - uses: helm-template
       as: render-blocky
       config:

@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: vaultwarden
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: vaultwarden:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: vaultwarden
     server: "https://kubernetes.default.svc"
-  source:
-    path: apps/vaultwarden/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: vaultwarden
+        valueFiles:
+          - ../../apps/vaultwarden/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/vaultwarden
+      path: vaultwarden
+    hydrateTo:
+      targetBranch: environments/vaultwarden-next
   project: apps
   syncPolicy:
     automated:
