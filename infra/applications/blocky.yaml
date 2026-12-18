@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: blocky
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: blocky:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: dns
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/blocky/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: blocky
+        valueFiles:
+          - ../../infra/blocky/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/blocky
+      path: blocky
+    hydrateTo:
+      targetBranch: environments/blocky-next
   project: infra
   syncPolicy:
     automated:

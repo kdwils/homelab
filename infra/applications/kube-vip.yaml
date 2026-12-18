@@ -3,19 +3,26 @@ kind: Application
 metadata:
   name: kube-vip
   namespace: argocd
-  annotations:
-    kargo.akuity.io/authorized-stage: kube-vip:homelab
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
     namespace: kube-system
     server: "https://kubernetes.default.svc"
-  source:
-    path: infra/kube-vip/environments/homelab
-    repoURL: "https://github.com/kdwils/homelab"
-    targetRevision: homelab
-  sources: []
+  sourceHydrator:
+    drySource:
+      repoURL: "https://github.com/kdwils/homelab"
+      path: charts/homelab
+      targetRevision: main
+      helm:
+        releaseName: kube-vip
+        valueFiles:
+          - ../../infra/kube-vip/environments/homelab/homelab.yaml
+    syncSource:
+      targetBranch: environments/kube-vip
+      path: kube-vip
+    hydrateTo:
+      targetBranch: environments/kube-vip-next
   project: infra
   syncPolicy:
     automated:
