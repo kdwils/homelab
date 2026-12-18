@@ -125,4 +125,5 @@ promotion:
     - name: metallb
       autoMerge: false
     - name: cloudflared
+    - name: kube-vip
       autoMerge: false
