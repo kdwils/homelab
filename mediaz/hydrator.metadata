@@ -1,0 +1,7 @@
+{
+  "repoURL": "https://github.com/kdwils/homelab",
+  "drySha": "6a15420feeddfa050024c93b634fa9104a14c666",
+  "commands": [
+    "helm template mediaz . --namespace media --values ./media/mediaz/environments/homelab/homelab.yaml --include-crds"
+  ]
+}
