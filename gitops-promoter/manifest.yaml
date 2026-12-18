@@ -10667,6 +10667,56 @@ spec:
     name: metallb
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: kube-vip
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: kube-vip
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: cloudflared
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: cloudflared
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: blocky
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: blocky
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: envoy-gateway
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: envoy-gateway
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: DependentsSuccessfulCommitStatus
+metadata:
+  name: sealedsecrets
+  namespace: promoter-system
+spec:
+  key: dependents-successful
+  promotionStrategyRef:
+    name: sealedsecrets
+---
+apiVersion: promoter.argoproj.io/v1alpha1
 kind: GitRepository
 metadata:
   name: homelab
@@ -11284,6 +11334,86 @@ spec:
     group: promoter.argoproj.io
     kind: DependentsSuccessfulCommitStatus
     name: metallb
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: kube-vip
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/kube-vip
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: kube-vip
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: cloudflared
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/cloudflared
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: cloudflared
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: blocky
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/blocky
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: blocky
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: envoy-gateway
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/envoy-gateway
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: envoy-gateway
+---
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: PromotionStrategy
+metadata:
+  name: sealedsecrets
+  namespace: promoter-system
+spec:
+  environments:
+    - autoMerge: false
+      branch: environments/sealedsecrets
+  gitRepositoryRef:
+    name: homelab
+  orderCommitStatusRef:
+    group: promoter.argoproj.io
+    kind: DependentsSuccessfulCommitStatus
+    name: sealedsecrets
 ---
 apiVersion: promoter.argoproj.io/v1alpha1
 kind: ScmProvider
