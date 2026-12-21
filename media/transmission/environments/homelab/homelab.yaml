@@ -10,7 +10,7 @@ transmission:
 
   deployment:
     create: true
-    replicas: 0
+    replicas: 1
     deployStrategy: Recreate
 
     resources:
@@ -33,10 +33,10 @@ transmission:
       NORDVPN_CATEGORY: P2P
       LOCAL_NETWORK: 192.168.0.0/24,10.42.0.0/16,10.43.0.0/16
       TRANSMISSION_PEER_PORT: "47444"
-      TRANSMISSION_DOWNLOAD_DIR: /downloads/transmission
+      TRANSMISSION_DOWNLOAD_DIR: /media/downloads/transmission
       PUID: "1000"
       PGID: "1000"
-      TRANSMISSION_INCOMPLETE_DIR: /downloads/transmission
+      TRANSMISSION_INCOMPLETE_DIR: /media/downloads/transmission
       TRANSMISSION_HOME: /config/transmission-home
 
     envFrom:
@@ -51,16 +51,17 @@ transmission:
 
     volumes:
       - name: media
-        persistentVolumeClaim:
-          claimName: media
+        # do not use subPath on this volume (see plex-nfs-stale-file-handle.md)
+        nfs:
+          server: 192.168.0.170
+          path: /mnt/user/media
       - name: transmission
         persistentVolumeClaim:
           claimName: transmission
 
     volumeMounts:
-      - mountPath: /downloads/transmission
+      - mountPath: /media
         name: media
-        subPath: downloads/transmission
       - mountPath: /config/transmission-home
         name: transmission
         subPath: config/transmission-home
