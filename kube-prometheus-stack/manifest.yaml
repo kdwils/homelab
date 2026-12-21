@@ -72957,7 +72957,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 ---
@@ -73004,8 +73004,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -73022,8 +73022,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -73041,8 +73041,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus-token
@@ -73071,7 +73071,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana-config-dashboards
   namespace: monitoring
 ---
@@ -73233,7 +73233,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana-sidecar-reload
   namespace: monitoring
 ---
@@ -73274,7 +73274,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 ---
@@ -73305,8 +73305,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     grafana_datasource: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -77599,7 +77599,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 spec:
@@ -77616,7 +77616,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana-clusterrole
 rules:
   - apiGroups:
@@ -77850,8 +77850,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -78011,8 +78011,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -78058,7 +78058,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana-clusterrolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -78101,8 +78101,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -78123,8 +78123,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -78144,7 +78144,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 spec:
@@ -78219,8 +78219,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -78243,8 +78243,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
     self-monitor: "true"
@@ -78416,7 +78416,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 spec:
@@ -78790,8 +78790,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -78954,8 +78954,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -79073,7 +79073,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
     release: kube-prometheus-stack
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -79150,8 +79150,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-apiserver
@@ -79200,8 +79200,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubelet
@@ -79319,8 +79319,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -79345,8 +79345,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.8.1
-    chart: kube-prometheus-stack-96.8.1
+    app.kubernetes.io/version: 96.9.1
+    chart: kube-prometheus-stack-96.9.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -79376,7 +79376,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
 ---
@@ -79398,7 +79398,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
 ---
@@ -79412,7 +79412,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.0
-    helm.sh/chart: grafana-15.4.1
+    helm.sh/chart: grafana-15.5.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
 spec:
