@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blog
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blog-0.3.2
+    helm.sh/chart: blog-0.3.3
   name: blog-prod
 spec:
   ingress:
@@ -30,7 +30,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blog
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blog-0.3.2
+    helm.sh/chart: blog-0.3.3
   name: blog-prod
 ---
 apiVersion: v1
@@ -41,7 +41,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blog
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blog-0.3.2
+    helm.sh/chart: blog-0.3.3
   name: blog-prod
 spec:
   ports:
@@ -62,7 +62,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blog
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blog-0.3.2
+    helm.sh/chart: blog-0.3.3
   name: blog-prod
 spec:
   replicas: 2
@@ -79,7 +79,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: blog
         app.kubernetes.io/version: 1.16.0
-        helm.sh/chart: blog-0.3.2
+        helm.sh/chart: blog-0.3.3
     spec:
       containers:
         - env:
@@ -137,7 +137,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blog
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blog-0.3.2
+    helm.sh/chart: blog-0.3.3
   name: blog-prod
 spec:
   hostnames:
@@ -168,7 +168,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blog
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blog-0.3.2
+    helm.sh/chart: blog-0.3.3
   name: blog-prod
 spec:
   extAuth:
@@ -196,7 +196,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blog
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blog-0.3.2
+    helm.sh/chart: blog-0.3.3
   name: blog-prod
 spec:
   resourcePolicy:
