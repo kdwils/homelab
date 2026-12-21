@@ -1,7 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "6a15420feeddfa050024c93b634fa9104a14c666",
+  "drySha": "00c86274863fd90a455e5e7b99b31c2e627106df",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:33:34Z",
-  "subject": "feat: hydrate and promote bazarr, byparr, flaresolverr, mediaz, prowlarr with GitOps Promoter (#2268)"
+  "date": "2026-12-21T07:46:24Z",
+  "subject": "media: scale down apps for NFS media share migration (phase 1) (#2375)"
 }
