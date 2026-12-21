@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: sonarr-0.3.2
+    helm.sh/chart: sonarr-0.3.3
   name: sonarr
 spec:
   ingress:
@@ -31,7 +31,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: sonarr-0.3.2
+    helm.sh/chart: sonarr-0.3.3
   name: sonarr
 ---
 apiVersion: v1
@@ -42,7 +42,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: sonarr-0.3.2
+    helm.sh/chart: sonarr-0.3.3
   name: sonarr-pvc
 spec:
   accessModes:
@@ -60,7 +60,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: sonarr-0.3.2
+    helm.sh/chart: sonarr-0.3.3
   name: sonarr
 spec:
   ports:
@@ -81,7 +81,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: sonarr-0.3.2
+    helm.sh/chart: sonarr-0.3.3
   name: sonarr
 spec:
   replicas: 1
@@ -98,7 +98,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: sonarr
         app.kubernetes.io/version: 1.16.0
-        helm.sh/chart: sonarr-0.3.2
+        helm.sh/chart: sonarr-0.3.3
     spec:
       containers:
         - env:
@@ -144,7 +144,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: sonarr-0.3.2
+    helm.sh/chart: sonarr-0.3.3
   name: sonarr
 spec:
   hostnames:
@@ -175,7 +175,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: sonarr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: sonarr-0.3.2
+    helm.sh/chart: sonarr-0.3.3
   name: sonarr
 spec:
   resourcePolicy:
