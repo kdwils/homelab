@@ -186,7 +186,7 @@ spec:
           envFrom:
             - secretRef:
                 name: vaultwarden
-          image: vaultwarden/server:1.37.5
+          image: vaultwarden/server:1.38.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 10

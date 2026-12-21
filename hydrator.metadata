@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "8afb95074d729cd2e8149bcd0c591ee8bcb0ac62",
+  "drySha": "3bad8ee4cf7d346f0943f22a8fcdfaea38ea310a",
   "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
-  "date": "2026-12-21T15:35:13Z",
-  "subject": "chore(deps): update homelab-chart docker tag to v0.3.3 (#2405)",
+  "date": "2026-12-21T15:36:07Z",
+  "subject": "chore(deps): update vaultwarden/server docker tag to v1.38.0 (#2409)",
   "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
 }
