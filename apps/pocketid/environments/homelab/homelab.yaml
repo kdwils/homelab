@@ -20,7 +20,7 @@ pocketid:
 
     image:
       repository: ghcr.io/pocket-id/pocket-id
-      tag: v3.2.0
+      tag: v3.3.0
       pullPolicy: IfNotPresent
 
     podSecurityContext:
