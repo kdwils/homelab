@@ -5,6 +5,6 @@ To hydrate the manifests in this repository, run the following commands:
 ```shell
 git clone https://github.com/kdwils/homelab
 # cd into the cloned directory
-git checkout 8b0525ff5df69332b64f5de3454fbafae8880991
+git checkout bae07dfea199e78b29347849919dec24a7bbdca6
 helm template sonarr . --namespace media --values ./media/sonarr/environments/homelab/homelab.yaml --include-crds
 ```
