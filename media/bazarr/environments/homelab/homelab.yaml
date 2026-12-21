@@ -10,7 +10,7 @@ bazarr:
 
   deployment:
     create: true
-    replicas: 0
+    replicas: 1
     deployStrategy: Recreate
     resources:
       limits:
@@ -35,18 +35,16 @@ bazarr:
         persistentVolumeClaim:
           claimName: bazarr-pvc
       - name: media
-        persistentVolumeClaim:
-          claimName: "media"
+        # do not use subPath on this volume (see plex-nfs-stale-file-handle.md)
+        nfs:
+          server: 192.168.0.170
+          path: /mnt/user/media
     volumeMounts:
+      - mountPath: /media
+        name: media
       - mountPath: /config
         name: bazarr
         subPath: configs/bazarr
-      - mountPath: /movies
-        name: media
-        subPath: movies
-      - mountPath: /tv
-        name: media
-        subPath: tv
 
     livenessProbe:
       tcpSocket:
