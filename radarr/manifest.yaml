@@ -84,7 +84,7 @@ metadata:
     helm.sh/chart: radarr-0.3.2
   name: radarr
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/instance: radarr
