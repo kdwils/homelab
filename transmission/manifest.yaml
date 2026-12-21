@@ -83,7 +83,7 @@ metadata:
     helm.sh/chart: transmission-0.3.2
   name: transmission
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/instance: transmission
