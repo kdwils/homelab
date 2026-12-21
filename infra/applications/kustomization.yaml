@@ -19,6 +19,5 @@ resources:
   - kyverno-policies.yaml
   - vpa.yaml
   - headlamp.yaml
-  - nfs-provisioner.yaml
   - system-upgrade.yaml
   - gitops-promoter.yaml
