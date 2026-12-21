@@ -149,9 +149,8 @@ spec:
           persistentVolumeClaim:
             claimName: bazarr-pvc
         - name: media
-          nfs:
-            path: /mnt/user/media
-            server: 192.168.0.170
+          persistentVolumeClaim:
+            claimName: media-nfs
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
