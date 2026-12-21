@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: flaresolverr-0.3.2
+    helm.sh/chart: flaresolverr-0.3.3
   name: flaresolverr
 spec:
   ingress:
@@ -31,7 +31,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: flaresolverr-0.3.2
+    helm.sh/chart: flaresolverr-0.3.3
   name: flaresolverr
 ---
 apiVersion: v1
@@ -42,7 +42,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: flaresolverr-0.3.2
+    helm.sh/chart: flaresolverr-0.3.3
   name: flaresolverr
 spec:
   ports:
@@ -63,7 +63,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: flaresolverr-0.3.2
+    helm.sh/chart: flaresolverr-0.3.3
   name: flaresolverr
 spec:
   replicas: 1
@@ -80,7 +80,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: flaresolverr
         app.kubernetes.io/version: 1.16.0
-        helm.sh/chart: flaresolverr-0.3.2
+        helm.sh/chart: flaresolverr-0.3.3
     spec:
       containers:
         - env:
@@ -123,7 +123,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: flaresolverr
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: flaresolverr-0.3.2
+    helm.sh/chart: flaresolverr-0.3.3
   name: flaresolverr
 spec:
   resourcePolicy:
