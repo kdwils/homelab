@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "630f2d96e0a2364bfd3f6284346a79d341ee2214",
+  "drySha": "3bad8ee4cf7d346f0943f22a8fcdfaea38ea310a",
   "commands": [
     "helm template cilium . --namespace kube-system --values ./infra/cilium/environments/homelab/homelab.yaml --include-crds"
   ]
