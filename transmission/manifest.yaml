@@ -155,9 +155,8 @@ spec:
       serviceAccountName: transmission
       volumes:
         - name: media
-          nfs:
-            path: /mnt/user/media
-            server: 192.168.0.170
+          persistentVolumeClaim:
+            claimName: media-nfs
         - name: transmission
           persistentVolumeClaim:
             claimName: transmission
