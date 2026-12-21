@@ -101,10 +101,6 @@ plex:
   pvc:
     create: true
     pvcs:
-      - name: media
-        size: 10Ti
-        storageClassName: "nfs-client"
-        accessMode: ReadWriteMany
       - name: plex-pvc
         volumeName: plex-pv
         size: 35Gi
