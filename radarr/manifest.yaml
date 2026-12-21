@@ -84,7 +84,7 @@ metadata:
     helm.sh/chart: radarr-0.3.2
   name: radarr
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/instance: radarr
@@ -121,21 +121,18 @@ spec:
               cpu: 50m
               memory: 64Mi
           volumeMounts:
+            - mountPath: /media
+              name: media
             - mountPath: /config
               name: radarr
               subPath: configs/radarr
-            - mountPath: /downloads/transmission
-              name: media
-              subPath: downloads/transmission
-            - mountPath: /movies
-              name: media
-              subPath: movies
       securityContext: {}
       serviceAccountName: radarr
       volumes:
         - name: media
-          persistentVolumeClaim:
-            claimName: media
+          nfs:
+            path: /mnt/user/media
+            server: 192.168.0.170
         - name: radarr
           persistentVolumeClaim:
             claimName: radarr-pvc

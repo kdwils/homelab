@@ -1,7 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "00c86274863fd90a455e5e7b99b31c2e627106df",
+  "drySha": "8b0525ff5df69332b64f5de3454fbafae8880991",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-21T07:46:24Z",
-  "subject": "media: scale down apps for NFS media share migration (phase 1) (#2375)"
+  "date": "2026-12-21T07:57:38Z",
+  "subject": "sonarr: mount media NFS share at /media (phase 3) (#2383)"
 }
