@@ -106,9 +106,6 @@ plex:
         nfs:
           server: 192.168.0.170
           path: /mnt/user/media
-        mountOptions:
-          - nfsvers=4.2
-          - hard
       - name: plex-pvc
         volumeName: plex-pv
         size: 35Gi
