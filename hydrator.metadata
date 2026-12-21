@@ -1,7 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "42f35fe89001ea1efe7dd148124434dd30e70d47",
+  "drySha": "bae07dfea199e78b29347849919dec24a7bbdca6",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-21T07:52:35Z",
-  "subject": "transmission: mount media NFS share at /media (phase 3) (#2381)"
+  "date": "2026-12-21T08:49:33Z",
+  "subject": "media apps: mount shared media-nfs PVC instead of inline NFS (#2396)"
 }
