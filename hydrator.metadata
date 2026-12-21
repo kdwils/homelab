@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "8afb95074d729cd2e8149bcd0c591ee8bcb0ac62",
-  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
-  "date": "2026-12-21T15:35:13Z",
-  "subject": "chore(deps): update homelab-chart docker tag to v0.3.3 (#2405)",
-  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
+  "drySha": "b9be52770757e3069e0e6e78298ab72dd688ac45",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-21T15:45:33Z",
+  "subject": "Merge pull request #2408 from kdwils/renovate/sealed-secrets-2.x",
+  "body": "chore(deps): update helm release sealed-secrets to v2.22.0\n"
 }
