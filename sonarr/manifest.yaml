@@ -84,7 +84,7 @@ metadata:
     helm.sh/chart: sonarr-0.3.2
   name: sonarr
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/instance: sonarr
