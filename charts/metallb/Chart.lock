@@ -4,6 +4,6 @@ dependencies:
   version: 0.16.2
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-digest: sha256:f4c5af7814bb5381aa46490283919a3cea1ded872ea2ba0b95e5c00837dfb16a
-generated: "2026-12-15T03:13:36.987649526Z"
+  version: 0.3.3
+digest: sha256:7156aa406ca682a316749c5c0e6c93f22c9a8bb7ba1d113c6b3a8377a3fa1d1e
+generated: "2026-12-21T15:33:29.580434984Z"
