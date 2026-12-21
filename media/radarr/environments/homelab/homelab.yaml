@@ -10,7 +10,7 @@ radarr:
 
   deployment:
     create: true
-    replicas: 0
+    replicas: 1
     deployStrategy: Recreate
     resources:
       limits:
@@ -31,21 +31,19 @@ radarr:
 
     volumes:
       - name: media
-        persistentVolumeClaim:
-          claimName: media
+        # do not use subPath on this volume (see plex-nfs-stale-file-handle.md)
+        nfs:
+          server: 192.168.0.170
+          path: /mnt/user/media
       - name: radarr
         persistentVolumeClaim:
           claimName: radarr-pvc
     volumeMounts:
+      - mountPath: /media
+        name: media
       - mountPath: /config
         name: radarr
         subPath: configs/radarr
-      - mountPath: /downloads/transmission
-        name: media
-        subPath: downloads/transmission
-      - mountPath: /movies
-        name: media
-        subPath: movies
 
   service:
     create: true
