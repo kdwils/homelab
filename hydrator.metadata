@@ -1,7 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "8b0525ff5df69332b64f5de3454fbafae8880991",
+  "drySha": "165fd42f7eada170fba4c0a46d078d30b8b97ea1",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-21T07:57:38Z",
-  "subject": "sonarr: mount media NFS share at /media (phase 3) (#2383)"
+  "date": "2026-12-21T08:47:06Z",
+  "subject": "plex: remove media PVC now replaced by NFS share (phase 5, PR 1) (#2392)"
 }

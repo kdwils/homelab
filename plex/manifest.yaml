@@ -43,24 +43,6 @@ metadata:
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
     helm.sh/chart: plex-0.3.2
-  name: media
-spec:
-  accessModes:
-    - ReadWriteMany
-  resources:
-    requests:
-      storage: 10Ti
-  storageClassName: nfs-client
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  labels:
-    app.kubernetes.io/instance: plex
-    app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: plex
-    app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
   name: plex-pvc
 spec:
   accessModes:
