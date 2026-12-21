@@ -102,7 +102,7 @@ metadata:
     helm.sh/chart: plex-0.3.2
   name: plex
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/instance: plex
