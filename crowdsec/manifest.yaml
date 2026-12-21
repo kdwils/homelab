@@ -574,7 +574,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: appsec-api
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: appsecApi-0.3.2
+    helm.sh/chart: appsecApi-0.3.3
   name: crowdsec-appsec-api-service
 spec:
   ports:
@@ -1164,7 +1164,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: homelab
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: homelab-0.3.2
+    helm.sh/chart: homelab-0.3.3
   name: crowdsec-homelab
 spec:
   hostnames:
@@ -1225,7 +1225,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: homelab
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: homelab-0.3.2
+    helm.sh/chart: homelab-0.3.3
   name: crowdsec-appsec
 spec:
   resourcePolicy:
@@ -1256,7 +1256,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: homelab
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: homelab-0.3.2
+    helm.sh/chart: homelab-0.3.3
   name: crowdsec-lapi
 spec:
   resourcePolicy:
@@ -1287,7 +1287,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: homelab
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: homelab-0.3.2
+    helm.sh/chart: homelab-0.3.3
   name: crowdsec-agent
 spec:
   resourcePolicy:
