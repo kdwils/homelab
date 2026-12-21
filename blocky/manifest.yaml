@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blocky
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blocky-0.3.2
+    helm.sh/chart: blocky-0.3.3
   name: blocky
 ---
 apiVersion: v1
@@ -54,7 +54,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blocky
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blocky-0.3.2
+    helm.sh/chart: blocky-0.3.3
   name: blocky-config
 ---
 apiVersion: v1
@@ -68,7 +68,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blocky
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blocky-0.3.2
+    helm.sh/chart: blocky-0.3.3
   name: blocky-tailscale
 spec:
   loadBalancerClass: tailscale
@@ -96,7 +96,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blocky
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blocky-0.3.2
+    helm.sh/chart: blocky-0.3.3
   name: blocky
 spec:
   externalTrafficPolicy: Local
@@ -126,7 +126,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blocky
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blocky-0.3.2
+    helm.sh/chart: blocky-0.3.3
   name: blocky
 spec:
   replicas: 2
@@ -146,7 +146,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: blocky
         app.kubernetes.io/version: 1.16.0
-        helm.sh/chart: blocky-0.3.2
+        helm.sh/chart: blocky-0.3.3
     spec:
       affinity:
         podAntiAffinity:
@@ -201,7 +201,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: blocky
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: blocky-0.3.2
+    helm.sh/chart: blocky-0.3.3
   name: blocky
 spec:
   resourcePolicy:
