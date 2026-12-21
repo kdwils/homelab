@@ -44,7 +44,7 @@ dependencies:
     repository: oci://ghcr.io/kdwils/charts
     alias: flaresolverr
   - name: homelab-chart
-    version: 0.3.2
+    version: 0.3.3
     repository: oci://ghcr.io/kdwils/charts
     alias: plex
   - name: homelab-chart

@@ -39,9 +39,8 @@ plex:
     volumes:
       - name: media
         # do not use subPath on this volume (see plex-nfs-stale-file-handle.md)
-        nfs:
-          server: 192.168.0.170
-          path: /mnt/user/media
+        persistentVolumeClaim:
+          claimName: media-nfs
       - name: plex
         persistentVolumeClaim:
           claimName: plex-pvc
@@ -101,6 +100,15 @@ plex:
   pvc:
     create: true
     pvcs:
+      - name: media-nfs
+        size: 10Ti
+        accessMode: ReadWriteMany
+        nfs:
+          server: 192.168.0.170
+          path: /mnt/user/media
+        mountOptions:
+          - nfsvers=4.2
+          - hard
       - name: plex-pvc
         volumeName: plex-pv
         size: 35Gi
