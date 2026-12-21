@@ -52,9 +52,8 @@ transmission:
     volumes:
       - name: media
         # do not use subPath on this volume (see plex-nfs-stale-file-handle.md)
-        nfs:
-          server: 192.168.0.170
-          path: /mnt/user/media
+        persistentVolumeClaim:
+          claimName: media-nfs
       - name: transmission
         persistentVolumeClaim:
           claimName: transmission
