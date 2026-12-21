@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
+    helm.sh/chart: plex-0.3.3
   name: plex
 spec:
   ingress:
@@ -31,8 +31,31 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
+    helm.sh/chart: plex-0.3.3
   name: plex
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.3
+  name: media-media-nfs
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 10Ti
+  claimRef:
+    name: media-nfs
+    namespace: media
+  nfs:
+    path: /mnt/user/media
+    server: 192.168.0.170
+  storageClassName: ""
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -42,7 +65,26 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
+    helm.sh/chart: plex-0.3.3
+  name: media-nfs
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Ti
+  storageClassName: ""
+  volumeName: media-media-nfs
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app.kubernetes.io/instance: plex
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/version: 1.16.0
+    helm.sh/chart: plex-0.3.3
   name: plex-pvc
 spec:
   accessModes:
@@ -60,7 +102,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
+    helm.sh/chart: plex-0.3.3
   name: plex
 spec:
   ports:
@@ -81,7 +123,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
+    helm.sh/chart: plex-0.3.3
   name: plex
 spec:
   replicas: 1
@@ -98,7 +140,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: plex
         app.kubernetes.io/version: 1.16.0
-        helm.sh/chart: plex-0.3.2
+        helm.sh/chart: plex-0.3.3
     spec:
       containers:
         - env:
@@ -136,9 +178,8 @@ spec:
       serviceAccountName: plex
       volumes:
         - name: media
-          nfs:
-            path: /mnt/user/media
-            server: 192.168.0.170
+          persistentVolumeClaim:
+            claimName: media-nfs
         - name: plex
           persistentVolumeClaim:
             claimName: plex-pvc
@@ -158,7 +199,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
+    helm.sh/chart: plex-0.3.3
   name: plex-int
 spec:
   hostnames:
@@ -189,7 +230,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
+    helm.sh/chart: plex-0.3.3
   name: plex-public
 spec:
   hostnames:
@@ -233,7 +274,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: plex
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: plex-0.3.2
+    helm.sh/chart: plex-0.3.3
   name: plex
 spec:
   extAuth:

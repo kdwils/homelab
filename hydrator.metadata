@@ -1,7 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "165fd42f7eada170fba4c0a46d078d30b8b97ea1",
+  "drySha": "7fc9907d1bad181201d669f766f5d8fa8443974d",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-21T08:47:06Z",
-  "subject": "plex: remove media PVC now replaced by NFS share (phase 5, PR 1) (#2392)"
+  "date": "2026-12-21T08:48:27Z",
+  "subject": "infra: remove nfs-provisioner (phase 5, PR 2) (#2393)"
 }
