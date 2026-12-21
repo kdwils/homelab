@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "dfc6b93435af8ec4debce31782ffae8f50c50972",
-  "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T17:25:26Z",
-  "subject": "chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.43.1 (#2357)",
-  "body": "Co-authored-by: Renovate <renovate@whitesourcesoftware.com>\n"
+  "drySha": "8afb95074d729cd2e8149bcd0c591ee8bcb0ac62",
+  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+  "date": "2026-12-21T15:35:13Z",
+  "subject": "chore(deps): update homelab-chart docker tag to v0.3.3 (#2405)",
+  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
 }
