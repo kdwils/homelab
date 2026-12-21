@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: events
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: events-0.3.2
+    helm.sh/chart: events-0.3.3
   name: events
 spec:
   ingress:
@@ -30,7 +30,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: events
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: events-0.3.2
+    helm.sh/chart: events-0.3.3
   name: events
 ---
 apiVersion: v1
@@ -64,7 +64,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: events
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: events-0.3.2
+    helm.sh/chart: events-0.3.3
   name: config
 ---
 apiVersion: v1
@@ -75,7 +75,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: events
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: events-0.3.2
+    helm.sh/chart: events-0.3.3
   name: events-data-pvc
 spec:
   accessModes:
@@ -92,7 +92,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: events
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: events-0.3.2
+    helm.sh/chart: events-0.3.3
   name: events
 spec:
   ports:
@@ -113,7 +113,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: events
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: events-0.3.2
+    helm.sh/chart: events-0.3.3
   name: events
 spec:
   replicas: 1
@@ -130,7 +130,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: events
         app.kubernetes.io/version: 1.16.0
-        helm.sh/chart: events-0.3.2
+        helm.sh/chart: events-0.3.3
     spec:
       containers:
         - args:
@@ -186,7 +186,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: events
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: events-0.3.2
+    helm.sh/chart: events-0.3.3
   name: events
 spec:
   hostnames:
@@ -217,7 +217,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: events
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: events-0.3.2
+    helm.sh/chart: events-0.3.3
   name: events
 spec:
   resourcePolicy:
