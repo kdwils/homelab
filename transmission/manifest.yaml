@@ -83,7 +83,7 @@ metadata:
     helm.sh/chart: transmission-0.3.2
   name: transmission
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/instance: transmission
@@ -116,11 +116,11 @@ spec:
             - name: PUID
               value: "1000"
             - name: TRANSMISSION_DOWNLOAD_DIR
-              value: /downloads/transmission
+              value: /media/downloads/transmission
             - name: TRANSMISSION_HOME
               value: /config/transmission-home
             - name: TRANSMISSION_INCOMPLETE_DIR
-              value: /downloads/transmission
+              value: /media/downloads/transmission
             - name: TRANSMISSION_PEER_PORT
               value: "47444"
           envFrom:
@@ -146,9 +146,8 @@ spec:
                 - NET_ADMIN
             privileged: true
           volumeMounts:
-            - mountPath: /downloads/transmission
+            - mountPath: /media
               name: media
-              subPath: downloads/transmission
             - mountPath: /config/transmission-home
               name: transmission
               subPath: config/transmission-home
@@ -156,8 +155,9 @@ spec:
       serviceAccountName: transmission
       volumes:
         - name: media
-          persistentVolumeClaim:
-            claimName: media
+          nfs:
+            path: /mnt/user/media
+            server: 192.168.0.170
         - name: transmission
           persistentVolumeClaim:
             claimName: transmission
