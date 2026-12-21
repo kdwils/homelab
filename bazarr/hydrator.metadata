@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "bae07dfea199e78b29347849919dec24a7bbdca6",
+  "drySha": "3bad8ee4cf7d346f0943f22a8fcdfaea38ea310a",
   "commands": [
     "helm template bazarr . --namespace media --values ./media/bazarr/environments/homelab/homelab.yaml --include-crds"
   ]
