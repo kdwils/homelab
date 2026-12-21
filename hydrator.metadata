@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "3077d73e8d53aa02af30a66f8f1372753c2129c4",
-  "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:44:12Z",
-  "subject": "Merge pull request #2282 from kdwils/feat/hydrate-w2b",
-  "body": "feat: hydrate and promote vaultwarden, nats, coder with GitOps Promoter (Wave 2: stateful apps)\n"
+  "drySha": "3bad8ee4cf7d346f0943f22a8fcdfaea38ea310a",
+  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+  "date": "2026-12-21T15:36:07Z",
+  "subject": "chore(deps): update vaultwarden/server docker tag to v1.38.0 (#2409)",
+  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
 }
