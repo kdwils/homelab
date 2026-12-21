@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "a4491bcfe68743dea741c723e4f822f616c0912f",
+  "drySha": "8afb95074d729cd2e8149bcd0c591ee8bcb0ac62",
   "commands": [
     "helm template bluesky . --namespace bluesky --values ./apps/bluesky/environments/homelab/homelab.yaml --include-crds"
   ]

@@ -1,7 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "a4491bcfe68743dea741c723e4f822f616c0912f",
-  "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:22:58Z",
-  "subject": "feat: hydrate and promote rss, events, mealie, bluesky with GitOps Promoter (#2259)"
+  "drySha": "8afb95074d729cd2e8149bcd0c591ee8bcb0ac62",
+  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+  "date": "2026-12-21T15:35:13Z",
+  "subject": "chore(deps): update homelab-chart docker tag to v0.3.3 (#2405)",
+  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
 }
