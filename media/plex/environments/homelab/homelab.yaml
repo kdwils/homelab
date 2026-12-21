@@ -10,7 +10,7 @@ plex:
 
   deployment:
     create: true
-    replicas: 1
+    replicas: 0
     deployStrategy: Recreate
 
     nodeSelector:
