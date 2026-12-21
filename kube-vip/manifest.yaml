@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-vip
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: kube-vip-0.3.2
+    helm.sh/chart: kube-vip-0.3.3
   name: kube-vip
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -18,7 +18,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-vip
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: kube-vip-0.3.2
+    helm.sh/chart: kube-vip-0.3.3
   name: kube-vip
 rules:
   - apiGroups:
@@ -49,7 +49,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-vip
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: kube-vip-0.3.2
+    helm.sh/chart: kube-vip-0.3.3
   name: kube-vip
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -68,7 +68,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-vip
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: kube-vip-0.3.2
+    helm.sh/chart: kube-vip-0.3.3
   name: kube-vip
 spec:
   selector:
@@ -82,7 +82,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: kube-vip
         app.kubernetes.io/version: 1.16.0
-        helm.sh/chart: kube-vip-0.3.2
+        helm.sh/chart: kube-vip-0.3.3
     spec:
       containers:
         - args:
