@@ -1,7 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "87f64c5a1b99945c14b897e16e0ac352d12ee760",
-  "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:03:11Z",
-  "subject": "test(blog): bump hydrator-poc annotation to 3 for the Promoter second cycle (#2252)"
+  "drySha": "8afb95074d729cd2e8149bcd0c591ee8bcb0ac62",
+  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+  "date": "2026-12-21T15:35:13Z",
+  "subject": "chore(deps): update homelab-chart docker tag to v0.3.3 (#2405)",
+  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
 }
