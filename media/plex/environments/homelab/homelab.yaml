@@ -10,7 +10,7 @@ plex:
 
   deployment:
     create: true
-    replicas: 0
+    replicas: 1
     deployStrategy: Recreate
 
     nodeSelector:
@@ -38,8 +38,10 @@ plex:
 
     volumes:
       - name: media
-        persistentVolumeClaim:
-          claimName: media
+        # do not use subPath on this volume (see plex-nfs-stale-file-handle.md)
+        nfs:
+          server: 192.168.0.170
+          path: /mnt/user/media
       - name: plex
         persistentVolumeClaim:
           claimName: plex-pvc
@@ -51,12 +53,8 @@ plex:
           path: /dev/dri
           type: Directory
     volumeMounts:
-      - mountPath: /movies
+      - mountPath: /media
         name: media
-        subPath: movies
-      - mountPath: /tv
-        name: media
-        subPath: tv
       - mountPath: /config
         name: plex
         subPath: configs/plex
