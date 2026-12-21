@@ -102,7 +102,7 @@ metadata:
     helm.sh/chart: plex-0.3.2
   name: plex
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/instance: plex
@@ -139,12 +139,8 @@ spec:
           securityContext:
             privileged: true
           volumeMounts:
-            - mountPath: /movies
+            - mountPath: /media
               name: media
-              subPath: movies
-            - mountPath: /tv
-              name: media
-              subPath: tv
             - mountPath: /config
               name: plex
               subPath: configs/plex
@@ -158,8 +154,9 @@ spec:
       serviceAccountName: plex
       volumes:
         - name: media
-          persistentVolumeClaim:
-            claimName: media
+          nfs:
+            path: /mnt/user/media
+            server: 192.168.0.170
         - name: plex
           persistentVolumeClaim:
             claimName: plex-pvc
