@@ -5,6 +5,6 @@ To hydrate the manifests in this repository, run the following commands:
 ```shell
 git clone https://github.com/kdwils/homelab
 # cd into the cloned directory
-git checkout a4491bcfe68743dea741c723e4f822f616c0912f
+git checkout 3bad8ee4cf7d346f0943f22a8fcdfaea38ea310a
 helm template rss . --namespace rss --values ./apps/rss/environments/homelab/homelab.yaml --include-crds
 ```
