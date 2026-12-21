@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "00c86274863fd90a455e5e7b99b31c2e627106df",
+  "drySha": "8b0525ff5df69332b64f5de3454fbafae8880991",
   "commands": [
     "helm template sonarr . --namespace media --values ./media/sonarr/environments/homelab/homelab.yaml --include-crds"
   ]
