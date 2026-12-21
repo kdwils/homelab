@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocketid
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: pocketid-0.3.2
+    helm.sh/chart: pocketid-0.3.3
   name: pocketid
 spec:
   ingress:
@@ -30,7 +30,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocketid
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: pocketid-0.3.2
+    helm.sh/chart: pocketid-0.3.3
   name: pocketid
 ---
 apiVersion: v1
@@ -41,7 +41,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocketid
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: pocketid-0.3.2
+    helm.sh/chart: pocketid-0.3.3
   name: pocketid
 spec:
   accessModes:
@@ -59,7 +59,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocketid
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: pocketid-0.3.2
+    helm.sh/chart: pocketid-0.3.3
   name: pocketid
 spec:
   ports:
@@ -80,7 +80,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocketid
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: pocketid-0.3.2
+    helm.sh/chart: pocketid-0.3.3
   name: pocketid
 spec:
   replicas: 1
@@ -97,7 +97,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: pocketid
         app.kubernetes.io/version: 1.16.0
-        helm.sh/chart: pocketid-0.3.2
+        helm.sh/chart: pocketid-0.3.3
     spec:
       containers:
         - env:
@@ -108,7 +108,7 @@ spec:
           envFrom:
             - secretRef:
                 name: pocketid
-          image: ghcr.io/pocket-id/pocket-id:v3.2.0
+          image: ghcr.io/pocket-id/pocket-id:v3.3.0
           imagePullPolicy: IfNotPresent
           name: pocketid
           ports:
@@ -157,7 +157,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocketid
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: pocketid-0.3.2
+    helm.sh/chart: pocketid-0.3.3
   name: pocketid
 spec:
   hostnames:
@@ -206,7 +206,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocketid
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: pocketid-0.3.2
+    helm.sh/chart: pocketid-0.3.3
   name: pocketid
 spec:
   extAuth:
@@ -233,7 +233,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocketid
     app.kubernetes.io/version: 1.16.0
-    helm.sh/chart: pocketid-0.3.2
+    helm.sh/chart: pocketid-0.3.3
   name: pocketid
 spec:
   resourcePolicy:
