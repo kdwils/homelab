@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "735c70ed94b73de389dad7fde8d6f96cdd3261c1",
+  "drySha": "3bad8ee4cf7d346f0943f22a8fcdfaea38ea310a",
   "commands": [
     "helm template headlamp . --namespace headlamp --values ./infra/headlamp/environments/homelab/homelab.yaml --include-crds"
   ]
