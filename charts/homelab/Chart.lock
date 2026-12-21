@@ -1,60 +1,60 @@
 dependencies:
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-- name: homelab-chart
-  repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
+  version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
+  version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
+  version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
+  version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
+  version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
+  version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
+  version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
+  version: 0.3.3
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.3.2
-digest: sha256:429222c2a200b8a1139c0bd15e04ac9731ac38ec0404d93cc7ced947d2bce9aa
-generated: "2026-12-21T03:43:54.947238-05:00"
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+- name: homelab-chart
+  repository: oci://ghcr.io/kdwils/charts
+  version: 0.3.3
+digest: sha256:86705e9557a989dd21648a6c07b56793c292674488d53aab6255692b12baef53
+generated: "2026-12-21T15:32:55.916317116Z"
