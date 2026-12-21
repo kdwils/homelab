@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "950e3feb9be79e3ea20396127d3b74e476ea2227",
-  "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:57:26Z",
-  "subject": "Merge pull request #2329 from kdwils/feat/promoter-sealedsecrets",
-  "body": "feat: hydrate and promote sealedsecrets with GitOps Promoter\n"
+  "drySha": "8afb95074d729cd2e8149bcd0c591ee8bcb0ac62",
+  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+  "date": "2026-12-21T15:35:13Z",
+  "subject": "chore(deps): update homelab-chart docker tag to v0.3.3 (#2405)",
+  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
 }
