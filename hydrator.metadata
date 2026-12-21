@@ -1,8 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "dfc6b93435af8ec4debce31782ffae8f50c50972",
+  "drySha": "00c86274863fd90a455e5e7b99b31c2e627106df",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T17:25:26Z",
-  "subject": "chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.43.1 (#2357)",
-  "body": "Co-authored-by: Renovate <renovate@whitesourcesoftware.com>\n"
+  "date": "2026-12-21T07:46:24Z",
+  "subject": "media: scale down apps for NFS media share migration (phase 1) (#2375)"
 }
