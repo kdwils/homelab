@@ -84,7 +84,7 @@ metadata:
     helm.sh/chart: sonarr-0.3.2
   name: sonarr
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/instance: sonarr
@@ -121,15 +121,11 @@ spec:
               cpu: 50m
               memory: 64Mi
           volumeMounts:
+            - mountPath: /media
+              name: media
             - mountPath: /config
               name: sonarr
               subPath: configs/sonarr
-            - mountPath: /downloads/transmission
-              name: media
-              subPath: downloads/transmission
-            - mountPath: /tv
-              name: media
-              subPath: tv
       securityContext: {}
       serviceAccountName: sonarr
       volumes:
@@ -137,8 +133,9 @@ spec:
           persistentVolumeClaim:
             claimName: sonarr-pvc
         - name: media
-          persistentVolumeClaim:
-            claimName: media
+          nfs:
+            path: /mnt/user/media
+            server: 192.168.0.170
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
