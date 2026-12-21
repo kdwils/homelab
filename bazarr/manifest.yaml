@@ -84,7 +84,7 @@ metadata:
     helm.sh/chart: bazarr-0.3.2
   name: bazarr
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/instance: bazarr
@@ -137,15 +137,11 @@ spec:
               cpu: 250m
               memory: 256Mi
           volumeMounts:
+            - mountPath: /media
+              name: media
             - mountPath: /config
               name: bazarr
               subPath: configs/bazarr
-            - mountPath: /movies
-              name: media
-              subPath: movies
-            - mountPath: /tv
-              name: media
-              subPath: tv
       securityContext: {}
       serviceAccountName: bazarr
       volumes:
@@ -153,8 +149,9 @@ spec:
           persistentVolumeClaim:
             claimName: bazarr-pvc
         - name: media
-          persistentVolumeClaim:
-            claimName: media
+          nfs:
+            path: /mnt/user/media
+            server: 192.168.0.170
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
