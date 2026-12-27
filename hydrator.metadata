@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "b9be52770757e3069e0e6e78298ab72dd688ac45",
+  "drySha": "0ac4f3fb81849e8c256611f91166419ebea405e9",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-21T15:45:33Z",
-  "subject": "Merge pull request #2408 from kdwils/renovate/sealed-secrets-2.x",
-  "body": "chore(deps): update helm release sealed-secrets to v2.22.0\n"
+  "date": "2026-12-27T22:56:00Z",
+  "subject": "Merge pull request #2443 from kdwils/renovate/helm-charts",
+  "body": "chore(deps): update helm charts\n"
 }
