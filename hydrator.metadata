@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "8afb95074d729cd2e8149bcd0c591ee8bcb0ac62",
-  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
-  "date": "2026-12-21T15:35:13Z",
-  "subject": "chore(deps): update homelab-chart docker tag to v0.3.3 (#2405)",
-  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
+  "drySha": "4dd00dc672b0d86f5f98a576247e6eb1f1394922",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-27T23:04:02Z",
+  "subject": "Merge pull request #2456 from kdwils/renovate/ghcr.io-linuxserver-prowlarr-3.x",
+  "body": "chore(deps): update ghcr.io/linuxserver/prowlarr docker tag to v3.2.1\n"
 }
