@@ -1,9 +1,9 @@
 dependencies:
 - name: headlamp
   repository: https://kubernetes-sigs.github.io/headlamp/
-  version: 0.46.0
+  version: 0.47.0
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.3.3
-digest: sha256:907fc1b04566fa410758814b34e006485cd253ec81e287aed9e09a4b466188ec
-generated: "2026-12-21T15:32:47.070280408Z"
+digest: sha256:bda77c7d6a33bbe254ce17d125f81f1d63728bdfd140a8bef6905f6f9373614c
+generated: "2026-12-27T22:54:04.979562648Z"
