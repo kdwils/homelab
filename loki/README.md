@@ -5,6 +5,6 @@ To hydrate the manifests in this repository, run the following commands:
 ```shell
 git clone https://github.com/kdwils/homelab
 # cd into the cloned directory
-git checkout 735c70ed94b73de389dad7fde8d6f96cdd3261c1
+git checkout 0ac4f3fb81849e8c256611f91166419ebea405e9
 helm template loki . --namespace monitoring --values ./monitoring/loki/environments/homelab/homelab.yaml --include-crds
 ```
