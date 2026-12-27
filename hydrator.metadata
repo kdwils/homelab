@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "3077d73e8d53aa02af30a66f8f1372753c2129c4",
+  "drySha": "0ac4f3fb81849e8c256611f91166419ebea405e9",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-18T15:44:12Z",
-  "subject": "Merge pull request #2282 from kdwils/feat/hydrate-w2b",
-  "body": "feat: hydrate and promote vaultwarden, nats, coder with GitOps Promoter (Wave 2: stateful apps)\n"
+  "date": "2026-12-27T22:56:00Z",
+  "subject": "Merge pull request #2443 from kdwils/renovate/helm-charts",
+  "body": "chore(deps): update helm charts\n"
 }

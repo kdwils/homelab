@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "3077d73e8d53aa02af30a66f8f1372753c2129c4",
+  "drySha": "0ac4f3fb81849e8c256611f91166419ebea405e9",
   "commands": [
     "helm template nats . --namespace nats --values ./apps/nats/environments/homelab/nats.yaml --include-crds"
   ]
