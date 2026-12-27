@@ -145,6 +145,9 @@ kube-prometheus-stack:
     ingress:
       enabled: false
 
+    deploymentStrategy:
+      type: Recreate
+
     persistence:
       enabled: true
       storageClassName: ""
