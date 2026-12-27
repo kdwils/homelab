@@ -114,7 +114,7 @@ spec:
               value: "1"
             - name: vip_subnet
               value: "32"
-          image: ghcr.io/kube-vip/kube-vip:v1.3.2
+          image: ghcr.io/kube-vip/kube-vip:v1.3.3
           imagePullPolicy: IfNotPresent
           name: kube-vip
           ports:
