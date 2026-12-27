@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "3bad8ee4cf7d346f0943f22a8fcdfaea38ea310a",
-  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
-  "date": "2026-12-21T15:36:07Z",
-  "subject": "chore(deps): update vaultwarden/server docker tag to v1.38.0 (#2409)",
-  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
+  "drySha": "9a5fc65ba72b882822d1ecc003e43275e1b3519b",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-27T23:02:07Z",
+  "subject": "Merge pull request #2454 from kdwils/renovate/linuxserver-radarr-7.x",
+  "body": "chore(deps): update linuxserver/radarr docker tag to v7.1.2\n"
 }
