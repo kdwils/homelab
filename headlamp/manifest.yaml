@@ -5,8 +5,8 @@ metadata:
     app.kubernetes.io/instance: headlamp
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: headlamp
-    app.kubernetes.io/version: 0.46.0
-    helm.sh/chart: headlamp-0.46.0
+    app.kubernetes.io/version: 0.47.0
+    helm.sh/chart: headlamp-0.47.0
   name: headlamp
   namespace: headlamp
 ---
@@ -30,8 +30,8 @@ metadata:
     app.kubernetes.io/instance: headlamp
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: headlamp
-    app.kubernetes.io/version: 0.46.0
-    helm.sh/chart: headlamp-0.46.0
+    app.kubernetes.io/version: 0.47.0
+    helm.sh/chart: headlamp-0.47.0
   name: headlamp
   namespace: headlamp
 spec:
@@ -48,12 +48,14 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  annotations:
+    headlamp.dev/cluster-role-binding-managed: "false"
   labels:
     app.kubernetes.io/instance: headlamp
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: headlamp
-    app.kubernetes.io/version: 0.46.0
-    helm.sh/chart: headlamp-0.46.0
+    app.kubernetes.io/version: 0.47.0
+    helm.sh/chart: headlamp-0.47.0
   name: headlamp
   namespace: headlamp
 spec:
@@ -79,10 +81,17 @@ spec:
             - -oidc-client-secret=$(OIDC_CLIENT_SECRET)
             - -oidc-idp-issuer-url=$(OIDC_ISSUER_URL)
             - -oidc-scopes=$(OIDC_SCOPES)
+          env:
+            - name: XDG_CONFIG_HOME
+              value: /tmp/.config
+            - name: XDG_CACHE_HOME
+              value: /tmp/.cache
+            - name: XDG_DATA_HOME
+              value: /tmp/.local/share
           envFrom:
             - secretRef:
                 name: headlamp-oidc
-          image: ghcr.io/headlamp-k8s/headlamp:v0.46.0
+          image: ghcr.io/headlamp-k8s/headlamp:v0.47.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -117,13 +126,26 @@ spec:
               cpu: 50m
               memory: 64Mi
           securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
             privileged: false
+            readOnlyRootFilesystem: true
             runAsGroup: 101
             runAsNonRoot: true
             runAsUser: 100
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - mountPath: /tmp
+              name: headlamp-tmp
       hostUsers: true
       securityContext: {}
       serviceAccountName: headlamp
+      volumes:
+        - emptyDir: {}
+          name: headlamp-tmp
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
