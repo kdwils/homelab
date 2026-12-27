@@ -122,7 +122,7 @@ spec:
           envFrom:
             - secretRef:
                 name: freshrss-oidc
-          image: freshrss/freshrss:1.31.0
+          image: freshrss/freshrss:1.31.1
           imagePullPolicy: IfNotPresent
           livenessProbe:
             httpGet:
