@@ -7,8 +7,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-application-controller
   namespace: argocd
 spec:
@@ -59,8 +59,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-notifications-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-notifications-controller
   namespace: argocd
 spec:
@@ -85,8 +85,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-repo-server
   namespace: argocd
 spec:
@@ -131,8 +131,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
   namespace: argocd
 spec:
@@ -154,8 +154,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-redis
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-redis
   namespace: argocd
 spec:
@@ -192,8 +192,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-repo-server
   namespace: argocd
 spec:
@@ -212,8 +212,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
   namespace: argocd
 spec:
@@ -233,8 +233,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-application-controller
   namespace: argocd
 ---
@@ -248,8 +248,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-applicationset-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-applicationset-controller
   namespace: argocd
 ---
@@ -263,8 +263,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-commit-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-commit-server
   namespace: argocd
 ---
@@ -278,8 +278,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-notifications-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-notifications-controller
   namespace: argocd
 ---
@@ -293,8 +293,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-repo-server
   namespace: argocd
 ---
@@ -308,8 +308,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
   namespace: argocd
 ---
@@ -322,8 +322,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-notifications-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-notifications-secret
   namespace: argocd
 stringData: null
@@ -477,8 +477,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-cm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-cm
   namespace: argocd
 ---
@@ -513,8 +513,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-cmd-params-cm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-cmd-params-cm
   namespace: argocd
 ---
@@ -526,8 +526,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-gpg-keys-cm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-gpg-keys-cm
   namespace: argocd
 ---
@@ -543,8 +543,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-notifications-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-notifications-cm
   namespace: argocd
 ---
@@ -565,8 +565,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-rbac-cm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-rbac-cm
   namespace: argocd
 ---
@@ -600,8 +600,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-ssh-known-hosts-cm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-ssh-known-hosts-cm
   namespace: argocd
 ---
@@ -613,8 +613,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-tls-certs-cm
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-tls-certs-cm
   namespace: argocd
 ---
@@ -654,8 +654,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-redis
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-redis-health-configmap
   namespace: argocd
 ---
@@ -33327,8 +33327,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-application-controller
 rules:
   - apiGroups:
@@ -33351,8 +33351,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
 rules:
   - apiGroups:
@@ -33415,8 +33415,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-application-controller
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -33436,8 +33436,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -33457,8 +33457,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-application-controller
   namespace: argocd
 rules:
@@ -33510,8 +33510,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-applicationset-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-applicationset-controller
   namespace: argocd
 rules:
@@ -33610,8 +33610,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-notifications-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-notifications-controller
   namespace: argocd
 rules:
@@ -33660,8 +33660,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-repo-server
   namespace: argocd
 rules: null
@@ -33675,8 +33675,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
   namespace: argocd
 rules:
@@ -33724,8 +33724,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-application-controller
   namespace: argocd
 roleRef:
@@ -33746,8 +33746,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-applicationset-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-applicationset-controller
   namespace: argocd
 roleRef:
@@ -33768,8 +33768,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-notifications-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-notifications-controller
   namespace: argocd
 roleRef:
@@ -33790,8 +33790,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-repo-server
   namespace: argocd
 roleRef:
@@ -33812,8 +33812,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
   namespace: argocd
 roleRef:
@@ -33834,8 +33834,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-application-controller
   namespace: argocd
 spec:
@@ -33853,8 +33853,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-applicationset-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-applicationset-controller
   namespace: argocd
 spec:
@@ -33876,8 +33876,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-commit-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-commit-server
   namespace: argocd
 spec:
@@ -33899,8 +33899,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-repo-server
   namespace: argocd
 spec:
@@ -33922,8 +33922,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
   namespace: argocd
 spec:
@@ -33951,8 +33951,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-redis
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-redis
   namespace: argocd
 spec:
@@ -33973,8 +33973,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-applicationset-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-applicationset-controller
   namespace: argocd
 spec:
@@ -33994,7 +33994,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: argocd-applicationset-controller
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: v3.6.6
+        app.kubernetes.io/version: v3.6.7
     spec:
       affinity:
         podAntiAffinity:
@@ -34221,7 +34221,7 @@ spec:
                   key: applicationsetcontroller.wq.cooldown.ns
                   name: argocd-cmd-params-cm
                   optional: true
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: IfNotPresent
           name: applicationset-controller
           ports:
@@ -34310,8 +34310,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-commit-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-commit-server
   namespace: argocd
 spec:
@@ -34329,7 +34329,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: argocd-commit-server
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: v3.6.6
+        app.kubernetes.io/version: v3.6.7
     spec:
       affinity:
         podAntiAffinity:
@@ -34393,7 +34393,7 @@ spec:
                   key: commitserver.signing.key.passphrase.file
                   name: argocd-cmd-params-cm
                   optional: true
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -34486,8 +34486,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-notifications-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-notifications-controller
   namespace: argocd
 spec:
@@ -34509,7 +34509,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: argocd-notifications-controller
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: v3.6.6
+        app.kubernetes.io/version: v3.6.7
     spec:
       affinity:
         podAntiAffinity:
@@ -34565,7 +34565,7 @@ spec:
                   key: notificationscontroller.repo.server.plaintext
                   name: argocd-cmd-params-cm
                   optional: true
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: IfNotPresent
           name: notifications-controller
           ports:
@@ -34622,8 +34622,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-repo-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-repo-server
   namespace: argocd
 spec:
@@ -34644,7 +34644,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: argocd-repo-server
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: v3.6.6
+        app.kubernetes.io/version: v3.6.7
     spec:
       affinity:
         podAntiAffinity:
@@ -34958,7 +34958,7 @@ spec:
               value: /helm-working-dir
             - name: HELM_DATA_HOME
               value: /helm-working-dir
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -35020,7 +35020,7 @@ spec:
           command:
             - sh
             - -c
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: IfNotPresent
           name: copyutil
           resources: {}
@@ -35085,8 +35085,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-server
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-server
   namespace: argocd
 spec:
@@ -35107,7 +35107,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: argocd-server
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: v3.6.6
+        app.kubernetes.io/version: v3.6.7
     spec:
       affinity:
         podAntiAffinity:
@@ -35475,7 +35475,7 @@ spec:
                   key: server.sync.replace.allowed
                   name: argocd-cmd-params-cm
                   optional: true
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -35591,8 +35591,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-redis
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-redis
   namespace: argocd
 spec:
@@ -35609,7 +35609,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: argocd-redis
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: v3.6.6
+        app.kubernetes.io/version: v3.6.7
     spec:
       affinity:
         podAntiAffinity:
@@ -35676,8 +35676,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-application-controller
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-application-controller
   namespace: argocd
 spec:
@@ -35699,7 +35699,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: argocd-application-controller
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: v3.6.6
+        app.kubernetes.io/version: v3.6.7
     spec:
       affinity:
         podAntiAffinity:
@@ -36058,7 +36058,7 @@ spec:
                   optional: true
             - name: KUBECACHEDIR
               value: /tmp/kubecache
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: IfNotPresent
           name: application-controller
           ports:
@@ -36282,8 +36282,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-redis-secret-init
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-redis-secret-init
   namespace: argocd
 ---
@@ -36299,8 +36299,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-redis-secret-init
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-redis-secret-init
   namespace: argocd
 rules:
@@ -36331,8 +36331,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-redis-secret-init
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-redis-secret-init
   namespace: argocd
 roleRef:
@@ -36356,8 +36356,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: argocd-redis-secret-init
     app.kubernetes.io/part-of: argocd
-    app.kubernetes.io/version: v3.6.6
-    helm.sh/chart: argocd-10.20.12
+    app.kubernetes.io/version: v3.6.7
+    helm.sh/chart: argocd-10.20.14
   name: argocd-redis-secret-init
   namespace: argocd
 spec:
@@ -36369,8 +36369,8 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: argocd-redis-secret-init
         app.kubernetes.io/part-of: argocd
-        app.kubernetes.io/version: v3.6.6
-        helm.sh/chart: argocd-10.20.12
+        app.kubernetes.io/version: v3.6.7
+        helm.sh/chart: argocd-10.20.14
     spec:
       affinity:
         podAntiAffinity:
@@ -36386,7 +36386,7 @@ spec:
             - argocd
             - admin
             - redis-initial-password
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: IfNotPresent
           name: secret-init
           resources: {}
