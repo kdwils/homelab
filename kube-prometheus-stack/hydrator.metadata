@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "0ac4f3fb81849e8c256611f91166419ebea405e9",
+  "drySha": "adb0e1568b0204b266e7dd7551b95a573547911b",
   "commands": [
     "helm template kube-prometheus-stack . --namespace monitoring --values ./monitoring/kube-prometheus-stack/environments/homelab/homelab.yaml --include-crds"
   ]
