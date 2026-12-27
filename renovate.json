@@ -6,7 +6,7 @@
   ],
   "timezone": "America/New_York",
   "schedule": [
-    "before 6am on monday"
+    "at any time"
   ],
   "labels": [
     "dependencies",
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "description": "Upstream charts: group minor and patch weekly, excluding critical infra, storage and databases which stay separate",
+      "description": "Upstream charts: group minor and patch, excluding critical infra, storage and databases which stay separate",
       "matchManagers": [
         "helmv3"
       ],
