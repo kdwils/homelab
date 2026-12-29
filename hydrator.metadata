@@ -1,7 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "adb0e1568b0204b266e7dd7551b95a573547911b",
+  "drySha": "72d2b79bcdbb7c58916ead90aa2c7d0d7d2bf925",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-27T23:06:15Z",
-  "subject": "fix(grafana): use Recreate strategy for RWO PVC"
+  "date": "2026-12-29T14:31:29Z",
+  "subject": "Merge pull request #2459 from kdwils/renovate/helm-charts",
+  "body": "chore(deps): update helm release kube-prometheus-stack to v96.11.2\n"
 }
