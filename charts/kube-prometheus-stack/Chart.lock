@@ -1,9 +1,9 @@
 dependencies:
 - name: kube-prometheus-stack
   repository: https://prometheus-community.github.io/helm-charts
-  version: 96.11.2
+  version: 96.13.1
 - name: homelab-chart
   repository: oci://ghcr.io/kdwils/charts
   version: 0.3.3
-digest: sha256:c0b4a7fa52e725cea7c380b75590d74cf622d72dec541cad46e95bf572df810d
-generated: "2026-12-29T13:30:29.5458332Z"
+digest: sha256:b94737d35da7266a173a17d66db8e95f2d528c161564875196face179a47fa84
+generated: "2026-12-29T21:47:57.725992701Z"
