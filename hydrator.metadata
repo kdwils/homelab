@@ -1,8 +1,7 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "72d2b79bcdbb7c58916ead90aa2c7d0d7d2bf925",
+  "drySha": "68fa75ebd4c9cfe4c5f83c7ca7d5d0edd71755e5",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-29T14:31:29Z",
-  "subject": "Merge pull request #2459 from kdwils/renovate/helm-charts",
-  "body": "chore(deps): update helm release kube-prometheus-stack to v96.11.2\n"
+  "date": "2026-12-29T23:21:47Z",
+  "subject": "Merge pull request #2463 from kdwils/renovate/helm-charts"
 }
