@@ -23,7 +23,7 @@ transmission:
 
     image:
       repository: haugene/transmission-openvpn
-      tag: 5.5.2
+      tag: 5.5.3
       pullPolicy: IfNotPresent
 
     env:
