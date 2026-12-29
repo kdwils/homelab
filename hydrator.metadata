@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "3bad8ee4cf7d346f0943f22a8fcdfaea38ea310a",
-  "author": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
-  "date": "2026-12-21T15:36:07Z",
-  "subject": "chore(deps): update vaultwarden/server docker tag to v1.38.0 (#2409)",
-  "body": "Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\n"
+  "drySha": "bece4d4d2cc31334097eb3caa8c0225267981043",
+  "author": "Kyle Wilson <wilson15701@gmail.com>",
+  "date": "2026-12-29T14:30:51Z",
+  "subject": "Merge pull request #2460 from kdwils/renovate/haugene-transmission-openvpn-5.x",
+  "body": "chore(deps): update haugene/transmission-openvpn docker tag to v5.5.3\n"
 }

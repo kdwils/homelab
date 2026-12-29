@@ -126,7 +126,7 @@ spec:
           envFrom:
             - secretRef:
                 name: openvpn
-          image: haugene/transmission-openvpn:5.5.2
+          image: haugene/transmission-openvpn:5.5.3
           imagePullPolicy: IfNotPresent
           name: transmission
           ports:
