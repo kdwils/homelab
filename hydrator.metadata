@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "0ac4f3fb81849e8c256611f91166419ebea405e9",
+  "drySha": "3d591aa5de98999c2180015cba5f9b108e7c2042",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-27T22:56:00Z",
-  "subject": "Merge pull request #2443 from kdwils/renovate/helm-charts",
-  "body": "chore(deps): update helm charts\n"
+  "date": "2026-12-30T15:27:01Z",
+  "subject": "Merge pull request #2465 from kdwils/renovate/argo-cd-10.x",
+  "body": "chore(deps): update helm release argo-cd to v10.20.15\n"
 }
