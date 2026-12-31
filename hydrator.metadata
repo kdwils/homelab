@@ -1,8 +1,8 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "a8e4fe08d4ebdc9027c2e8c80d6e9c523202e86b",
+  "drySha": "fe06c82dbc5e61851e4e79dab97c815bcd8b7c99",
   "author": "Kyle Wilson <wilson15701@gmail.com>",
-  "date": "2026-12-27T22:59:31Z",
-  "subject": "Merge pull request #2452 from kdwils/renovate/ghcr.io-pocket-id-pocket-id-3.x",
-  "body": "chore(deps): update ghcr.io/pocket-id/pocket-id docker tag to v3.5.0\n"
+  "date": "2026-12-31T05:26:34Z",
+  "subject": "Merge pull request #2472 from kdwils/renovate/ghcr.io-pocket-id-pocket-id-3.x",
+  "body": "chore(deps): update ghcr.io/pocket-id/pocket-id docker tag to v3.6.0\n"
 }

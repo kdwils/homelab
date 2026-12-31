@@ -1,6 +1,6 @@
 {
   "repoURL": "https://github.com/kdwils/homelab",
-  "drySha": "a8e4fe08d4ebdc9027c2e8c80d6e9c523202e86b",
+  "drySha": "fe06c82dbc5e61851e4e79dab97c815bcd8b7c99",
   "commands": [
     "helm template pocketid . --namespace pocketid --values ./apps/pocketid/environments/homelab/homelab.yaml --include-crds"
   ]

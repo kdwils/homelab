@@ -108,7 +108,7 @@ spec:
           envFrom:
             - secretRef:
                 name: pocketid
-          image: ghcr.io/pocket-id/pocket-id:v3.5.0
+          image: ghcr.io/pocket-id/pocket-id:v3.6.0
           imagePullPolicy: IfNotPresent
           name: pocketid
           ports:
